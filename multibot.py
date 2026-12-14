@@ -140,7 +140,8 @@ def hent(ticker):
     if FAKE:
         return _fake(ticker)
     CACHE.mkdir(exist_ok=True)
-    fil = CACHE / f"{ticker.replace('^', '_').replace('=', '_')}_{date.today().isoformat()}.json"
+    del_av_dag = "morgen" if datetime.now().hour < 12 else "kveld"   # kveldskjøringen trenger dagens kurser
+    fil = CACHE / f"{ticker.replace('^', '_').replace('=', '_')}_{date.today().isoformat()}_{del_av_dag}.json"
     if fil.exists():
         return {k: tuple(v) for k, v in json.loads(fil.read_text()).items()}
     for forsok in range(3):
@@ -152,11 +153,14 @@ def hent(ticker):
                 q = res["indicators"]["quote"][0]
                 adj = (res["indicators"].get("adjclose") or [{}])[0].get("adjclose") or q["close"]
                 ut, forrige = {}, None
-                for ts, a, c, v in zip(res["timestamp"], adj, q["close"], q["volume"]):
+                apn = q.get("open") or [None] * len(q["close"])
+                for ts, a, c, v, o in zip(res["timestamp"], adj, q["close"], q["volume"], apn):
                     if not (a and c and a > 0):
                         continue
                     d = datetime.fromtimestamp(ts, tz=timezone.utc).date().isoformat()
-                    ut[d] = (float(a), float(c), float(c) * float(v or 0))
+                    # åpningskurs justert for utbytte/splitt på samme måte som sluttkursen
+                    o_just = float(o) * float(a) / float(c) if o else float(a)
+                    ut[d] = (float(a), float(c), float(c) * float(v or 0), o_just)
                 # fjern åpenbare feilkurser (hopp > 60 % som går rett tilbake)
                 ds = sorted(ut)
                 for i in range(1, len(ds) - 1):
@@ -186,7 +190,7 @@ def _fake(ticker):
         if dd.weekday() >= 5:
             continue
         p *= math.exp(drift + vol * rnd.gauss(0, 1))
-        ut[dd.isoformat()] = (p, p, p * rnd.uniform(1e5, 5e7))
+        ut[dd.isoformat()] = (p, p, p * rnd.uniform(1e5, 5e7), p * (1 + vol * 0.3 * rnd.gauss(0, 1)))
     return ut
 
 
@@ -389,25 +393,27 @@ def last_data():
             if d in usd:
                 siste_usd = usd[d][1]
             if d in data:
-                siste = data[d][felt]
+                rad = data[d]
+                siste = rad[felt] if len(rad) > felt else rad[0]
             ut.append(siste * siste_usd if (siste and valuta and siste_usd) else (siste if not valuta else None))
         return ut
 
-    kurs_nok, oms_nok = {}, {}
+    kurs_nok, oms_nok, apning_nok = {}, {}, {}
     for t, d in serier.items():
         is_usa = AKSJER[t][1] == "USA"
         kurs_nok[t] = kolonne(d, 0, is_usa)
         oms_nok[t] = kolonne(d, 2, is_usa)
+        apning_nok[t] = kolonne(d, 3, is_usa)
         serier[t] = {"luk": kolonne(d, 1, False)}
     osebx = kolonne(oslo_idx, 0)
     verden_nok = kolonne(verden_idx, 0, True)
     verden_usd = kolonne(verden_idx, 0)
-    return datoer, serier, kurs_nok, oms_nok, osebx, verden_nok, verden_usd
+    return datoer, serier, kurs_nok, oms_nok, osebx, verden_nok, verden_usd, apning_nok
 
 
 def main():
     start = time.time()
-    datoer, serier, kurs_nok, oms_nok, osebx, verden_nok, verden_usd = last_data()
+    datoer, serier, kurs_nok, oms_nok, osebx, verden_nok, verden_usd, apning_nok = last_data()
 
     # Simuleringen starter når vi har 1 år med historikk
     start_i = next(i for i, d in enumerate(datoer) if i >= 260 and osebx[i] and verden_nok[i])
@@ -421,13 +427,16 @@ def main():
         dato = datoer[i]
         if dato[:7] != forrige_mnd:  # første handelsdag i ny måned = byttedag
             forrige_mnd = dato[:7]
-            univers, fjernet = filteret(i, serier, kurs_nok, oms_nok)
+            # Realistisk: teamet bestemmer om morgenen ut fra gårsdagens sluttkurser (j),
+            # og handler til åpningskursen i dag (i).
+            j = i - 1
+            univers, fjernet = filteret(j, serier, kurs_nok, oms_nok)
             univers_str.append(len(univers))
-            pris, mom, trend = prisboten(i, univers, kurs_nok)
+            pris, mom, trend = prisboten(j, univers, kurs_nok)
             risiko = risikoboten({t: univers[t] for t in pris})
             analyse = analytikeren(pris, risiko, mom)
-            vu = [x for x in verden_usd[i - 199: i + 1] if x]
-            verden_over = verden_usd[i] > snitt(vu)
+            vu = [x for x in verden_usd[j - 199: j + 1] if x]
+            verden_over = verden_usd[j] > snitt(vu)
             valgt, andel, stoppet = forvalter_og_risikosjef(analyse, set(multibot.antall), verden_over)
             grunner = {}
             for t in valgt:
@@ -445,7 +454,7 @@ def main():
                 beslutninger.append([dato, "Multibot", "-", "RISIKOSJEF", "50%",
                                      "verdensindeksen er under 200-dagers snitt → maks 50 % i aksjer"])
             vekt = min(0.10, andel / max(len(valgt), 1)) if valgt else 0
-            multibot.bytt_til(i, {t: vekt for t in valgt}, kurs_nok, beslutninger, dato, grunner)
+            multibot.bytt_til(i, {t: vekt for t in valgt}, apning_nok, beslutninger, dato, grunner)
 
             # gammel strategi: topp 5 momentum, bare Oslo, ASK, omsetning ≥ 5 mill.
             g_mom = {}
@@ -453,11 +462,11 @@ def main():
                 if AKSJER[t][1] != "Oslo" or AKSJER[t][0] in IKKE_ASK or t not in kurs_nok:
                     continue
                 p = kurs_nok[t]
-                o = snitt([x for x in oms_nok[t][i - 59: i + 1] if x])
-                if p[i - 252] and p[i - 21] and o >= 5e6:
-                    g_mom[t] = p[i - 21] / p[i - 252] - 1
+                o = snitt([x for x in oms_nok[t][j - 59: j + 1] if x])
+                if p[j - 252] and p[j - 21] and o >= 5e6:
+                    g_mom[t] = p[j - 21] / p[j - 252] - 1
             topp = [t for t in sorted(g_mom, key=g_mom.get, reverse=True)[:5] if g_mom[t] > 0]
-            gammel.bytt_til(i, {t: 0.2 for t in topp}, kurs_nok, [], dato, {})
+            gammel.bytt_til(i, {t: 0.2 for t in topp}, apning_nok, [], dato, {})
             siste_analyse, siste_univers, siste_fjernet, siste_mom = analyse, univers, fjernet, mom
             siste_stoppet, siste_andel, siste_valgt = stoppet, andel, valgt
         multibot.verdier.append(multibot.verdi(i, kurs_nok))

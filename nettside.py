@@ -19,7 +19,8 @@ def kr(x):
     return f"{x:,.0f}".replace(",", " ")
 
 
-def lag(beholdning, kontanter, ai_kost_mnd, ai_kost_maks, handelskost, start, siste_mote, detaljer=None):
+def lag(beholdning, kontanter, ai_kost_mnd, ai_kost_maks, handelskost, start, siste_mote, detaljer=None,
+        ventende=None, besluttet=None):
     """beholdning: liste med dict(navn, marked, bransje, andel, verdi)"""
     verdi = _les_csv(MAPPE / "ai_verdi.csv")
     logg = _les_csv(MAPPE / "ai_beslutninger.csv")
@@ -78,6 +79,14 @@ def lag(beholdning, kontanter, ai_kost_mnd, ai_kost_maks, handelskost, start, si
     cj = MAPPE / "chart.umd.min.js"   # grafbiblioteket legges inn i siden, så den virker uten internett
     chartjs = (f"<script>{cj.read_text(encoding='utf-8')}</script>" if cj.exists() else
                '<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>')
+    ordre_html = ""
+    if ventende:
+        rad = "".join(f"<tr><td><span class='tag {v['handling'].lower()}'>{v['handling']}</span></td>"
+                      f"<td><a href='#sak-{html.escape(v['aksje'])}' style='color:inherit'><b>{html.escape(v['aksje'])}</b></a></td>"
+                      f"<td class=num>{html.escape(v['andel'])}</td></tr>" for v in ventende)
+        ordre_html = (f"<h2>Dagens ordre</h2><p class=dim style='margin-top:-4px'>Bestemt i morgenmøtet {html.escape(besluttet or '')}. "
+                      f"Utføres til åpningskursen og vises i porteføljen etter kveldskjøringen.</p>"
+                      f"<div class=boks><table>{rad}</table></div>")
     detalj_json = json.dumps(detaljer or {}, ensure_ascii=False).replace("</", "<\\/")
     side = f"""<!DOCTYPE html>
 <html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -125,7 +134,7 @@ pre{{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;margin:8px 
 oppdatert {datetime.now():%d.%m.%Y kl. %H:%M}</div>
 <div class="rad">{kort_html}</div>
 <h2>Utvikling</h2><div class="boks"><div style="position:relative;height:300px"><canvas id="graf"></canvas></div></div>
-<h2>Dette eier AI-teamet nå</h2><p class="dim" style="margin-top:-4px">Trykk på en aksje for graf, selskap, eiere og kursmål.</p><div class="boks"><table>{rader}</table>
+{ordre_html}<h2>Dette eier AI-teamet nå</h2><p class="dim" style="margin-top:-4px">Trykk på en aksje for graf, selskap, eiere og kursmål.</p><div class="boks"><table>{rader}</table>
 <p class="dim">Kontanter: {kr(kontanter)} kr · Handelskostnader så langt: {kr(handelskost)} kr ·
 AI-kostnad denne måneden: {ai_kost_mnd:.2f} av maks {ai_kost_maks:.0f} kr</p></div>
 <h2>Møtene</h2>{mote_html}

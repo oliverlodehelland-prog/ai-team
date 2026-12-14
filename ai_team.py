@@ -359,40 +359,74 @@ def lag_saker(tickere, handlinger, andeler, i, kurs_nok, datoer, pris, risiko, m
     return ut
 
 
+def fyll_ordre(st, datoer, apning_nok, logg):
+    """Utfører ventende ordre til ÅPNINGSKURSEN første børsdag etter kursene møtet brukte.
+    Returnerer datoen de ble utført, eller None hvis den børsdagen ikke har kommet ennå."""
+    o = st.get("ordre")
+    if not o:
+        return None
+    k = next((n for n, d in enumerate(datoer) if d > o["basert_paa"]), None)
+    if k is None:
+        return None
+    kurs_a = {t: apning_nok[t][k] for t in apning_nok if apning_nok[t][k]}
+    for team, navn in (("regel", "Regel-teamet"), ("ai", "AI-teamet")):
+        if o.get(team) is not None:
+            grunner = {t: g + " (utført til åpningskurs)" for t, g in (o.get("grunner_" + team) or {}).items()}
+            bytt(st[team], o[team], kurs_a, navn, datoer[k], grunner, logg)
+    st["ordre"] = None
+    st["siste_utfort"] = datoer[k]
+    return datoer[k]
+
+
 def main():
     tving = "--mote" in sys.argv
-    if not FAKE and not api_nokkel():
-        sys.exit("Mangler API-nøkkel. Lag en på console.anthropic.com, legg på noen dollar, og lim nøkkelen "
-                 "inn i fila api_nokkel.txt i multibot-mappa. Kjør så på nytt.")
-    datoer, serier, kurs_nok, oms_nok, osebx, verden_nok, verden_usd = mb.last_data()
+    if "fyll" in sys.argv:
+        modus = "fyll"
+    elif "mote" in sys.argv or tving:
+        modus = "mote"
+    else:
+        modus = "mote" if datetime.now().hour < 12 else "fyll"
+    idag = date.today().isoformat()
+    if modus == "mote" and not FAKE and not api_nokkel():
+        sys.exit("Mangler API-nøkkel (ANTHROPIC_API_KEY eller api_nokkel.txt).")
+    print(f"Modus: {'MORGENMØTE' if modus == 'mote' else 'KVELD: utfør ordre og oppdater'}  ({idag})")
+    datoer, serier, kurs_nok, oms_nok, osebx, verden_nok, verden_usd, apning_nok = mb.last_data()
     i = len(datoer) - 1
-    dato = datoer[i]
+    dato = datoer[i]          # siste dag med sluttkurser
     kurs = {t: kurs_nok[t][i] for t in kurs_nok if kurs_nok[t][i]}
 
     st = json.loads(TILSTAND.read_text()) if TILSTAND.exists() else {
         "start": dato, "osebx_start": osebx[i], "klp_start": verden_nok[i], "siste_mote": None,
         "ai": ny_portefolje(), "regel": ny_portefolje()}
+    st.setdefault("ordre", None)
+    referat, logg = [], []
+
+    # 1) utfør ventende ordre hvis børsdagen de gjelder har åpnet (vanligvis i kveldskjøringen)
+    utfort = fyll_ordre(st, datoer, apning_nok, logg)
+    if utfort:
+        print(f"Utførte ordrene til åpningskurs {utfort}.")
     for k in ("ai", "regel"):
         st[k]["topp"] = max(st[k]["topp"], verdi(st[k], kurs))
 
-    mote = tving or st["siste_mote"] != dato   # ett møte per børsdag
-    referat = []
-    logg = []
+    # 2) morgenmøte: bestem dagens ordre ut fra gårsdagens sluttkurser og nattens nyheter
+    mote = modus == "mote" and (tving or st["siste_mote"] != idag)
     if mote:
-        print(f"\nTEAM-MØTE {dato}")
+        print(f"\nTEAM-MØTE {idag} (sluttkurser fra {dato})")
         univers, fjernet = mb.filteret(i, serier, kurs_nok, oms_nok)
         pris, mom, trend = mb.prisboten(i, univers, kurs_nok)
         risiko = mb.risikoboten({t: univers[t] for t in pris})
         vu = [x for x in verden_usd[i - 199: i + 1] if x]
         verden_over = verden_usd[i] > mb.snitt(vu)
-        referat.append(f"TEAM-MØTE {dato}  –  {len(univers)} aksjer i filteret")
+        referat.append(f"TEAM-MØTE {idag} (basert på sluttkurser {dato})  –  {len(univers)} aksjer i filteret")
 
         # --- regel-teamet (ingen AI)
         r_analyse = mb.analytikeren(pris, risiko, mom)
         r_valgt, r_andel, _ = mb.forvalter_og_risikosjef(r_analyse, set(st["regel"]["antall"]), verden_over)
         r_vekt = min(0.10, r_andel / max(len(r_valgt), 1)) if r_valgt else 0
-        bytt(st["regel"], {t: r_vekt for t in r_valgt}, kurs, "Regel-teamet", dato,
-             {t: f"regel-score {r_analyse[t][0]:+.1f}" for t in r_valgt}, logg)
+        ordre = {"besluttet": idag, "basert_paa": dato,
+                 "regel": {t: r_vekt for t in r_valgt},
+                 "grunner_regel": {t: f"regel-score {r_analyse[t][0]:+.1f}" for t in r_valgt},
+                 "ai": None, "grunner_ai": {}}
 
         # --- AI-teamet
         try:
@@ -417,12 +451,14 @@ def main():
                     a = analyse.get(mb.AKSJER[t][0], {})
                     grunner[t] = f"{a.get('anbefaling', 'ikke vurdert')}: {a.get('begrunnelse', 'falt ut av filteret')}"
             for nt in notater:
-                logg.append([dato, "AI-teamet", "-", "RISIKOSJEF", "", nt])
-            bytt(st["ai"], godkjent, kurs, "AI-teamet", dato, grunner, logg)
+                logg.append([idag, "AI-teamet", "-", "RISIKOSJEF", "", nt])
+            ordre["ai"], ordre["grunner_ai"] = godkjent, grunner
+            selg_p = [t for t in st["ai"]["antall"] if t not in godkjent]
+            kjop_p = [t for t in godkjent if t not in st["ai"]["antall"]]
             # --- referenten skriver saker for dagens kjøp og salg
             print("  Referenten skriver saker …")
             navn_t = {mb.AKSJER[t][0]: t for t in mb.AKSJER}
-            handlet = {navn_t[r[2]]: r[3] for r in logg if r[1] == "AI-teamet" and r[3] in ("KJØP", "SELG")}
+            handlet = {**{t: "SELG" for t in selg_p}, **{t: "KJØP" for t in kjop_p}}
             try:
                 dagens_saker = lag_saker(list(handlet), handlet, godkjent, i, kurs_nok, datoer, pris, risiko,
                                          mom, trend, nyheter, analyse)
@@ -431,15 +467,15 @@ def main():
             except Exception as e:
                 dagens_saker = {}
                 referat.append(f"(referenten feilet: {e})")
-            mote_json = {"dato": dato, "kommentar": plan.get("kommentar", ""), "risikosjef": notater,
-                         "handler": [{"aksje": r[2], "handling": r[3], "andel": r[4]} for r in logg
-                                     if r[1] == "AI-teamet" and r[3] in ("KJØP", "SELG")],
+            mote_json = {"dato": idag, "basert_paa": dato, "kommentar": plan.get("kommentar", ""), "risikosjef": notater,
+                         "handler": [{"aksje": mb.AKSJER[t][0], "handling": h,
+                                      "andel": f"{godkjent.get(t, 0):.0%}" if h == "KJØP" else ""} for t, h in handlet.items()],
                          "saker": dagens_saker,
                          "nyheter": [{"aksje": mb.AKSJER[t][0], "score": n["score"], "kort": n["kort"]}
                                      for t, n in sorted(nyheter.items(), key=lambda x: -abs(x[1]["score"])) if n["score"]],
                          "kjop_liste": [{"aksje": k, **v} for k, v in analyse.items() if v.get("anbefaling") == "KJØP"]}
             MOTEREFERAT.mkdir(exist_ok=True)
-            (MOTEREFERAT / f"mote_{dato}.json").write_text(json.dumps(mote_json, ensure_ascii=False, indent=1))
+            (MOTEREFERAT / f"mote_{idag}.json").write_text(json.dumps(mote_json, ensure_ascii=False, indent=1))
             referat.append("\nFORVALTEREN SIER: " + str(plan.get("kommentar", "")))
             referat.append("\nRISIKOSJEFEN: " + ("; ".join(notater) if notater else "godkjente alt"))
             referat.append("\nNYHETSBOTEN (aksjer med nyheter):")
@@ -450,14 +486,15 @@ def main():
             for k, v in analyse.items():
                 if v.get("anbefaling") == "KJØP":
                     referat.append(f"  {k:7} sikkerhet {v.get('sikkerhet', '?')}  {v.get('begrunnelse', '')}")
-            st["siste_mote"] = dato
+            st["siste_mote"] = idag
         except Budsjett as e:
             referat.append(f"\nAI-TEAMET HOPPET OVER: {e} AI-porteføljen står urørt til neste måned.")
-            st["siste_mote"] = dato
+            st["siste_mote"] = idag
         except Exception as e:
             referat.append(f"\nAI-TEAMET FEILET ({e}). Prøver igjen neste kjøring.")
+        st["ordre"] = ordre   # regel-teamets ordre lagres alltid; AI-delen er None hvis AI-en feilet
         MOTEREFERAT.mkdir(exist_ok=True)
-        (MOTEREFERAT / f"mote_{dato}.txt").write_text("\n".join(referat))
+        (MOTEREFERAT / f"mote_{idag}.txt").write_text("\n".join(referat))
 
     # --- mangler det saker for aksjer vi eier (f.eks. fra før referenten fantes)? Lag dem nå.
     saker_naa = json.loads(SAKER.read_text()) if SAKER.exists() else {}
@@ -553,24 +590,32 @@ def main():
         detaljer[navn] = {"info": info, "marked": mb.AKSJER[t][1], "bransje": mb.AKSJER[t][2],
                           "kjopt": kjopt.get(navn), "datoer": datoer[fra:i + 1],
                           "kurs": [round(x, 2) if x else None for x in luk[fra:i + 1]]}
+    ventende = []
+    if st.get("ordre") and st["ordre"].get("ai") is not None:
+        o_ai = st["ordre"]["ai"]
+        ventende = ([{"handling": "SELG", "aksje": mb.AKSJER[t][0], "andel": ""} for t in st["ai"]["antall"] if t not in o_ai] +
+                    [{"handling": "KJØP", "aksje": mb.AKSJER[t][0], "andel": f"{a:.0%}"} for t, a in o_ai.items()
+                     if t not in st["ai"]["antall"]])
     side = nettside.lag(beholdning, st["ai"]["kontanter"], maanedens_kostnad(), MAKS_KR_PER_MND,
-                        st["ai"]["kostnader"], st["start"], st["siste_mote"], detaljer)
+                        st["ai"]["kostnader"], st["start"], st["siste_mote"], detaljer,
+                        ventende, st["ordre"]["besluttet"] if st.get("ordre") else None)
     print(f"\nNettside: {side}")
 
-    # --- varsling når AI-teamet bestemmer noe
+    # --- varsling
     if mote:
-        ai_handler = [r for r in logg if r[1] == "AI-teamet" and r[3] in ("KJØP", "SELG")]
         endring = f"{v_ai / mb.STARTKAPITAL - 1:+.1%}"
         feil = [r for r in referat if "HOPPET OVER" in r or "FEILET" in r]
-        if ai_handler:
-            kjop = ", ".join(r[2] for r in ai_handler if r[3] == "KJØP")
-            selg = ", ".join(r[2] for r in ai_handler if r[3] == "SELG")
-            tittel = "AI-teamet: " + " · ".join(x for x in [f"KJØP {kjop}" if kjop else "", f"SELG {selg}" if selg else ""] if x)
-            tekst = "\n".join(f"{r[3]} {r[2]}: {r[5][:140]}" for r in ai_handler)
-            tekst += f"\n\nPorteføljen: {v_ai:,.0f} kr ({endring})".replace(",", " ")
-            varsel.send(tittel, tekst, viktig=True, ssl_ctx=mb.SSL)
-        elif feil:
+        if feil:
             varsel.send("AI-teamet: problem", feil[0].strip(), viktig=True, ssl_ctx=mb.SSL)
+        elif ventende:
+            kjop = ", ".join(v["aksje"] for v in ventende if v["handling"] == "KJØP")
+            selg = ", ".join(v["aksje"] for v in ventende if v["handling"] == "SELG")
+            tittel = "Dagens ordre: " + " · ".join(x for x in [f"KJØP {kjop}" if kjop else "", f"SELG {selg}" if selg else ""] if x)
+            navn_t = {mb.AKSJER[t][0]: t for t in mb.AKSJER}
+            g = (st.get("ordre") or {}).get("grunner_ai") or {}
+            tekst = "\n".join(f"{v['handling']} {v['aksje']}: {g.get(navn_t[v['aksje']], '')[:130]}" for v in ventende)
+            tekst += f"\n\nUtføres til åpningskurs i dag. Porteføljen nå: {v_ai:,.0f} kr ({endring})".replace(",", " ")
+            varsel.send(tittel, tekst, viktig=True, ssl_ctx=mb.SSL)
         else:
             varsel.send("AI-teamet: ingen endringer i dag",
                         f"Teamet beholder porteføljen. Verdi {v_ai:,.0f} kr ({endring}).".replace(",", " "), ssl_ctx=mb.SSL)
