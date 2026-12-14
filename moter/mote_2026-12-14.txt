@@ -1,0 +1,68 @@
+TEAM-MØTE 2026-12-14  –  60 aksjer i filteret
+
+FORVALTEREN SIER: Maks tre nye kjøp per dag, så jeg tar de sterkeste signalene med spredning: MRK (sikkerhet 5, helse, USA), SUBC (sikkerhet 5, energi, Oslo) og HAUTO (sikkerhet 4, shipping, Oslo). Flere kjøp kan komme de neste dagene.
+
+RISIKOSJEFEN: verdensindeksen er under 200-dagers snitt → maks 50 % i aksjer
+
+NYHETSBOTEN (aksjer med nyheter):
+  LLY     +4  FDA godkjente oral GLP-1-pillen Foundayo for type 2-diabetes, en viktig milepæl.
+  BA      -3  Nye forsinkelser og tekniske problemer med 777X-motoren, leveranser i fare. Aksjen på 52-ukers bunn.
+  NVDA    -3  Aksjen ned 28% på en måned, granskning i Washington, og BofA kutter prognoser. Konkurranse fra egne brikker.
+  AAPL    +3  Citi hever kursmål til 400 USD, og høyesterett avviste importforbudssaken for Apple Watch.
+  ABBV    +3  Positiv fase 3 for Rinvoq i hidradenitis, lymfomstudie med 60% risikoreduksjon og 100 mill USD upfront.
+  JNJ     -3  Milvexian (sammen med BMS) feilet i ny fase III-studie for slag, en tydelig svakhet.
+  MRK     +3  Positivt EU-råd (CHMP) for kolesterolmedisinen Lipfendra, positive fase III-data og godkjenningssøknader i USA og EU.
+  GOOGL   +2  JPMorgan kaller Alphabet en topp 2027-favoritt, og Gemini får en agentoppgradering. Moderat positivt.
+  GS      +2  Fed-lettelse på kapitalkrav og planer om færre juniorbankere gir bedre marginer, men mye er analytikerspekulasjon.
+  MSFT    -2  11 timers Azure-storage-nedetid er negativt for tillit og drift; resten er markedsstøy.
+  AMZN    +2  Analytikere løfter AWS-vekstutsikter, Stifel modellerer 42% AWS-vekst for 2027; forventninger, ikke fakta.
+  GE      -2  GE9X-motorfiks feilet validering, og 777X-forsinkelser ser ut til å ramme GE Aerospace.
+  MA      +2  Buyback på 16 milliarder dollar signaliserer tillit, og Meyer ser global vekst i 2027.
+  CVX     +2  Guyana-vekst og stigning på 31 % i år, men mye generisk utbyttemateriale og analytikere som kutter kursmål.
+  AKER    -2  Aksjen falt etter at Nscale satte på pause et datasenterprosjekt på 45 milliarder dollar.
+  TGS     +2  Nye kontrakter og seismiske undersøkelser i Europa og Afrika gir reell, men moderat positiv aktivitet.
+  NFLX    +1  VM-rettigheter rapporteres, men mye analyse og spekulasjon. Q4-regnskap annonseres, ingen klare fakta.
+  CRM     -1  Mest meningsytringer. ServiceNow-CFO hevder større CRM-avtaler, noe som er negativt for Salesforce.
+  BAC     -1  Blandede analytikersignaler, inkludert bjørnemarkedsadvarsel. Positiv forbrukerdata er lite relevant for banken.
+  META    -1  Globalt avbrudd i Instagram, Facebook og WhatsApp gav kursfall. Ellers lite relevant nyhetsbilde.
+  NHY     -1  Oppdatering om gassforsyning til Alunorte, sannsynligvis produksjonsrisiko. Detaljer mangler, derfor forsiktig score.
+  HD      -1  Aksjen 20% under toppen og Cramer solgte med tap. Mest utbytteartikler og konkurranse fra Lowe's.
+  WMT     -1  Søksmål om tollrefusjoner og indisk bot på 535 millioner dollar, men mye generell analysestøy.
+  YAR     +1  Oppgradert til Strong Buy og positive verdivurderinger, men ingen konkrete selskapsnyheter.
+  CSCO    -1  Nvidia-skandale setter fokus på sikkerhet, mens resten er markedsforskning uten konkret effekt.
+  PG      +1  52-ukers høy og utbyttefokus, men bekymringer for svekket forbruk dempes positivet.
+  UNH     -1  Kursfall på 31%, og Medicaid-finansieringsgap kan presse marginene, selv om enkelte analytikere ser oppside.
+  COST    +1  Jefferies nedgraderte til Hold, men 13,6% justert EPS-vekst og økt trafikk fra AI-chatbot er positivt.
+  V       +1  Utbytte hevet 16% og buybacks på 20,5 mrd USD, men Buffett solgte og cyberrisiko nevnes.
+  KO      +1  Mest meningsløs omtale; aksjen nådde all-time high i november, ingen konkret nyhet.
+  XOM     +1  Guyana-godkjenning og 1,1 mill fat/døgn, men usikkerhet om utbytte etter oljeprisfall.
+  DOFG    +1  Nye kontrakter med Petrobras for offshore-støttefartøy, en moderat positiv nyhet.
+  TXN     +1  Mest analysesnakk. SEALSQ-avtalen kan gi noe kvantesikkerhetsvekst, men er lite konkret for TXN selv.
+  HAFNI   +1  Utbyttemelding for Q3 og Q4 2026 er positiv, men flere overskrifter er bare påminnelser.
+  VAR     +1  Balder-produksjonen er i gang, men etter 114 % kursoppgang er verdsettelsen allerede priset inn.
+  EQNR    -1  Klimasøksmål, forsinket Visund-restart og fallende oljepris veier mer enn Bałtyk 2-leveransen.
+  OET     +1  Stigende gevinstestimater er positivt, men aksjen har falt etter siste rapport og har steget kraftig.
+
+ANALYTIKEREN (KJØP):
+  AAPL    sikkerhet 3  Positivt momentum over 200d, god risikoscore og positive nyheter om kursmål og rettssak.
+  V       sikkerhet 3  Positivt momentum over 200d, sterk risikoscore og utbytteøkning med buybacks.
+  ABBV    sikkerhet 4  Solid momentum over 200d og god risikoscore. Positive studiedata og avtale støtter.
+  DNB     sikkerhet 3  Positivt momentum, svært sterk risikoscore og over 200d. Ingen nyheter, men teknisk bildet er godt.
+  STB     sikkerhet 3  Positivt momentum og sterk risikoscore over 200d. Ingen negative nyheter.
+  KO      sikkerhet 3  Godt momentum, svært god risikoscore og all-time high. Nyhetene er nøytrale til svakt positive.
+  XOM     sikkerhet 3  Godt momentum over 200d og lett positive nyheter om Guyana, men utbytteusikkerhet demper.
+  LLY     sikkerhet 4  Godt momentum og svært positiv nyhet med FDA-godkjenning av oral GLP-1. Risikoscoren er moderat.
+  NOD     sikkerhet 3  Godt momentum over 200d. Svak risikoscore trekker ned, og det er ingen nyheter.
+  CVX     sikkerhet 4  Sterkt momentum over 200d, god risikoscore og positive Guyana-nyheter.
+  AUTO    sikkerhet 2  Sterkt momentum over 200d, men svært dårlig risikoscore og ingen nyheter gir lav sikkerhet.
+  MRK     sikkerhet 5  Sterkt momentum over 200d, god risikoscore og klart positive nyheter med CHMP-anbefaling og studiedata.
+  DOFG    sikkerhet 4  Sterkt momentum over 200d, god risikoscore og nye Petrobras-kontrakter.
+  WAWI    sikkerhet 4  Sterkt momentum over 200d og nøytral risikoscore. Ingen nyheter som går imot.
+  TXN     sikkerhet 3  Sterkt momentum over 200d, men dårlig risikoscore og lite konkrete nyheter.
+  HAFNI   sikkerhet 3  Sterkt momentum over 200d og positiv utbyttemelding. Svak risikoscore demper noe.
+  TGS     sikkerhet 4  Svært sterkt momentum over 200d og nye kontrakter. Risikoscoren er svak.
+  SUBC    sikkerhet 5  Maksimalt momentum over 200d og nøytral til positiv risikoscore. Ingen negative nyheter.
+  BWLPG   sikkerhet 3  Maksimalt momentum over 200d, men svak risikoscore og ingen konkrete nyheter.
+  FRO     sikkerhet 3  Maksimalt momentum over 200d, men svært svak risikoscore og ingen substansielle nyheter.
+  HAUTO   sikkerhet 4  Maksimalt momentum over 200d og nøytral risikoscore. Ingen negative nyheter.
+  OET     sikkerhet 3  Maksimalt momentum over 200d og positive estimater, men svak risikoscore og stor oppgang tilsier forsiktighet.

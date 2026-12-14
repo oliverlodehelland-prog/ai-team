@@ -1,0 +1,15 @@
+dato,team,aksje,handling,andel,begrunnelse
+2026-12-14,Regel-teamet,SUBC,KJØP,5%,regel-score +3.5
+2026-12-14,Regel-teamet,DOFG,KJØP,5%,regel-score +3.2
+2026-12-14,Regel-teamet,HAUTO,KJØP,5%,regel-score +3.2
+2026-12-14,Regel-teamet,WAWI,KJØP,5%,regel-score +3.0
+2026-12-14,Regel-teamet,MRK,KJØP,5%,regel-score +3.0
+2026-12-14,Regel-teamet,KO,KJØP,5%,regel-score +2.8
+2026-12-14,Regel-teamet,STB,KJØP,5%,regel-score +2.6
+2026-12-14,Regel-teamet,DNB,KJØP,5%,regel-score +2.6
+2026-12-14,Regel-teamet,JNJ,KJØP,5%,regel-score +2.4
+2026-12-14,Regel-teamet,V,KJØP,5%,regel-score +2.0
+2026-12-14,AI-teamet,-,RISIKOSJEF,,verdensindeksen er under 200-dagers snitt → maks 50 % i aksjer
+2026-12-14,AI-teamet,MRK,KJØP,10%,"KJØP: Sterkt momentum over 200d, god risikoscore og klart positive nyheter med CHMP-anbefaling og studiedata. | nyheter: Positivt EU-råd (CHMP) for kolesterolmedisinen Lipfendra, positive fase III-data og godkjenningssøknader i USA og EU."
+2026-12-14,AI-teamet,SUBC,KJØP,10%,KJØP: Maksimalt momentum over 200d og nøytral til positiv risikoscore. Ingen negative nyheter. | nyheter: ingen nyheter siste uke
+2026-12-14,AI-teamet,HAUTO,KJØP,10%,KJØP: Maksimalt momentum over 200d og nøytral risikoscore. Ingen negative nyheter. | nyheter: ingen nyheter siste uke

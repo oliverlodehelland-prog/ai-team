@@ -1,0 +1,228 @@
+{
+ "dato": "2026-12-14",
+ "kommentar": "",
+ "risikosjef": [],
+ "handler": [
+  {
+   "aksje": "MRK",
+   "handling": "KJØP",
+   "andel": "10%"
+  },
+  {
+   "aksje": "SUBC",
+   "handling": "KJØP",
+   "andel": "10%"
+  },
+  {
+   "aksje": "HAUTO",
+   "handling": "KJØP",
+   "andel": "10%"
+  }
+ ],
+ "saker": {
+  "MRK": {
+   "kort": "Teamet kjøpte Merck for 10 prosent av porteføljen. Hovedgrunnen er sterk kursoppgang siden i fjor og flere positive nyheter om nye legemidler.",
+   "om": "Merck er et stort amerikansk helseselskap som lager medisiner og vaksiner for mennesker og dyr. Selskapet har rundt 73 000 ansatte.",
+   "skjedd": [
+    "Aksjen har steget 44,5 prosent siste år, men falt 2,1 prosent siste uke.",
+    "EU har gitt positiv anbefaling til kolesterolmedisinen Lipfendra.",
+    "FDA og EMA har tatt imot søknad om en HIV-behandling sammen med Gilead.",
+    "Positive fase III-data for en melanomvaksine ga kursløft."
+   ],
+   "diskusjon": [
+    {
+     "bot": "Prisboten",
+     "sier": "Jeg ser sterk oppgang på 47 prosent det siste året. Kursen ligger over 200-dagers snittet, og det liker jeg."
+    },
+    {
+     "bot": "Risikoboten",
+     "sier": "Jeg scorer 1,4, så aksjen faller ganske mye på dårlige dager. Det er en forsiktig advarsel fra meg."
+    },
+    {
+     "bot": "Nyhetsboten",
+     "sier": "Jeg gir 3,0. Nyhetene er stort sett positive, med EU-godkjenning og gode studiedata."
+    }
+   ],
+   "hvorfor": [
+    "Analytikerne er stort sett positive: 19 av 26 mener kjøp eller sterkt kjøp.",
+    "Kursen ligger under analytikernes snittmålkurs på 161 dollar, så det kan være rom for oppgang.",
+    "Selskapet har flere nye legemidler og godkjenninger på gang."
+   ],
+   "risiko": [
+    "Aksjen er 4 prosent under sin 52-ukers topp, og har falt litt de siste månedene.",
+    "9 analytikere anbefaler å beholde aksjen, og ingen anbefaler å selge.",
+    "Risikoboten scorer aksjen lavt, så kursen kan falle kraftig på dårlige dager."
+   ],
+   "kommende": [
+    "Siste utbytte: ex-dato 15. desember 2026, utbetaling 8. januar 2027.",
+    "Neste regnskap (rapport): 2. februar 2027.",
+    "Følg med på om EU og FDA godkjenner nye legemidler, og på videre studiedata."
+   ],
+   "aksje": "MRK",
+   "dato": "2026-12-14",
+   "handling": "KJØP",
+   "andel": "10%",
+   "marked": "USA",
+   "bransje": "Helse",
+   "selskap": "Merck & Co., Inc.",
+   "hjemmeside": "https://www.merck.com",
+   "rapport": "2027-02-02",
+   "utbytte_ex": "2026-12-15",
+   "kurs": {
+    "uke": "-2.1%",
+    "maaned": "-1.6%",
+    "tre_mnd": "+1.8%",
+    "aar": "+44.5%",
+    "fra_topp": "-4.0%",
+    "store_dager": [
+     "2026-12-10: -2.1%"
+    ]
+   },
+   "score": {
+    "pris": 3.6,
+    "risiko": 1.4,
+    "nyheter": 3.0,
+    "analytiker": null,
+    "sikkerhet": null
+   }
+  },
+  "SUBC": {
+   "kort": "Teamet kjøpte Subsea 7 for 10 prosent av porteføljen. Hovedgrunnen er sterk kursoppgang det siste året og at de fleste analytikere anbefaler kjøp.",
+   "om": "Subsea 7 bygger og installerer undersjøiske anlegg for olje, gass og vindkraft til havs. Selskapet har rundt 13 500 ansatte og er registrert i Luxembourg.",
+   "skjedd": [
+    "Aksjen har steget 98,9 prosent siste år og 21,3 prosent siste måned.",
+    "Aksjen steg 6,5 prosent 1. desember 2026, men falt 2,8 prosent 11. desember.",
+    "Det har ikke kommet nyheter om selskapet siste uke.",
+    "Aksjen ligger 2,7 prosent under sin topp."
+   ],
+   "diskusjon": [
+    {
+     "bot": "Prisboten",
+     "sier": "Jeg gir 5,0, den høyeste scoren. Aksjen har steget 64 prosent siste år utenom siste måned, og er over 200-dagers snittet."
+    },
+    {
+     "bot": "Risikoboten",
+     "sier": "Jeg scorer 0,1, og det er lavt. Aksjen kan falle kraftig på dårlige dager."
+    },
+    {
+     "bot": "Nyhetsboten",
+     "sier": "Jeg gir 0. Det har ikke kommet nyheter siste uke, så jeg har ingen ny drivkraft å vise til."
+    }
+   ],
+   "hvorfor": [
+    "Sterk trend: aksjen har steget nesten 99 prosent siste år og 17 prosent siste tre måneder.",
+    "10 av 17 analytikere anbefaler kjøp, og bare 2 anbefaler salg.",
+    "Innsidere eier en stor andel, rundt 23,7 prosent, noe som kan tyde på tro på selskapet."
+   ],
+   "risiko": [
+    "Risikoboten mener aksjen kan falle mye på dårlige dager.",
+    "Aksjen har steget mye på kort tid, og kan rette seg opp igjen.",
+    "To analytikere anbefaler salg, og 5 anbefaler å beholde aksjen."
+   ],
+   "kommende": [
+    "Neste regnskap (rapport): 25. februar 2027.",
+    "Utbytte: ex-dato var 20. mai 2026, men utbetalingsdato er ikke oppgitt.",
+    "Følg med på nye store prosjektkontrakter og utviklingen i energisektoren."
+   ],
+   "aksje": "SUBC",
+   "dato": "2026-12-14",
+   "handling": "KJØP",
+   "andel": "10%",
+   "marked": "Oslo",
+   "bransje": "Energi",
+   "selskap": "Subsea 7 S.A.",
+   "hjemmeside": "https://www.subsea7.com",
+   "rapport": "2027-02-25",
+   "utbytte_ex": "2026-05-20",
+   "kurs": {
+    "uke": "+0.0%",
+    "maaned": "+21.3%",
+    "tre_mnd": "+17.2%",
+    "aar": "+98.9%",
+    "fra_topp": "-2.7%",
+    "store_dager": [
+     "2026-12-01: +6.5%",
+     "2026-12-11: -2.8%"
+    ]
+   },
+   "score": {
+    "pris": 5.0,
+    "risiko": 0.1,
+    "nyheter": 0,
+    "analytiker": null,
+    "sikkerhet": null
+   }
+  },
+  "HAUTO": {
+   "kort": "Teamet kjøpte Höegh Autoliners for 10 % av porteføljen. Hovedgrunnen er at aksjen har steget mye siste år, og analytikerne i snitt ser en høyere kurs enn dagens.",
+   "om": "Höegh Autoliners er et norsk shippingselskap fra Oslo som frakter biler, lastebiler, anleggsmaskiner og båter. Selskapet har ca. 40 skip og ble grunnlagt i 1927.",
+   "skjedd": [
+    "Aksjen er opp 89 % siste år, men har falt 6,1 % siste måned.",
+    "Kursen er 14,1 % under sin høyeste verdi.",
+    "Siste uke har kursen falt 2,2 %, og det var ingen nyheter.",
+    "Store dager: 8. desember 2026 gikk opp 2,4 %, og 11. desember 2026 gikk ned 3,8 %."
+   ],
+   "diskusjon": [
+    {
+     "bot": "Prisboten",
+     "sier": "Jeg gir aksjen 5 av 5. Den er opp 101 % siste år utenom siste måned, og ligger over 200-dagerssnittet."
+    },
+    {
+     "bot": "Risikoboten",
+     "sier": "Jeg gir aksjen -0,9. Det betyr at den har falt litt mer enn ønskelig på dårlige dager, så jeg er forsiktig."
+    },
+    {
+     "bot": "Nyhetsboten",
+     "sier": "Jeg fant ingen nyheter siste uke, så scoren min er 0. Jeg har ingen nyhetssignaler å melde."
+    },
+    {
+     "bot": "Analytikeren",
+     "sier": "Jeg har ingen egen analyse eller begrunnelse å vise akkurat nå. Men fem analytikere har kursmål, og de fleste sier kjøp."
+    }
+   ],
+   "hvorfor": [
+    "Analytikerne ser i snitt kurs på 200,9 kr, over dagens 160,7 kr.",
+    "Fire av fem analytikere anbefaler kjøp eller sterkt kjøp.",
+    "Aksjen har steget mye siden et år tilbake, og prisboten gir full score."
+   ],
+   "risiko": [
+    "Aksjen har falt 6,1 % siste måned og 10 % siste tre måneder.",
+    "Risikoboten gir lav score, så aksjen kan falle mer enn andre på dårlige dager.",
+    "Lite nyhetsbilde siste uke gjør det vanskelig å vite hva som driver kursen nå."
+   ],
+   "kommende": [
+    "Utbytte: ex-dato 23. november 2026. Beløp og utbyttedato er ikke oppgitt.",
+    "Rapport: 24. februar 2027.",
+    "Følg med på hvorfor kursen falt 3,8 % 11. desember 2026."
+   ],
+   "aksje": "HAUTO",
+   "dato": "2026-12-14",
+   "handling": "KJØP",
+   "andel": "10%",
+   "marked": "Oslo",
+   "bransje": "Shipping",
+   "selskap": "Höegh Autoliners ASA",
+   "hjemmeside": "https://www.hoeghautoliners.com",
+   "rapport": "2027-02-24",
+   "utbytte_ex": "2026-11-23",
+   "kurs": {
+    "uke": "-2.2%",
+    "maaned": "-6.1%",
+    "tre_mnd": "-10.0%",
+    "aar": "+89.0%",
+    "fra_topp": "-14.1%",
+    "store_dager": [
+     "2026-12-11: -3.8%",
+     "2026-12-08: +2.4%"
+    ]
+   },
+   "score": {
+    "pris": 5,
+    "risiko": -0.9,
+    "nyheter": 0,
+    "analytiker": null,
+    "sikkerhet": null
+   }
+  }
+ }
+}
