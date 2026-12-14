@@ -1,0 +1,6 @@
+api_nokkel.txt
+varsel_kanal.txt
+cache/
+logg/
+__pycache__/
+*.command
