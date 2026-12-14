@@ -2,8 +2,15 @@ name: AI-teamet
 
 on:
   schedule:
-    - cron: "45 16 * * 1-5"   # hver ukedag 17.45 norsk vintertid (18.45 sommertid)
-  workflow_dispatch:          # knapp for å kjøre manuelt
+    - cron: "30 6 * * 1-5"    # MORGENMØTE: 07.30 norsk vintertid / 08.30 sommertid (før Oslo Børs åpner 09.00)
+    - cron: "30 21 * * 1-5"   # KVELD: 22.30 / 23.30 – utfører ordrene til dagens åpningskurs (etter at USA har stengt)
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: "mote = morgenmøte, fyll = utfør ordre og oppdater"
+        type: choice
+        options: [fyll, mote]
+        default: fyll
 
 permissions:
   contents: write
@@ -15,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  mote:
+  kjor:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:
@@ -31,19 +38,21 @@ jobs:
       - name: Installer verktøy
         run: pip install curl_cffi certifi
 
-      - name: Team-møte
+      - name: Kjør AI-teamet
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NTFY_KANAL: ${{ secrets.NTFY_KANAL }}
           TZ: Europe/Oslo
-        run: python ai_team.py
+          MODUS: ${{ github.event_name == 'workflow_dispatch' && inputs.modus || (github.event.schedule == '30 6 * * 1-5' && 'mote' || 'fyll') }}
+        run: python ai_team.py "$MODUS"
 
       - name: Lagre data i repoet
         run: |
           git config user.name "AI-teamet"
           git config user.email "ai-team@users.noreply.github.com"
           git add ai_tilstand.json ai_verdi.csv ai_beslutninger.csv ai_kostnad.json ai_rapport.txt saker.json moter nettside.html
-          git commit -m "Møte $(date +%Y-%m-%d)" || echo "Ingen endringer"
+          git commit -m "AI-teamet $(date +%Y-%m-%d) $MODUS" || echo "Ingen endringer"
+          git pull --rebase
           git push
 
       - name: Gjør klar nettsiden
