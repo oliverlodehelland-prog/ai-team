@@ -1,10 +1,10 @@
-AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 14.12.2026 23:16
+AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 14.12.2026 23:40
 Startet 2026-12-14 med 300 000 kr per team. Siste team-møte: 2026-12-14
 
   OSEBX (indeksfond)             300 000 kr    +0.0%
-  AI-teamet                      299 679 kr    -0.1%
-  Regel-teamet (uten AI)         298 751 kr    -0.4%
-  KLP AksjeGlobal                297 358 kr    -0.9%
+  AI-teamet                      299 711 kr    -0.1%
+  Regel-teamet (uten AI)         298 816 kr    -0.4%
+  KLP AksjeGlobal                297 683 kr    -0.8%
 
 AI-teamet eier: MRK (10%), SUBC (10%), HAUTO (10%)
 Kontanter: 210 500 kr. Kurtasje så langt: 400 kr.
