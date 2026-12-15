@@ -41,6 +41,7 @@ from urllib.request import Request, urlopen
 import multibot as mb
 import nettside
 import referent
+import teamdata as td
 import varsel
 
 # ============================================================ INNSTILLINGER
@@ -161,16 +162,29 @@ def overskrifter(ticker, dager=7):
 # ============================================================ AGENTENE
 SYSTEM_NYHET = (
     "Du er NYHETSBOTEN i et lite AI-aksjeteam som paper-trader. Du får overskrifter fra siste uke "
-    "for noen aksjer. For hver aksje: gi en score fra -5 (svært negative nyheter) til +5 (svært positive), "
+    "for noen aksjer, og teamets NOTATBOK: viktige saker fra før som ikke er avgjort ennå (med id). "
+    "For hver aksje: gi en score fra -5 (svært negative nyheter) til +5 (svært positive), "
     "0 hvis ingen nyheter eller bare støy. Se spesielt etter kvartalsrapporter, utbytte, oppkjøp, "
-    "søksmål, ledelsesbytte og nye kontrakter. Vær nøktern: overskrifter er ofte overdrevne. "
-    'Svar KUN med JSON: {"TICKER": {"score": tall, "kort": "maks 20 ord på norsk"}}'
+    "søksmål, ledelsesbytte, nye kontrakter, produkttester/godkjenninger og INNSIDEHANDEL "
+    "(«mandatory notification of trade», «meldepliktig handel», «primary insider» = ledelsen kjøper eller selger egne aksjer; "
+    "kjøp er ofte et godt tegn). Vær nøktern: overskrifter er ofte overdrevne. "
+    "HUKOMMELSE: Hvis en nyhet er viktig også om flere uker (f.eks. en test feilet og ny test kommer senere, en dom ventes, "
+    "en stor kontrakt skal avgjøres, ledelsen kjøpte aksjer), skriv et kort nytt_notat og sett folg_opp til datoen saken "
+    "ventes avgjort hvis den står i nyheten (ellers null). Hvis en nyhet avgjør et notat i notatboka, legg notatets id i lukk. "
+    "Ikke lag notat for vanlig støy, og ikke gjenta et notat som allerede står i notatboka. "
+    'Svar KUN med JSON: {"TICKER": {"score": tall, "kort": "maks 20 ord på norsk", '
+    '"nytt_notat": "maks 25 ord eller null", "folg_opp": "ÅÅÅÅ-MM-DD eller null", "lukk": [id, ...]}}'
 )
 SYSTEM_ANALYTIKER = (
     "Du er ANALYTIKEREN i et lite AI-aksjeteam som paper-trader med lekepenger, med horisont uker til måneder. "
     "Du får rapporter fra prisboten (momentum og trend), risikoboten (hvor lite aksjen faller på dårlige dager) og "
-    "nyhetsboten for hver aksje, alle på skala -5 til +5. Vurder dem samlet. Momentum er hovedsignalet, "
-    "men nyheter kan veie opp eller ned. Ikke finn på fakta du ikke har fått. "
+    "nyhetsboten for hver aksje, alle på skala -5 til +5. I tillegg: analytikernes kursmål (oppside til snittet), "
+    "opp-/nedgraderinger og endrede kursmål siste 30 dager, innsidehandel, kalender (kvartalsrapport/utbytte de neste "
+    "3 ukene), teamets NOTATBOK (viktige saker fra før som ikke er avgjort), MARKEDSBOTEN (olje, renter, dollar, uro) "
+    "og LÆRDOMMER fra læringsboten om hva som har gått bra og dårlig for teamet før. Vurder alt samlet. "
+    "Momentum er hovedsignalet, men nyheter, notater, graderinger og innsidekjøp kan veie opp eller ned. "
+    "Vær ekstra forsiktig med å kjøpe rett før en kvartalsrapport hvis du ikke har god grunn. "
+    "Følg lærdommene når de passer. Ikke finn på fakta du ikke har fått. "
     'Svar KUN med JSON: {"TICKER": {"anbefaling": "KJØP"|"HOLD"|"SELG", "sikkerhet": 1-5, '
     '"begrunnelse": "maks 25 ord på norsk"}}'
 )
@@ -188,6 +202,7 @@ SYSTEM_FORVALTER = (
 
 def nyhetsboten(univers):
     resultat, alle_o = {}, {}
+    bok = td.notatbok()
     liste = list(univers)
     for i in range(0, len(liste), AKSJER_PER_NYHETSKALL):
         bit = liste[i:i + AKSJER_PER_NYHETSKALL]
@@ -198,42 +213,60 @@ def nyhetsboten(univers):
             navn = mb.AKSJER[t][0]
             if o:
                 har_nyheter.append(navn)
-                tekst.append(f"{navn} ({mb.AKSJER[t][1]}, {mb.AKSJER[t][2]}):\n- " + "\n- ".join(o))
+                notater = td.aktive_notater(navn, bok)
+                nb = ("\n  Notatboka: " + "; ".join(f"id {n['id']} [{n['dato']}] {n['tekst']}" for n in notater)) if notater else ""
+                tekst.append(f"{navn} ({mb.AKSJER[t][1]}, {mb.AKSJER[t][2]}):\n- " + "\n- ".join(o) + nb)
             else:
                 resultat[t] = {"score": 0, "kort": "ingen nyheter siste uke"}
             time.sleep(0.2)
         if not har_nyheter:
             continue
         if FAKE:
-            svar = {n: {"score": 1, "kort": "kvartalsrapport på vei (falsk test)"} for n in har_nyheter}
+            svar = {n: {"score": 1, "kort": "kvartalsrapport på vei (falsk test)",
+                        "nytt_notat": "falsk test: ny produkttest ventes", "folg_opp": "2027-01-20"} for n in har_nyheter}
         else:
             svar = spor_ai(MODELL_NYHET, SYSTEM_NYHET, "\n\n".join(tekst), 1500)
         for t in bit:
             n = mb.AKSJER[t][0]
             if n in svar:
                 s = svar[n]
-                resultat[t] = {"score": max(-5, min(5, float(s.get("score", 0)))), "kort": str(s.get("kort", ""))[:150],
+                try:
+                    score = max(-5, min(5, float(s.get("score", 0))))
+                except (TypeError, ValueError):
+                    score = 0
+                resultat[t] = {"score": score, "kort": str(s.get("kort", ""))[:150],
                                "overskrifter": alle_o.get(t, [])}
+                if s.get("nytt_notat") or s.get("lukk"):
+                    td.oppdater_notatbok(n, s)
             elif t not in resultat:
                 resultat[t] = {"score": 0, "kort": "nyhetsboten svarte ikke"}
     return resultat
 
 
-def analytikeren(univers, pris, risiko, mom, trend, nyheter, eier):
-    linjer = ["Aksje | marked | bransje | pris | risiko | nyheter | opp siste år | trend | eier vi den? | nyhet kort"]
+def analytikeren(univers, pris, risiko, mom, trend, nyheter, eier, data=None, marked=None):
+    data = data or {}
+    bok = td.notatbok()
+    linjer = []
+    if marked and marked.get("tekst"):
+        linjer.append("MARKEDSBOTEN:\n" + marked["tekst"] + "\n")
+    linjer.append("Aksje | marked | bransje | pris | risiko | nyheter | opp siste år | trend | eier vi den? | nyhet kort | "
+                  "kursmål | graderinger 30d | innsidehandel | kalender | notatbok")
     for t in pris:
         n = nyheter.get(t, {"score": 0, "kort": ""})
+        km, gr, inn, kal = td.aksjedata_tekst(data.get(t))
         linjer.append(f"{mb.AKSJER[t][0]} | {mb.AKSJER[t][1]} | {mb.AKSJER[t][2]} | {pris[t]:+.1f} | "
                       f"{risiko[t]:+.1f} | {n['score']:+.0f} | {mom[t]:+.0%} | "
-                      f"{'over' if trend[t] else 'under'} 200d | {'ja' if t in eier else 'nei'} | {n['kort']}")
+                      f"{'over' if trend[t] else 'under'} 200d | {'ja' if t in eier else 'nei'} | {n['kort']} | "
+                      f"{km} | {gr} | {inn} | {kal} | {td.notat_tekst(mb.AKSJER[t][0], bok) or '–'}")
+    linjer.append(td.laerdommer_tekst())
     if FAKE:
         return {mb.AKSJER[t][0]: {"anbefaling": "KJØP" if pris[t] + n_s > 2 else ("HOLD" if pris[t] > 0 else "SELG"),
                                   "sikkerhet": 3, "begrunnelse": "falsk test"}
                 for t in pris for n_s in [nyheter.get(t, {"score": 0})["score"]]}
-    return spor_ai(MODELL_SMART, SYSTEM_ANALYTIKER, "\n".join(linjer), 6000)
+    return spor_ai(MODELL_SMART, SYSTEM_ANALYTIKER, "\n".join(linjer), 8000)
 
 
-def forvalteren(analyse, eier):
+def forvalteren(analyse, eier, marked=None):
     kjop = {k: v for k, v in analyse.items() if v.get("anbefaling") in ("KJØP", "HOLD")}
     start = ("" if len(eier) >= 5 else f"VI EIER BARE {len(eier)} AKSJER: Regelen om maks 3 kjøp per dag gjelder IKKE i dag. "
              "Bygg opp porteføljen nå, med opptil 10 aksjer.\n")
@@ -242,6 +275,9 @@ def forvalteren(analyse, eier):
              "\n".join(f"{k}: {v['anbefaling']} (sikkerhet {v.get('sikkerhet', '?')}) – "
                        f"{[x for x in mb.AKSJER.values() if x[0] == k][0][1:]} – {v.get('begrunnelse', '')}"
                        for k, v in kjop.items()))
+    if marked and marked.get("signaler"):
+        tekst += "\n\nMARKEDSBOTEN: " + "; ".join(marked["signaler"])
+    tekst += td.laerdommer_tekst()
     if FAKE:
         beste = [k for k, v in kjop.items() if v["anbefaling"] == "KJØP"][:10]
         return {"portefolje": {k: 0.1 for k in beste}, "kontanter": 1 - 0.1 * len(beste), "kommentar": "falsk test"}
@@ -372,10 +408,13 @@ def fyll_ordre(st, datoer, apning_nok, logg):
     if k is None:
         return None
     kurs_a = {t: apning_nok[t][k] for t in apning_nok if apning_nok[t][k]}
+    td.registrer_bidrag(st, kurs_a, datoer[k])        # fra gårsdagens slutt til åpning, før vi handler
     for team, navn in (("regel", "Regel-teamet"), ("ai", "AI-teamet")):
         if o.get(team) is not None:
             grunner = {t: g + " (utført til åpningskurs)" for t, g in (o.get("grunner_" + team) or {}).items()}
             bytt(st[team], o[team], kurs_a, navn, datoer[k], grunner, logg)
+    for t in st["ai"]["antall"]:                       # nye aksjer regnes fra kjøpskursen
+        st.setdefault("forrige_kurs_ai", {}).setdefault(t, kurs_a.get(t))
     st["ordre"] = None
     st["siste_utfort"] = datoer[k]
     return datoer[k]
@@ -383,6 +422,8 @@ def fyll_ordre(st, datoer, apning_nok, logg):
 
 def main():
     tving = "--mote" in sys.argv
+    if "sjekk" in sys.argv:
+        return sjekk()
     if "fyll" in sys.argv:
         modus = "fyll"
     elif "mote" in sys.argv or tving:
@@ -421,6 +462,17 @@ def main():
         vu = [x for x in verden_usd[i - 199: i + 1] if x]
         verden_over = verden_usd[i] > mb.snitt(vu)
         referat.append(f"TEAM-MØTE {idag} (basert på sluttkurser {dato})  –  {len(univers)} aksjer i filteret")
+        td.rydd_notatbok()
+        print("  Markedsboten sjekker olje, renter, dollar og uro …")
+        marked = td.markedsboten()
+        print("  Henter kursmål, graderinger, innsidehandel og kalender …")
+        data = {}
+        for t in pris:
+            try:
+                data[t] = td.aksjedata(t)
+            except Exception:
+                data[t] = {}
+        referat.append("\nMARKEDSBOTEN:\n" + (marked["tekst"] or "fikk ikke hentet markedsdata"))
 
         # --- regel-teamet (ingen AI)
         r_analyse = mb.analytikeren(pris, risiko, mom)
@@ -437,9 +489,9 @@ def main():
             nyheter = nyhetsboten(pris)
             print("  Analytikeren vurderer …")
             eier = [mb.AKSJER[t][0] for t in st["ai"]["antall"]]
-            analyse = analytikeren(univers, pris, risiko, mom, trend, nyheter, set(st["ai"]["antall"]))
+            analyse = analytikeren(univers, pris, risiko, mom, trend, nyheter, set(st["ai"]["antall"]), data, marked)
             print("  Forvalteren setter sammen porteføljen …")
-            plan = forvalteren(analyse, eier)
+            plan = forvalteren(analyse, eier, marked)
             fall = verdi(st["ai"], kurs) / st["ai"]["topp"] - 1
             v_naa = verdi(st["ai"], kurs)
             naa_andel = {t: n * kurs[t] / v_naa for t, n in st["ai"]["antall"].items() if kurs.get(t)}
@@ -471,6 +523,7 @@ def main():
                 dagens_saker = {}
                 referat.append(f"(referenten feilet: {e})")
             mote_json = {"dato": idag, "basert_paa": dato, "kommentar": plan.get("kommentar", ""), "risikosjef": notater,
+                         "marked": marked.get("signaler", []),
                          "handler": [{"aksje": mb.AKSJER[t][0], "handling": h,
                                       "andel": f"{godkjent.get(t, 0):.0%}" if h == "KJØP" else ""} for t, h in handlet.items()],
                          "saker": dagens_saker,
@@ -573,7 +626,24 @@ def main():
         w.writerows(rader[d] for d in sorted(rader))
     for k in ("ai", "regel"):
         st[k]["topp"] = max(st[k]["topp"], verdi(st[k], kurs))
+    td.registrer_bidrag(st, kurs, dato)                # fra åpning (eller i går) til dagens slutt
     TILSTAND.write_text(json.dumps(st, indent=1))
+
+    # --- markedet, etterpå-sjekk og læringsboten (lærdommer skrives maks én gang i uka, i kveldskjøringen)
+    try:
+        marked_naa = marked if mote else td.markedsboten()
+    except Exception:
+        marked_naa = {"rader": [], "tekst": "", "signaler": []}
+    verdi_rader = list(csv.DictReader(open(VERDI)))
+    sjekk_liste = td.etterpaa_sjekk(LOGG, datoer, kurs_nok, osebx, verden_nok)
+    if modus == "fyll" and td.trenger_laering() and (FAKE or api_nokkel()):
+        try:
+            print("\nLæringsboten ser på hva som har gått bra og dårlig …")
+            td.laeringsboten(spor_ai, MODELL_NYHET, sjekk_liste, marked_naa.get("tekst", ""), verdi_rader)
+        except Budsjett:
+            pass
+        except Exception as e:
+            print(f"(læringsboten feilet: {e})")
 
     L = [f"AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert {datetime.now():%d.%m.%Y %H:%M}",
          f"Startet {st['start']} med {mb.STARTKAPITAL:,.0f} kr per team. Siste team-møte: {st['siste_mote']}".replace(",", " "), ""]
@@ -591,6 +661,14 @@ def main():
                                              for t, n in st["ai"]["antall"].items() if kurs.get(t)) or "bare kontanter"))
     L.append(f"Kontanter: {st['ai']['kontanter']:,.0f} kr. Kurtasje så langt: {st['ai']['kostnader']:,.0f} kr.".replace(",", " "))
     L.append(f"AI-kostnad denne måneden: {maanedens_kostnad():.2f} kr av maks {MAKS_KR_PER_MND:.0f} kr.")
+    L += ["", "HVORFOR GIKK VI OPP/NED SISTE UKE: " + td.hvorfor_tekst(verdi_rader, 7)]
+    ts = td.treffsikkerhet(sjekk_liste)
+    if ts:
+        L.append("ETTERPÅ-SJEKK: " + "; ".join(f"etter 1 {'uke' if k == 'uke' else ('måned' if k == 'mnd' else 'kvartal')}: "
+                                               f"{v['riktige']} av {v['antall']} handler slo indeksen"
+                                               for k, v in ts.items()))
+    if marked_naa.get("signaler"):
+        L.append("MARKEDSBOTEN: " + "; ".join(marked_naa["signaler"]))
     if referat:
         L += ["", *referat]
     (RAPPORT).write_text("\n".join(L))
@@ -650,7 +728,10 @@ def main():
     side = nettside.lag(beholdning, st["ai"]["kontanter"], maanedens_kostnad(), MAKS_KR_PER_MND,
                         st["ai"]["kostnader"], st["start"], st["siste_mote"], detaljer,
                         ventende, st["ordre"]["besluttet"] if st.get("ordre") else None,
-                        kursmaal=kursmaal, kjop_margin=KJOP_MARGIN)
+                        kursmaal=kursmaal, kjop_margin=KJOP_MARGIN,
+                        marked=marked_naa, sjekk=sjekk_liste, hvorfor=td.hvorfor_tekst(verdi_rader, 7),
+                        kalender={navn: td.kalender_tekst(td.aksjedata(t), 45) for t in st["ai"]["antall"]
+                                  for navn in [mb.AKSJER[t][0]]})
     print(f"\nNettside: {side}")
 
     # --- varsling
@@ -671,6 +752,24 @@ def main():
         else:
             varsel.send("AI-teamet: ingen endringer i dag",
                         f"Teamet beholder porteføljen. Verdi {v_ai:,.0f} kr ({endring}).".replace(",", " "), ssl_ctx=mb.SSL)
+
+
+def sjekk():
+    """Test av de nye datakildene på ekte data. Endrer ingenting i porteføljen."""
+    print("SJEKK – markedsboten:")
+    m = td.markedsboten()
+    print(m["tekst"] or "  (ingen markedsdata)")
+    st = json.loads(TILSTAND.read_text()) if TILSTAND.exists() else {"ai": {"antall": {}}}
+    test = list(st["ai"]["antall"]) + ["EQNR.OL", "DNB.OL", "AAPL", "NVDA"]
+    print("\nSJEKK – aksjedata (kursmål | graderinger | innside | kalender):")
+    for t in test:
+        d = td.aksjedata(t)
+        print(f"  {mb.AKSJER.get(t, (t,))[0]:7} " + " | ".join(td.aksjedata_tekst(d)) + (f"  innside: {d['innside']['siste']}" if d.get("innside", {}).get("siste") else ""))
+    print("\nSJEKK – nyhetsoverskrifter for første aksje:")
+    for o in overskrifter(test[0]):
+        print("  -", o)
+    print("\nSJEKK – notatbok:", json.dumps(td.notatbok(), ensure_ascii=False)[:500])
+    print("Ferdig. Ingenting i porteføljen er endret.")
 
 
 if __name__ == "__main__":

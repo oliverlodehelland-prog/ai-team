@@ -9,6 +9,7 @@ from datetime import datetime
 from pathlib import Path
 
 import multibot as mb
+import teamdata as td
 
 MAPPE = Path(__file__).resolve().parent
 
@@ -22,7 +23,8 @@ def kr(x):
 
 
 def lag(beholdning, kontanter, ai_kost_mnd, ai_kost_maks, handelskost, start, siste_mote, detaljer=None,
-        ventende=None, besluttet=None, kursmaal=None, kjop_margin=0.15):
+        ventende=None, besluttet=None, kursmaal=None, kjop_margin=0.15, marked=None, sjekk=None, hvorfor=None,
+        kalender=None):
     """beholdning: liste med dict(navn, marked, bransje, andel, verdi)"""
     verdi = _les_csv(MAPPE / "ai_verdi.csv")
     logg = _les_csv(MAPPE / "ai_beslutninger.csv")
@@ -82,6 +84,9 @@ def lag(beholdning, kontanter, ai_kost_mnd, ai_kost_maks, handelskost, start, si
             serie[k] = [float(r[k]) if r.get(k) else None for r in verdi]
     ekstra_navn = {k: n for k, (n, _, _) in mb.EKSTRA_INDEKSER.items() if k in serie}
     kursmaal_html = lag_kursmaal(kursmaal or [], kjop_margin)
+    laering_html = lag_laering(hvorfor, sjekk or [])
+    marked_html = lag_marked(marked or {})
+    notat_html = lag_notater(kalender or {})
     datoer = [r["dato"] for r in verdi]
 
     cj = MAPPE / "chart.umd.min.js"   # grafbiblioteket legges inn i siden, så den virker uten internett
@@ -135,6 +140,7 @@ tr.klikk,td.klikk{{cursor:pointer}}tr.klikk:hover td{{background:var(--bg)}}.pil
 .maal{{position:relative;height:38px;margin:26px 6px 8px}}.maal .linje{{position:absolute;top:16px;left:0;right:0;height:6px;border-radius:3px;background:var(--linje)}}
 .maal .pkt{{position:absolute;top:8px;width:3px;height:22px;border-radius:2px}}.maal .lbl2{{position:absolute;top:-18px;font-size:11.5px;transform:translateX(-50%);white-space:nowrap}}
 .rad2{{display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid var(--linje);font-size:14px}}
+.bidrag{{display:grid;grid-template-columns:90px 1fr 90px;gap:8px;align-items:center;font-size:14px;padding:3px 0}}.strek{{height:8px;background:var(--bg);border-radius:4px;overflow:hidden}}.strek i{{display:block;height:100%;border-radius:4px}}h5.ov{{margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}}
 pre{{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;margin:8px 0 0}}
 </style></head><body><main>
 <h1>Helland AI-team</h1>
@@ -142,7 +148,7 @@ pre{{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;margin:8px 
 oppdatert {datetime.now():%d.%m.%Y kl. %H:%M}</div>
 <div class="rad">{kort_html}</div>
 <h2>Utvikling</h2><div class="boks"><div style="position:relative;height:300px"><canvas id="graf"></canvas></div></div>
-{ordre_html}{kursmaal_html}<h2>Dette eier AI-teamet nå</h2><p class="dim" style="margin-top:-4px">Trykk på en aksje for graf, selskap, eiere og kursmål.</p><div class="boks"><table>{rader}</table>
+{laering_html}{ordre_html}{marked_html}{kursmaal_html}{notat_html}<h2>Dette eier AI-teamet nå</h2><p class="dim" style="margin-top:-4px">Trykk på en aksje for graf, selskap, eiere og kursmål.</p><div class="boks"><table>{rader}</table>
 <p class="dim">Kontanter: {kr(kontanter)} kr · Handelskostnader så langt: {kr(handelskost)} kr ·
 AI-kostnad denne måneden: {ai_kost_mnd:.2f} av maks {ai_kost_maks:.0f} kr</p></div>
 <h2>Møtene</h2>{mote_html}
@@ -169,6 +175,71 @@ else{{document.getElementById('graf').outerHTML='<p class=dim>Grafen kommer når
 </body></html>"""
     (MAPPE / "nettside.html").write_text(side, encoding="utf-8")
     return MAPPE / "nettside.html"
+
+
+def _p(x):
+    return "–" if x is None else f"{x:+.1%}".replace(".", ",")
+
+
+def lag_laering(hvorfor, sjekk):
+    """«Hvorfor gikk vi opp/ned», bidrag per aksje, lærdommer og etterpå-sjekk av handlene."""
+    ld = td._les(td.LAERDOM, {})
+    def bidrag_liste(b):
+        if not b:
+            return "<p class=dim>Ingen tall ennå – kommer etter neste kveldskjøring.</p>"
+        maks = max(abs(v) for v in b.values()) or 1
+        rader = "".join(
+            f"<div class=bidrag><span>{_e(n)}</span><span class=strek><i style='width:{abs(v) / maks * 100:.0f}%;"
+            f"background:var(--{'opp' if v >= 0 else 'ned'})'></i></span><span class='num {'opp' if v >= 0 else 'ned'}'>"
+            f"{v:+,.0f} kr</span></div>".replace(",", " ")
+            for n, v in sorted(b.items(), key=lambda x: x[1]))
+        return rader
+    ts = td.treffsikkerhet(sjekk)
+    treff = " · ".join(f"etter 1 {'uke' if k == 'uke' else ('måned' if k == 'mnd' else 'kvartal')}: <b>{v['riktige']} av {v['antall']}</b> "
+                       f"slo indeksen (snitt {_p(v['snitt'])})" for k, v in ts.items()) or "Ingen handler er gamle nok ennå (minst 1 uke)."
+    laerdom = ("<ul>" + "".join(f"<li>{_e(x)}</li>" for x in ld.get("laerdommer", [])) + "</ul>") if ld.get("laerdommer") else \
+        f"<p class=dim>{_e(ld.get('merknad') or 'Læringsboten skriver lærdommer én gang i uka når det finnes nok handler å lære av.')}</p>"
+    tabell = "".join(
+        f"<tr><td class=dim>{_e(r['dato'])}</td><td><span class='tag {r['handling'].lower()}'>{_e(r['handling'])}</span> <b>{_e(r['aksje'])}</b></td>"
+        f"<td class='num {'opp' if (r.get('uke') or 0) > 0 else ('ned' if r.get('uke') is not None else '')}'>{_p(r.get('uke'))}</td>"
+        f"<td class='num {'opp' if (r.get('mnd') or 0) > 0 else ('ned' if r.get('mnd') is not None else '')}'>{_p(r.get('mnd'))}</td>"
+        f"<td class=hvorfor>{_e(r['grunn'])}</td></tr>" for r in reversed(sjekk[-30:]))
+    return f"""<h2>Hvorfor gikk vi opp eller ned?</h2><div class=boks>
+<p style="margin-top:0">{_e(hvorfor or '')}</p>
+{f"<p><b>Læringsboten ({_e(ld.get('dato'))}):</b> {_e(ld.get('hvorfor'))}</p>" if ld.get('hvorfor') and ld.get('laerdommer') else ''}
+<div class=to><div><h5 class=ov>Siste uke</h5>{bidrag_liste(td.bidrag_oppsummering(7))}</div>
+<div><h5 class=ov>Siden start</h5>{bidrag_liste(td.bidrag_oppsummering())}</div></div>
+<h5 class=ov>Lærdommer teamet tar med seg</h5>{laerdom}
+<details><summary>Etterpå-sjekk av hver handel</summary><p class=dim>Tallet er hvor mye bedre (+) eller dårligere (−) handelen gikk enn indeksen i samme marked.
+For et salg er + bra: aksjen gikk dårligere enn indeksen etter at vi solgte. {treff}</p>
+<table><tr class=dim><td>Dato</td><td>Handel</td><td class=num>1 uke</td><td class=num>1 mnd</td><td>Grunnen da</td></tr>{tabell or "<tr><td colspan=5 class=dim>Ingen handler ennå.</td></tr>"}</table></details>
+</div>"""
+
+
+def lag_marked(m):
+    if not m.get("rader"):
+        return ""
+    rader = "".join(f"<tr><td>{_e(r['navn'])}</td><td class=num>{r['verdi']:.2f}</td><td class='num {'opp' if (r.get('uke') or 0) >= 0 else 'ned'}'>{_p(r.get('uke'))}</td>"
+                    f"<td class='num {'opp' if (r.get('mnd') or 0) >= 0 else 'ned'}'>{_p(r.get('mnd'))}</td></tr>" for r in m["rader"])
+    sig = ("<ul>" + "".join(f"<li>{_e(x)}</li>" for x in m["signaler"]) + "</ul>") if m.get("signaler") else "<p class=dim>Ingen spesielle signaler.</p>"
+    return (f"<h2>Markedet nå</h2><p class=dim style='margin-top:-4px'>Markedsboten følger det som drar hele børsen opp og ned. "
+            f"Mye av Oslo Børs følger oljeprisen.</p><div class=boks><table><tr class=dim><td></td><td class=num>Nå</td>"
+            f"<td class=num>1 uke</td><td class=num>1 mnd</td></tr>{rader}</table>{sig}</div>")
+
+
+def lag_notater(kalender):
+    bok = td.notatbok()
+    aktive = [(n, x) for n, xs in bok.items() for x in xs if x.get("aktiv", True)]
+    kal = [(n, k) for n, k in kalender.items() if k and k != "–"]
+    if not aktive and not kal:
+        return ""
+    nb = "".join(f"<tr><td><b>{_e(n)}</b></td><td class=dim>{_e(x['dato'])}</td><td>{_e(x['tekst'])}</td>"
+                 f"<td class=dim>{_e(x.get('folg_opp') or '')}</td></tr>" for n, x in sorted(aktive, key=lambda y: y[1]["dato"], reverse=True))
+    kh = "".join(f"<li><b>{_e(n)}</b>: {_e(k)}</li>" for n, k in kal)
+    return (f"<h2>Notatboka og kalenderen</h2><p class=dim style='margin-top:-4px'>Notatboka er teamets hukommelse: viktige saker "
+            f"(f.eks. en test som feilet og en ny som kommer) huskes til de er avgjort, ikke bare én uke.</p><div class=boks>"
+            + (f"<table><tr class=dim><td>Aksje</td><td>Skrevet</td><td>Notat</td><td>Følg opp</td></tr>{nb}</table>" if nb else "<p class=dim>Ingen åpne saker i notatboka.</p>")
+            + (f"<h5 class=ov>Kommende hendelser for aksjene vi eier</h5><ul>{kh}</ul>" if kh else "") + "</div>")
 
 
 ANB_NO = {"strong_buy": "Sterkt kjøp", "buy": "Kjøp", "hold": "Hold", "underperform": "Svakere enn markedet",
@@ -280,9 +351,10 @@ def lag_moter(moter_json, moter_txt):
         handler = m.get("handler") or []
         overskrift = ", ".join(f"{h['handling']} {h['aksje']}" for h in handler) or "Ingen endringer"
         risiko = "; ".join(m.get("risikosjef") or []) or "Godkjente alt."
+        mk = "; ".join(m.get("marked") or [])
         nyheter = "".join(f"<li><b>{_e(x['aksje'])}</b> {x['score']:+} – {_e(x['kort'])}</li>" for x in (m.get("nyheter") or [])[:12])
         innhold = f"""<div class=forvalter><b>Forvalteren:</b> {_e(m.get('kommentar')) or '–'}<br>
-<span class=dim><b>Risikosjefen:</b> {_e(risiko)}</span></div>
+<span class=dim><b>Risikosjefen:</b> {_e(risiko)}</span>{f"<br><span class=dim><b>Markedsboten:</b> {_e(mk)}</span>" if mk else ""}</div>
 {''.join(sak_html(s) for s in saker.values())}
 {'<details><summary>Hva nyhetsboten fant om andre aksjer</summary><ul>' + nyheter + '</ul></details>' if nyheter else ''}"""
         tittel = f"<h3>Møte {_e(_dagtekst(m.get('dato', '')).split(' (')[0])}</h3><span class=dim>{_e(overskrift)}</span>"
