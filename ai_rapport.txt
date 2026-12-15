@@ -1,11 +1,28 @@
-AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 14.12.2026 23:40
+AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 15.12.2026 23:37
 Startet 2026-12-14 med 300 000 kr per team. Siste team-møte: 2026-12-14
 
-  OSEBX (indeksfond)             300 000 kr    +0.0%
-  AI-teamet                      299 711 kr    -0.1%
-  Regel-teamet (uten AI)         298 816 kr    -0.4%
-  KLP AksjeGlobal                297 683 kr    -0.8%
+  Nasdaq 100 (USA-teknologi)       301 134 kr    +0.4%
+  S&P 500 (USA)                    299 783 kr    -0.1%
+  STOXX Europe 600                 299 683 kr    -0.1%
+  MSCI ACWI (hele verden)          298 550 kr    -0.5%
+  AI-teamet                        298 009 kr    -0.7%
+  Regel-teamet (uten AI)           296 782 kr    -1.1%
+  OSEBX (indeksfond)               296 485 kr    -1.2%
+  KLP AksjeGlobal                  294 180 kr    -1.9%
+
+SLÅR AI-TEAMET INDEKSENE? (forskjell i kroner)
+  vs OSEBX (indeksfond)                +1 523 kr  ✓ foran
+  vs KLP AksjeGlobal                   +3 829 kr  ✓ foran
+  vs S&P 500 (USA)                     -1 774 kr  ✗ bak
+  vs Nasdaq 100 (USA-teknologi)        -3 125 kr  ✗ bak
+  vs MSCI ACWI (hele verden)             -541 kr  ✗ bak
+  vs STOXX Europe 600                  -1 675 kr  ✗ bak
 
 AI-teamet eier: MRK (10%), SUBC (10%), HAUTO (10%)
 Kontanter: 210 500 kr. Kurtasje så langt: 400 kr.
 AI-kostnad denne måneden: 2.55 kr av maks 100 kr.
+
+ANALYTIKERNES KURSMÅL (fra Yahoo Finance) – «kjøp under» = minst 15% oppside til snittet
+  MRK     EIER       kurs     135.9  kursmål     161.5 USD (+19%)  kjøp under ca. 140.4  [Kjøp]
+  SUBC    EIER       kurs     371.6  kursmål     397.0 NOK (+7%)  kjøp under ca. 345.2  [Kjøp]
+  HAUTO   EIER       kurs     156.8  kursmål     201.5 NOK (+29%)  kjøp under ca. 175.2  [Kjøp]
