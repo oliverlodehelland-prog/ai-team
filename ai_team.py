@@ -555,6 +555,13 @@ def main():
     i = len(datoer) - 1
     dato = datoer[i]          # siste dag med sluttkurser
     kurs = {t: kurs_nok[t][i] for t in kurs_nok if kurs_nok[t][i]}
+    # sperre: hvis Yahoo sender gamle kurser (skjer av og til rundt midnatt), ikke skriv over nyere tall
+    if VERDI.exists() and "sjekk" not in sys.argv and "backtest" not in sys.argv:
+        sist_lagret = max((r["dato"] for r in csv.DictReader(open(VERDI))), default="")
+        if dato < sist_lagret:
+            print(f"STOPP: kursene fra Yahoo går bare til {dato}, men vi har allerede tall for {sist_lagret}. "
+                  "Yahoo har trolig ikke oppdatert ennå – prøver igjen ved neste kjøring. Ingenting er endret.")
+            return
 
     st = json.loads(TILSTAND.read_text()) if TILSTAND.exists() else {
         "start": dato, "osebx_start": osebx[i], "klp_start": verden_nok[i], "siste_mote": None,
