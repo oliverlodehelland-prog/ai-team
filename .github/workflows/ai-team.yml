@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       modus:
-        description: "mote = morgenmøte, fyll = utfør ordre og oppdater, sjekk = test datakildene (endrer ingenting)"
+        description: "mote = morgenmøte, fyll = utfør ordre og oppdater, sjekk = test datakildene (endrer ingenting), backtest = test på gamle kurser"
         type: choice
-        options: [fyll, mote, sjekk]
+        options: [fyll, mote, sjekk, backtest]
         default: fyll
 
 permissions:
@@ -54,8 +54,8 @@ jobs:
         run: |
           git config user.name "AI-teamet"
           git config user.email "ai-team@users.noreply.github.com"
-          touch notatbok.json ai_bidrag.csv laerdom.json
-          git add ai_tilstand.json ai_verdi.csv ai_beslutninger.csv ai_kostnad.json ai_rapport.txt saker.json moter nettside.html notatbok.json ai_bidrag.csv laerdom.json
+          touch notatbok.json ai_bidrag.csv laerdom.json backtest.json
+          git add ai_tilstand.json ai_verdi.csv ai_beslutninger.csv ai_kostnad.json ai_rapport.txt saker.json moter nettside.html notatbok.json ai_bidrag.csv laerdom.json backtest.json
           git commit -m "AI-teamet $(date +%Y-%m-%d) $MODUS" || echo "Ingen endringer"
           git pull --rebase
           git push
