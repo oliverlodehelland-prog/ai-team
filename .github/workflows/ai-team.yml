@@ -2,8 +2,12 @@ name: AI-teamet
 
 on:
   schedule:
-    - cron: "30 6 * * 1-5"    # MORGENMØTE: 07.30 norsk vintertid / 08.30 sommertid (før Oslo Børs åpner 09.00)
-    - cron: "30 21 * * 1-5"   # KVELD: 22.30 / 23.30 – utfører ordrene til dagens åpningskurs (etter at USA har stengt)
+    # GitHub hopper ofte over kjøringer satt til hel/halv time når det er travelt, derfor skjeve minutter
+    # og en reservekjøring for hver. Det er trygt: møtet holdes bare én gang per dag, og ordre utføres bare én gang.
+    - cron: "17 5 * * 1-5"    # MORGENMØTE: 06.17 norsk vintertid / 07.17 sommertid (før Oslo Børs åpner 09.00)
+    - cron: "7 6 * * 1-5"     # reserve-morgenmøte: 07.07 / 08.07
+    - cron: "17 21 * * 1-5"   # KVELD: 22.17 / 23.17 – utfører ordrene til dagens åpningskurs (etter at USA har stengt)
+    - cron: "47 21 * * 1-5"   # reserve-kveld: 22.47 / 23.47
   workflow_dispatch:
     inputs:
       modus:
@@ -43,7 +47,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NTFY_KANAL: ${{ secrets.NTFY_KANAL }}
           TZ: Europe/Oslo
-          MODUS: ${{ github.event_name == 'workflow_dispatch' && inputs.modus || (github.event.schedule == '30 6 * * 1-5' && 'mote' || 'fyll') }}
+          MODUS: ${{ github.event_name == 'workflow_dispatch' && inputs.modus || 'auto' }}   # auto: før kl. 12 = møte, etter = kveld
         run: python ai_team.py "$MODUS"
 
       - name: Lagre data i repoet
