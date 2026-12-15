@@ -32,5 +32,11 @@
   "kostnader": 1125.4199999999998,
   "handler": 10
  },
- "ordre": null
+ "ordre": null,
+ "forrige_kurs_ai": {
+  "MRK": 1370.9222599000786,
+  "SUBC.OL": 371.6000061035156,
+  "HAUTO.OL": 156.8000030517578
+ },
+ "forrige_kostnader_ai": 399.56
 }
