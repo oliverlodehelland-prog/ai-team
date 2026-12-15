@@ -24,7 +24,7 @@ def kr(x):
 
 def lag(beholdning, kontanter, ai_kost_mnd, ai_kost_maks, handelskost, start, siste_mote, detaljer=None,
         ventende=None, besluttet=None, kursmaal=None, kjop_margin=0.15, marked=None, sjekk=None, hvorfor=None,
-        kalender=None):
+        kalender=None, rente=None):
     """beholdning: liste med dict(navn, marked, bransje, andel, verdi)"""
     verdi = _les_csv(MAPPE / "ai_verdi.csv")
     logg = _les_csv(MAPPE / "ai_beslutninger.csv")
@@ -87,6 +87,10 @@ def lag(beholdning, kontanter, ai_kost_mnd, ai_kost_maks, handelskost, start, si
     laering_html = lag_laering(hvorfor, sjekk or [])
     marked_html = lag_marked(marked or {})
     notat_html = lag_notater(kalender or {})
+    backtest_html = lag_backtest()
+    rente = rente or {}
+    rente_tekst = (f" · På rentekonto: {kr(rente.get('fond', 0))} kr" + (f" (+ {kr(rente['paa_vei'])} kr på vei til kontoen)" if rente.get("paa_vei") else "")
+                   + f" · Renter så langt: {kr(rente.get('renter', 0))} kr") if rente else ""
     datoer = [r["dato"] for r in verdi]
 
     cj = MAPPE / "chart.umd.min.js"   # grafbiblioteket legges inn i siden, så den virker uten internett
@@ -149,9 +153,11 @@ oppdatert {datetime.now():%d.%m.%Y kl. %H:%M}</div>
 <div class="rad">{kort_html}</div>
 <h2>Utvikling</h2><div class="boks"><div style="position:relative;height:300px"><canvas id="graf"></canvas></div></div>
 {laering_html}{ordre_html}{marked_html}{kursmaal_html}{notat_html}<h2>Dette eier AI-teamet nå</h2><p class="dim" style="margin-top:-4px">Trykk på en aksje for graf, selskap, eiere og kursmål.</p><div class="boks"><table>{rader}</table>
-<p class="dim">Kontanter: {kr(kontanter)} kr · Handelskostnader så langt: {kr(handelskost)} kr ·
+<p class="dim">Kontanter på konto: {kr(kontanter)} kr{rente_tekst} · Handelskostnader så langt: {kr(handelskost)} kr ·
 AI-kostnad denne måneden: {ai_kost_mnd:.2f} av maks {ai_kost_maks:.0f} kr</p></div>
+{f'<p class=dim>Penger som ikke står i aksjer, står på en rentekonto med ca. {str(round(rente.get("sats", 0) * 100, 1)).replace(".", ",")} % rente (anslag), og kan tas ut samme dag – slik familieselskapet gjør. Da er pengene alltid i arbeid, og teamet kan kjøpe med en gang, også når børsen har falt mye. Bare {rente.get("buffer", 0):.0%} står som vanlige kontanter.</p>' if rente else ""}
 <h2>Møtene</h2>{mote_html}
+{backtest_html}
 <h2>Alle handler</h2><div class="boks"><table id="handler">{handler or '<tr><td class=dim>Ingen handler ennå.</td></tr>'}</table></div>
 <p class="dim">Dette er en simulering. Ingen ekte penger er brukt, og resultater fra en test er ingen garanti for fremtiden.</p>
 </main>
@@ -214,6 +220,31 @@ def lag_laering(hvorfor, sjekk):
 For et salg er + bra: aksjen gikk dårligere enn indeksen etter at vi solgte. {treff}</p>
 <table><tr class=dim><td>Dato</td><td>Handel</td><td class=num>1 uke</td><td class=num>1 mnd</td><td>Grunnen da</td></tr>{tabell or "<tr><td colspan=5 class=dim>Ingen handler ennå.</td></tr>"}</table></details>
 </div>"""
+
+
+def lag_backtest():
+    import backtest
+    d = td._les(backtest.FIL, {})
+    if not d.get("rader"):
+        return ""
+    rader = "".join(
+        f"<tr><td><b>{_e(r['navn'])}</b></td><td class='num {'opp' if r['totalt'] >= 0 else 'ned'}'>{_p(r['totalt'])}</td>"
+        f"<td class=num>{_p(r['per_aar_snitt'])}</td><td class='num ned'>{_p(r['verste_fall'])}</td>"
+        + "".join(f"<td class='num {'opp' if v >= 0 else 'ned'}'>{_p(v)}</td>" for v in r["aar"].values()) + "</tr>"
+        for r in sorted(d["rader"], key=lambda r: -r["slutt"]))
+    aar = "".join(f"<td class=num>{a}</td>" for a in d["rader"][0]["aar"])
+    farger = ["#1f4fd8", "#9b59b6", "#e67e22", "#7f8c8d"]
+    sett = ",".join(f"{{label:{json.dumps(n, ensure_ascii=False)},data:{json.dumps(v)},borderColor:'{farger[k % 4]}',borderWidth:{2 if k < 2 else 1.3},pointRadius:0}}"
+                    for k, (n, v) in enumerate(d["graf"]["serier"].items()))
+    return f"""<h2>Test på gamle kurser</h2><p class=dim style='margin-top:-4px'>Regel-teamet (uten AI) kjørt med dagens regler fra {_e(d['fra'])} til {_e(d['til'])}, med kurtasje og rente på pengene som ikke står i aksjer.
+Viser om strategien hadde holdt også i dårlige år som 2022, og om det hjelper å ha mindre i aksjer som svinger mye. AI-teamet kan ikke testes slik, fordi AI-en allerede vet hva som skjedde.</p>
+<div class=boks><div style="position:relative;height:260px"><canvas id="graf_bt"></canvas></div>
+<table style="margin-top:12px"><tr class=dim><td></td><td class=num>Totalt</td><td class=num>Per år</td><td class=num>Verste fall</td>{aar}</tr>{rader}</table>
+<p class=dim>Obs: aksjelista er laget i dag, så selskaper som gikk konkurs før er ikke med. Det gjør testen litt for snill. At noe gikk bra før, er ingen garanti.</p></div>
+<script>window.addEventListener('load',()=>{{if(!window.Chart)return;const f=getComputedStyle(document.body).color;
+new Chart(document.getElementById('graf_bt'),{{type:'line',data:{{labels:{json.dumps(d['graf']['datoer'])},datasets:[{sett}]}},
+options:{{maintainAspectRatio:false,interaction:{{mode:'index',intersect:false}},plugins:{{legend:{{labels:{{color:f}}}}}},
+scales:{{x:{{ticks:{{color:f,maxTicksLimit:6,maxRotation:0}}}},y:{{ticks:{{color:f}}}}}}}}}});}});</script>"""
 
 
 def lag_marked(m):
@@ -352,10 +383,13 @@ def lag_moter(moter_json, moter_txt):
         overskrift = ", ".join(f"{h['handling']} {h['aksje']}" for h in handler) or "Ingen endringer"
         risiko = "; ".join(m.get("risikosjef") or []) or "Godkjente alt."
         mk = "; ".join(m.get("marked") or [])
+        adv = "".join(f"<li><b>{_e(x['aksje'])}</b> <span class='chip {'n' if x['risiko'] >= 4 else ''}'>risiko {x['risiko']}/5</span> {_e(x['mot'])}</li>"
+                      for x in (m.get("advokat") or []))
         nyheter = "".join(f"<li><b>{_e(x['aksje'])}</b> {x['score']:+} – {_e(x['kort'])}</li>" for x in (m.get("nyheter") or [])[:12])
         innhold = f"""<div class=forvalter><b>Forvalteren:</b> {_e(m.get('kommentar')) or '–'}<br>
 <span class=dim><b>Risikosjefen:</b> {_e(risiko)}</span>{f"<br><span class=dim><b>Markedsboten:</b> {_e(mk)}</span>" if mk else ""}</div>
 {''.join(sak_html(s) for s in saker.values())}
+{'<details><summary>Djevelens advokat: argumentene mot kjøpene</summary><ul>' + adv + '</ul></details>' if adv else ''}
 {'<details><summary>Hva nyhetsboten fant om andre aksjer</summary><ul>' + nyheter + '</ul></details>' if nyheter else ''}"""
         tittel = f"<h3>Møte {_e(_dagtekst(m.get('dato', '')).split(' (')[0])}</h3><span class=dim>{_e(overskrift)}</span>"
         if n == 0:

@@ -5,6 +5,7 @@
   MARKEDSBOTEN   olje, renter, dollar, euro og uro i markedet (VIX)
   BIDRAG         hvor mye hver aksje (og kurtasjen) har tjent eller tapt, dag for dag – «hvorfor gikk vi i minus?»
   ETTERPÅ-SJEKK  hvordan gikk hvert kjøp og salg etter 1 uke, 1 måned og 3 måneder, sammenlignet med indeksen
+  VERDSETTELSE   P/E, pris mot bok, gjeld, lønnsomhet og vekst – sammenlignet med andre aksjer i samme bransje
   LÆRINGSBOTEN   leser etterpå-sjekken og bidragene én gang i uka og skriver lærdommer som analytikeren får med seg
 """
 from __future__ import annotations
@@ -116,16 +117,19 @@ def aksjedata(ticker):
                 "anbefaling": ["buy", "hold", "strong_buy"][h % 3], "analytikere": 5 + h % 20,
                 "grad_30d": {"opp": h % 3, "ned": h % 2, "maal_opp": h % 4, "maal_ned": h % 2},
                 "innside": {"kjop": h % 3, "salg": h % 2, "netto_pst": (h % 7 - 3) / 100, "siste": ["CEO kjøpte 10 000 aksjer"]},
-                "rapport": (date.today() + timedelta(days=h % 60)).isoformat(), "utbytte_ex": None}
+                "rapport": (date.today() + timedelta(days=h % 60)).isoformat(), "utbytte_ex": None,
+                "verdi": {"pe": 8 + h % 30, "fwd_pe": 7 + h % 25, "pb": 1 + h % 5, "gjeld_ek": (h % 150) / 100,
+                          "roe": (h % 30) / 100, "margin": (h % 25) / 100, "vekst": (h % 30 - 10) / 100, "utbytte": (h % 6) / 100}}
     mb.CACHE.mkdir(exist_ok=True)
-    fil = mb.CACHE / f"data_{ticker.replace('^', '_')}_{_idag()}.json"
+    fil = mb.CACHE / f"data2_{ticker.replace('^', '_')}_{_idag()}.json"
     if fil.exists():
         return _les(fil, {})
     opener, crumb = referent._yahoo()
     if not opener or not crumb:
         return {}
     url = (f"https://query2.finance.yahoo.com/v10/finance/quoteSummary/{ticker}?modules=price,financialData,"
-           f"recommendationTrend,upgradeDowngradeHistory,calendarEvents,netSharePurchaseActivity,insiderTransactions"
+           f"recommendationTrend,upgradeDowngradeHistory,calendarEvents,netSharePurchaseActivity,insiderTransactions,"
+           f"summaryDetail,defaultKeyStatistics"
            f"&crumb={crumb}")
     try:
         res = referent._hent_json(url)["quoteSummary"]["result"][0]
@@ -169,6 +173,12 @@ def aksjedata(ticker):
           "grad_30d": g,
           "innside": {"kjop": kjop, "salg": salg, "netto_pst": _raw(ns, "netPercentInsiderShares"), "siste": siste},
           "rapport": rapporter[0] if rapporter else None, "utbytte_ex": _dato(kal.get("exDividendDate"))}
+    sd, ks = res.get("summaryDetail", {}), res.get("defaultKeyStatistics", {})
+    gjeld = _raw(fin, "debtToEquity")
+    ut["verdi"] = {"pe": _raw(sd, "trailingPE"), "fwd_pe": _raw(sd, "forwardPE") or _raw(ks, "forwardPE"),
+                   "pb": _raw(ks, "priceToBook"), "gjeld_ek": gjeld / 100 if gjeld is not None else None,
+                   "roe": _raw(fin, "returnOnEquity"), "margin": _raw(fin, "profitMargins"),
+                   "vekst": _raw(fin, "revenueGrowth"), "utbytte": _raw(sd, "dividendYield")}
     fil.write_text(json.dumps(ut))
     return ut
 
@@ -185,6 +195,58 @@ def aksjedata_tekst(d):
     i = d.get("innside") or {}
     inn = f"kjøp {i.get('kjop', 0)} / salg {i.get('salg', 0)} siste 3 mnd" if (i.get("kjop") or i.get("salg")) else "ingen kjent"
     return km, gr, inn, kalender_tekst(d)
+
+
+def bransje_median(data, felt="pe"):
+    """{bransje: median P/E} for aksjene vi har data for – så vi kan si om en aksje er billig eller dyr for bransjen."""
+    per = {}
+    for t, d in data.items():
+        v = ((d or {}).get("verdi") or {}).get(felt)
+        if t in mb.AKSJER and v and 0 < v < 200:
+            per.setdefault(mb.AKSJER[t][2], []).append(v)
+    return {b: sorted(xs)[len(xs) // 2] for b, xs in per.items() if len(xs) >= 2}
+
+
+def verdsettelse_tekst(d, median_pe=None):
+    """Kort tekst: P/E (og mot bransjen), gjeld, lønnsomhet, vekst, utbytte."""
+    v = (d or {}).get("verdi") or {}
+    if not any(x is not None for x in v.values()):
+        return "–"
+    deler = []
+    pe = v.get("pe")
+    if pe and pe > 0:
+        tekst = f"P/E {pe:.0f}"
+        if median_pe:
+            forhold = pe / median_pe
+            tekst += " (billig for bransjen)" if forhold < 0.75 else (" (dyr for bransjen)" if forhold > 1.35 else " (normal for bransjen)")
+        deler.append(tekst)
+    elif pe is not None:
+        deler.append("taper penger (negativ P/E)")
+    if v.get("fwd_pe") and v["fwd_pe"] > 0:
+        deler.append(f"neste års P/E {v['fwd_pe']:.0f}")
+    if v.get("gjeld_ek") is not None:
+        deler.append(f"gjeld/egenkapital {v['gjeld_ek']:.0%}" + (" (høy)" if v["gjeld_ek"] > 1.5 else ""))
+    if v.get("roe") is not None:
+        deler.append(f"avkastning på egenkapital {v['roe']:.0%}")
+    if v.get("vekst") is not None:
+        deler.append(f"salgsvekst {v['vekst']:+.0%}")
+    if v.get("utbytte"):
+        deler.append(f"utbytte {v['utbytte']:.1%}")
+    return ", ".join(deler)
+
+
+def legg_til_bidrag(dato, navn, kr):
+    """Legger til en enkeltpost i bidragslista (f.eks. renter fra rentefondet)."""
+    if abs(kr) < 0.5:
+        return
+    gamle = list(csv.DictReader(open(BIDRAG, encoding="utf-8"))) if BIDRAG.exists() and BIDRAG.stat().st_size else []
+    samlet = {(r["dato"], r["aksje"]): float(r["kr"]) for r in gamle}
+    samlet[(dato, navn)] = samlet.get((dato, navn), 0) + kr
+    with open(BIDRAG, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["dato", "aksje", "kr"])
+        for (d, n), x in sorted(samlet.items()):
+            w.writerow([d, n, round(x, 2)])
 
 
 def kalender_tekst(d, dager=21):

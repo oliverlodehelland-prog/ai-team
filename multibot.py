@@ -53,6 +53,38 @@ VALUTAPASLAG = {"Oslo": 0.0, "USA": 0.0025}   # veksling kr ↔ dollar ved hver 
 SPREAD = {"Oslo": 0.0010, "USA": 0.0003}      # halve forskjellen mellom kjøps- og salgskurs (anslag)
 
 
+# Rentekonto for penger som ikke står i aksjer – som i familieselskapet: pengene kan tas ut SAMME DAG,
+# så teamet alltid kan kjøpe når det vil (f.eks. når børsen har falt mye).
+# Styringsrenten er 4,5 % (des. 2026). En bedrifts-rentekonto gir litt mindre; 4,0 % er et anslag – endre når dere vet satsen.
+RENTE_PENGEMARKED = 0.040
+# Omtrentlig rente på en rentekonto per år (styringsrenten minus ca. 0,5) – brukes bare i testen på gamle kurser.
+RENTE_HISTORIKK = {2016: 0.0, 2017: 0.0, 2018: 0.0, 2019: 0.004, 2020: 0.0, 2021: 0.0, 2022: 0.009, 2023: 0.032,
+                   2024: 0.040, 2025: 0.038, 2026: 0.037}
+KONTANT_BUFFER = 0.02          # så mye av porteføljen som står som vanlige kontanter på aksjekontoen (til kurtasje o.l.)
+RENTEFOND_DAGER = 0            # dager før penger fra rentekontoen er tilgjengelige (0 = samme dag; sett 2 for et pengemarkedsfond)
+
+
+def rente_aar(dato_iso):
+    return RENTE_HISTORIKK.get(int(dato_iso[:4]), RENTE_PENGEMARKED)
+
+
+# Volatilitetsvekting: aksjer som svinger mye får mindre andel
+MAKS_ANDEL, MIN_ANDEL = 0.10, 0.04
+
+
+def vol_vekter(valgt, univers, maks=MAKS_ANDEL):
+    """{ticker: maks andel}. En aksje som svinger dobbelt så mye som snittet i filteret får halv andel (men minst 4 %)."""
+    vols = sorted(u["vol"] for u in univers.values() if u.get("vol"))
+    if not vols:
+        return {t: maks for t in valgt}
+    median = vols[len(vols) // 2]
+    ut = {}
+    for t in valgt:
+        v = (univers.get(t) or {}).get("vol") or median
+        ut[t] = max(MIN_ANDEL, min(maks, maks * median / v))
+    return ut
+
+
 def handelskostnad(marked, belop):
     """Hva én handel koster totalt i kroner: kurtasje + valuta + spread."""
     pst, minimum = KURTASJE[marked]
@@ -171,19 +203,20 @@ def _ssl():
 SSL = _ssl()
 
 
-def hent(ticker):
+def hent(ticker, periode=None):
     """{dato: (justert kurs, sluttkurs, omsetning i lokal valuta)} – lagres i cache/ for i dag."""
+    periode = periode or DATA_PERIODE
     if FAKE:
-        return _fake(ticker)
+        return _fake(ticker, 3000 if periode == "10y" else 1300)
     CACHE.mkdir(exist_ok=True)
     del_av_dag = "morgen" if datetime.now().hour < 12 else "kveld"   # kveldskjøringen trenger dagens kurser
-    fil = CACHE / f"{ticker.replace('^', '_').replace('=', '_')}_{date.today().isoformat()}_{del_av_dag}.json"
+    fil = CACHE / f"{ticker.replace('^', '_').replace('=', '_')}_{date.today().isoformat()}_{del_av_dag}{'' if periode == DATA_PERIODE else '_' + periode}.json"
     if fil.exists():
         return {k: tuple(v) for k, v in json.loads(fil.read_text()).items()}
     for forsok in range(3):
         for host in ("query1", "query2"):
             try:
-                url = f"https://{host}.finance.yahoo.com/v8/finance/chart/{ticker}?range={DATA_PERIODE}&interval=1d"
+                url = f"https://{host}.finance.yahoo.com/v8/finance/chart/{ticker}?range={periode}&interval=1d"
                 with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20, context=SSL) as r:
                     res = json.loads(r.read().decode())["chart"]["result"][0]
                 q = res["indicators"]["quote"][0]
@@ -213,15 +246,15 @@ def hent(ticker):
     return None
 
 
-def _fake(ticker):
+def _fake(ticker, dager=1300):
     """Tilfeldige, men realistiske kurser – bare for å teste at koden virker."""
     rnd = random.Random(ticker)
-    d0 = date(2021, 12, 14).toordinal()
+    d0 = date(2025, 7, 4).toordinal() - dager
     p, ut = rnd.uniform(5, 400), {}
     drift, vol = rnd.uniform(-0.0003, 0.0009), rnd.uniform(0.008, 0.035)
     if ticker == VALUTA:
         p, drift, vol = 9.0, 0.0001, 0.005
-    for i in range(1300):
+    for i in range(dager):
         dd = date.fromordinal(d0 + i)
         if dd.weekday() >= 5:
             continue
@@ -230,9 +263,9 @@ def _fake(ticker):
     return ut
 
 
-def hent_forste(liste):
+def hent_forste(liste, periode=None):
     for t in liste:
-        d = hent(t)
+        d = hent(t, periode)
         if d:
             return t, d
     return None, None
@@ -402,21 +435,21 @@ def maks_fall(verdier):
     return storste_fall(verdier) if verdier else 0.0
 
 
-def last_data():
-    """Henter alt og legger det på felles Oslo-kalender. Brukes også av ai_team.py."""
+def last_data(periode=None):
+    """Henter alt og legger det på felles Oslo-kalender. Brukes også av ai_team.py (og backtest.py med periode="10y")."""
     print("Henter kurser (første gang i dag tar det et par minutter) …")
-    _, usd = hent_forste([VALUTA])
+    _, usd = hent_forste([VALUTA], periode)
     if not usd:
         sys.exit("Fikk ikke hentet dollarkurs. Sjekk internett og prøv igjen.")
     serier = {}
     for n, t in enumerate(AKSJER, 1):
-        d = hent(t)
+        d = hent(t, periode)
         if d:
             serier[t] = d
         print(f"\r  {n}/{len(AKSJER)} aksjer", end="", flush=True)
     print()
-    oslo_t, oslo_idx = hent_forste(INDEKS_OSLO)
-    verden_t, verden_idx = hent_forste(INDEKS_VERDEN)
+    oslo_t, oslo_idx = hent_forste(INDEKS_OSLO, periode)
+    verden_t, verden_idx = hent_forste(INDEKS_VERDEN, periode)
     if not oslo_idx or not verden_idx:
         sys.exit("Fikk ikke hentet indeksene. Prøv igjen litt senere.")
 

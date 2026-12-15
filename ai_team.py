@@ -42,6 +42,7 @@ import multibot as mb
 import nettside
 import referent
 import teamdata as td
+import backtest
 import varsel
 
 # ============================================================ INNSTILLINGER
@@ -180,13 +181,21 @@ SYSTEM_ANALYTIKER = (
     "Du får rapporter fra prisboten (momentum og trend), risikoboten (hvor lite aksjen faller på dårlige dager) og "
     "nyhetsboten for hver aksje, alle på skala -5 til +5. I tillegg: analytikernes kursmål (oppside til snittet), "
     "opp-/nedgraderinger og endrede kursmål siste 30 dager, innsidehandel, kalender (kvartalsrapport/utbytte de neste "
-    "3 ukene), teamets NOTATBOK (viktige saker fra før som ikke er avgjort), MARKEDSBOTEN (olje, renter, dollar, uro) "
+    "3 ukene), VERDSETTELSE (P/E mot bransjen, gjeld, lønnsomhet, vekst – en aksje kan ha steget fordi den har blitt for dyr), teamets NOTATBOK (viktige saker fra før som ikke er avgjort), MARKEDSBOTEN (olje, renter, dollar, uro) "
     "og LÆRDOMMER fra læringsboten om hva som har gått bra og dårlig for teamet før. Vurder alt samlet. "
     "Momentum er hovedsignalet, men nyheter, notater, graderinger og innsidekjøp kan veie opp eller ned. "
     "Vær ekstra forsiktig med å kjøpe rett før en kvartalsrapport hvis du ikke har god grunn. "
     "Følg lærdommene når de passer. Ikke finn på fakta du ikke har fått. "
     'Svar KUN med JSON: {"TICKER": {"anbefaling": "KJØP"|"HOLD"|"SELG", "sikkerhet": 1-5, '
     '"begrunnelse": "maks 25 ord på norsk"}}'
+)
+SYSTEM_ADVOKAT = (
+    "Du er DJEVELENS ADVOKAT i et lite AI-aksjeteam som paper-trader med lekepenger. Analytikeren vil KJØPE aksjene under. "
+    "Jobben din er å argumentere MOT hvert kjøp: hva kan gå galt, hva overser teamet, er aksjen dyr, har den steget for mye, "
+    "kommer det en rapport, er nyhetene svakere enn de ser ut? Bruk bare fakta du får, ikke finn på noe. "
+    "Gi også en risiko fra 1 (lite å bekymre seg for) til 5 (sterke grunner til å la være). Vær ærlig: "
+    "hvis det er lite å si mot et kjøp, gi lav risiko. "
+    'Svar KUN med JSON: {"TICKER": {"risiko": 1-5, "mot": "maks 30 ord på norsk"}}'
 )
 SYSTEM_FORVALTER = (
     "Du er PORTEFØLJEFORVALTEREN i et lite AI-aksjeteam som paper-trader med lekepenger. Dere møtes hver børsdag. "
@@ -195,6 +204,8 @@ SYSTEM_FORVALTER = (
     "for hver handel koster penger: Oslo ca. 0,15 % (min 79 kr), USA ca. 0,7 % inkl. valutaveksling (min 99 kr), "
     "og et salg + nytt kjøp koster dobbelt. Bytt bare hvis du har en klar grunn, ikke på grunn av små endringer i score. "
     "Maks 3 salg og 3 nye kjøp per dag når vi eier 5 aksjer eller flere. En risikosjef med faste regler sjekker valget ditt etterpå. "
+    "DJEVELENS ADVOKAT har argumentert mot hvert nye kjøp (risiko 1–5). Ta det på alvor: ved risiko 4–5 trenger du en "
+    "god grunn for å kjøpe likevel. Risikosjefen gir aksjer som svinger mye mindre andel automatisk. "
     'Svar KUN med JSON: {"portefolje": {"TICKER": andel_som_desimal}, "kontanter": desimal, '
     '"kommentar": "maks 60 ord på norsk om hvorfor"}'
 )
@@ -250,14 +261,16 @@ def analytikeren(univers, pris, risiko, mom, trend, nyheter, eier, data=None, ma
     if marked and marked.get("tekst"):
         linjer.append("MARKEDSBOTEN:\n" + marked["tekst"] + "\n")
     linjer.append("Aksje | marked | bransje | pris | risiko | nyheter | opp siste år | trend | eier vi den? | nyhet kort | "
-                  "kursmål | graderinger 30d | innsidehandel | kalender | notatbok")
+                  "kursmål | graderinger 30d | innsidehandel | kalender | verdsettelse | notatbok")
+    median = td.bransje_median(data)
     for t in pris:
         n = nyheter.get(t, {"score": 0, "kort": ""})
         km, gr, inn, kal = td.aksjedata_tekst(data.get(t))
         linjer.append(f"{mb.AKSJER[t][0]} | {mb.AKSJER[t][1]} | {mb.AKSJER[t][2]} | {pris[t]:+.1f} | "
                       f"{risiko[t]:+.1f} | {n['score']:+.0f} | {mom[t]:+.0%} | "
                       f"{'over' if trend[t] else 'under'} 200d | {'ja' if t in eier else 'nei'} | {n['kort']} | "
-                      f"{km} | {gr} | {inn} | {kal} | {td.notat_tekst(mb.AKSJER[t][0], bok) or '–'}")
+                      f"{km} | {gr} | {inn} | {kal} | {td.verdsettelse_tekst(data.get(t), median.get(mb.AKSJER[t][2]))} | "
+                      f"{td.notat_tekst(mb.AKSJER[t][0], bok) or '–'}")
     linjer.append(td.laerdommer_tekst())
     if FAKE:
         return {mb.AKSJER[t][0]: {"anbefaling": "KJØP" if pris[t] + n_s > 2 else ("HOLD" if pris[t] > 0 else "SELG"),
@@ -266,7 +279,37 @@ def analytikeren(univers, pris, risiko, mom, trend, nyheter, eier, data=None, ma
     return spor_ai(MODELL_SMART, SYSTEM_ANALYTIKER, "\n".join(linjer), 8000)
 
 
-def forvalteren(analyse, eier, marked=None):
+def advokaten(analyse, eier, data, nyheter):
+    """Argumenterer mot hvert NYTT kjøp. Billig modell, ett kall. {navn: {"risiko", "mot"}}"""
+    navn_t = {mb.AKSJER[t][0]: t for t in mb.AKSJER}
+    nye = [k for k, v in analyse.items() if v.get("anbefaling") == "KJØP" and k not in eier and k in navn_t]
+    nye = sorted(nye, key=lambda k: -float(analyse[k].get("sikkerhet") or 0))[:15]
+    if not nye:
+        return {}
+    if FAKE:
+        return {k: {"risiko": 2 + len(k) % 3, "mot": "falsk test: har steget mye, rapport snart"} for k in nye}
+    linjer = []
+    median = td.bransje_median(data)
+    for k in nye:
+        t = navn_t[k]
+        km, gr, inn, kal = td.aksjedata_tekst(data.get(t))
+        linjer.append(f"{k} ({mb.AKSJER[t][1]}, {mb.AKSJER[t][2]}): analytiker: {analyse[k].get('begrunnelse', '')} | "
+                      f"nyheter: {nyheter.get(t, {}).get('kort', '')} | kursmål: {km} | graderinger: {gr} | innside: {inn} | "
+                      f"kalender: {kal} | verdsettelse: {td.verdsettelse_tekst(data.get(t), median.get(mb.AKSJER[t][2]))} | notatbok: {td.notat_tekst(k) or '–'}")
+    svar = spor_ai(MODELL_NYHET, SYSTEM_ADVOKAT, "\n".join(linjer), 2500) or {}
+    ut = {}
+    for k, v in svar.items():
+        if k in nye and isinstance(v, dict):
+            try:
+                r = max(1, min(5, int(float(v.get("risiko", 3)))))
+            except (TypeError, ValueError):
+                r = 3
+            ut[k] = {"risiko": r, "mot": str(v.get("mot", ""))[:200]}
+    return ut
+
+
+def forvalteren(analyse, eier, marked=None, advokat=None):
+    advokat = advokat or {}
     kjop = {k: v for k, v in analyse.items() if v.get("anbefaling") in ("KJØP", "HOLD")}
     start = ("" if len(eier) >= 5 else f"VI EIER BARE {len(eier)} AKSJER: Regelen om maks 3 kjøp per dag gjelder IKKE i dag. "
              "Bygg opp porteføljen nå, med opptil 10 aksjer.\n")
@@ -274,6 +317,7 @@ def forvalteren(analyse, eier, marked=None):
              "Analytikerens KJØP/HOLD-liste:\n" +
              "\n".join(f"{k}: {v['anbefaling']} (sikkerhet {v.get('sikkerhet', '?')}) – "
                        f"{[x for x in mb.AKSJER.values() if x[0] == k][0][1:]} – {v.get('begrunnelse', '')}"
+                       + (f" | ADVOKAT risiko {advokat[k]['risiko']}: {advokat[k]['mot']}" if k in advokat else "")
                        for k, v in kjop.items()))
     if marked and marked.get("signaler"):
         tekst += "\n\nMARKEDSBOTEN: " + "; ".join(marked["signaler"])
@@ -286,6 +330,8 @@ def forvalteren(analyse, eier, marked=None):
 
 def risikosjefen(forslag, univers, verden_over_snitt, fall_fra_topp, naa_andel=None):
     naa_andel = naa_andel or {}
+    navn_t0 = {mb.AKSJER[t][0]: t for t in mb.AKSJER}
+    tak = mb.vol_vekter([navn_t0[n] for n in forslag if n in navn_t0 and navn_t0[n] in univers], univers)
     """Faste regler. Returnerer (godkjent {ticker: andel}, liste med overstyringer)."""
     navn_til_t = {mb.AKSJER[t][0]: t for t in mb.AKSJER}
     godkjent, per_bransje, notater = {}, {}, []
@@ -312,9 +358,10 @@ def risikosjefen(forslag, univers, verden_over_snitt, fall_fra_topp, naa_andel=N
         if per_bransje.get(b, 0) >= mb.MAKS_PER_BRANSJE:
             notater.append(f"stoppet {navn}: allerede {mb.MAKS_PER_BRANSJE} aksjer i {b}")
             continue
-        if andel > 0.10:
-            notater.append(f"kuttet {navn} fra {andel:.0%} til 10 %")
-            andel = 0.10
+        maks = tak.get(t, 0.10)
+        if andel > maks + 0.005:
+            notater.append(f"kuttet {navn} fra {andel:.0%} til {maks:.0%}" + (" (svinger mye)" if maks < 0.095 else ""))
+        andel = min(andel, maks)
         if andel <= 0:
             continue
         godkjent[t] = andel
@@ -340,11 +387,59 @@ def risikosjefen(forslag, univers, verden_over_snitt, fall_fra_topp, naa_andel=N
 
 # ============================================================ PORTEFØLJER
 def ny_portefolje():
-    return {"kontanter": mb.STARTKAPITAL, "antall": {}, "topp": mb.STARTKAPITAL, "kostnader": 0.0, "handler": 0}
+    return {"kontanter": mb.STARTKAPITAL, "antall": {}, "topp": mb.STARTKAPITAL, "kostnader": 0.0, "handler": 0,
+            "rentefond": 0.0, "rentefond_ut": [], "rente_dato": None, "renter": 0.0}
 
 
 def verdi(p, kurs):
-    return p["kontanter"] + sum(n * kurs[t] for t, n in p["antall"].items() if kurs.get(t))
+    return (p["kontanter"] + p.get("rentefond", 0.0) + sum(x["belop"] for x in p.get("rentefond_ut", []))
+            + sum(n * kurs[t] for t, n in p["antall"].items() if kurs.get(t)))
+
+
+def _borsdager_fram(dato_iso, n):
+    d = date.fromisoformat(dato_iso)
+    while n > 0:
+        d = d.fromordinal(d.toordinal() + 1)
+        if d.weekday() < 5:
+            n -= 1
+    return d.isoformat()
+
+
+def rentefond(p, kurs, idag, behov=None):
+    """Rentekontoen: renter, og flytting av penger mellom aksjekonto og rentekonto.
+    Kontanter over bufferen settes på rentekontoen. Mangler det kontanter (buffer eller dagens kjøp),
+    tas pengene ut – samme dag (eller etter RENTEFOND_DAGER hvis det er et pengemarkedsfond).
+    Returnerer renter opptjent siden forrige gang (kr)."""
+    for k, v in (("rentefond", 0.0), ("rentefond_ut", []), ("rente_dato", None), ("renter", 0.0)):
+        p.setdefault(k, v)
+    renter = 0.0
+    if p["rente_dato"] and p["rentefond"] > 0:
+        dager = (date.fromisoformat(idag) - date.fromisoformat(p["rente_dato"])).days
+        if dager > 0:
+            renter = p["rentefond"] * ((1 + mb.RENTE_PENGEMARKED) ** (dager / 365) - 1)
+            p["rentefond"] += renter
+            p["renter"] += renter
+    p["rente_dato"] = idag
+    for x in [x for x in p["rentefond_ut"] if x["dato"] <= idag or mb.RENTEFOND_DAGER == 0]:
+        p["kontanter"] += x["belop"]
+        p["rentefond_ut"].remove(x)
+    if behov is not None:
+        p["reservert"] = behov       # penger satt av til kjøp teamet har bestemt, men ikke fått gjort ennå
+    total = verdi(p, kurs)
+    maal = max(mb.KONTANT_BUFFER * total, p.get("reservert", 0.0))
+    paa_vei = sum(x["belop"] for x in p["rentefond_ut"])
+    if p["kontanter"] > maal + 1000:
+        inn = p["kontanter"] - maal
+        p["rentefond"] += inn
+        p["kontanter"] -= inn
+    elif p["kontanter"] + paa_vei < maal - 1000 and p["rentefond"] > 0:
+        ut = min(p["rentefond"], maal - p["kontanter"] - paa_vei)
+        p["rentefond"] -= ut
+        if mb.RENTEFOND_DAGER == 0:
+            p["kontanter"] += ut                     # rentekonto: pengene er der med en gang
+        else:
+            p["rentefond_ut"].append({"belop": ut, "dato": _borsdager_fram(idag, mb.RENTEFOND_DAGER)})
+    return renter
 
 
 def bytt(p, maal, kurs, navn, dato, grunner, logg):
@@ -361,16 +456,30 @@ def bytt(p, maal, kurs, navn, dato, grunner, logg):
         if t not in maal and kurs.get(t):
             logg.append([dato, navn, mb.AKSJER[t][0], "SELG", "", grunner.get(t, "ikke lenger valgt")])
             handle(t, -p["antall"][t] * kurs[t])
-    for t, andel in maal.items():
+    def kan_kjope(t, diff):
+        """Kjøp bare for kontanter som faktisk er på kontoen (penger fra rentefondet kan være underveis)."""
+        if diff <= 0:
+            return diff, ""
+        ledig = p["kontanter"] - mb.handelskostnad(mb.AKSJER[t][1], diff) - 100
+        if ledig >= diff:
+            return diff, ""
+        if ledig < 2000:
+            return 0, " – VENTER: pengene fra rentekontoen er ikke kommet ennå"
+        return ledig, f" – delvis ({ledig:,.0f} kr), resten når pengene fra rentekontoen kommer".replace(",", " ")
+    for t, andel in sorted(maal.items(), key=lambda x: -x[1]):
         if not kurs.get(t):
             continue
         diff = total * andel - p["antall"].get(t, 0) * kurs[t]
         if t not in p["antall"]:
-            logg.append([dato, navn, mb.AKSJER[t][0], "KJØP", f"{andel:.0%}", grunner.get(t, "")])
-            handle(t, diff)
+            belop, merk = kan_kjope(t, diff)
+            logg.append([dato, navn, mb.AKSJER[t][0], "KJØP" if belop > 0 else "VENTER", f"{andel:.0%}", grunner.get(t, "") + merk])
+            if belop > 0:
+                handle(t, belop)
         elif abs(diff) > 0.25 * total * andel:
-            logg.append([dato, navn, mb.AKSJER[t][0], "JUSTER", f"{andel:.0%}", "andelen hadde endret seg mye"])
-            handle(t, diff)
+            belop, merk = kan_kjope(t, diff)
+            if belop != 0:
+                logg.append([dato, navn, mb.AKSJER[t][0], "JUSTER", f"{andel:.0%}", "andelen hadde endret seg mye" + merk])
+                handle(t, belop)
 
 
 # ============================================================ HOVEDPROGRAM
@@ -409,10 +518,18 @@ def fyll_ordre(st, datoer, apning_nok, logg):
         return None
     kurs_a = {t: apning_nok[t][k] for t in apning_nok if apning_nok[t][k]}
     td.registrer_bidrag(st, kurs_a, datoer[k])        # fra gårsdagens slutt til åpning, før vi handler
+    for team in ("regel", "ai"):
+        r = rentefond(st[team], kurs_a, datoer[k])
+        if team == "ai" and r:
+            td.legg_til_bidrag(datoer[k], "Rente fra rentekonto", r)
     for team, navn in (("regel", "Regel-teamet"), ("ai", "AI-teamet")):
         if o.get(team) is not None:
             grunner = {t: g + " (utført til åpningskurs)" for t, g in (o.get("grunner_" + team) or {}).items()}
             bytt(st[team], o[team], kurs_a, navn, datoer[k], grunner, logg)
+            v_t = verdi(st[team], kurs_a)
+            st[team]["reservert"] = sum(max(0, a * v_t - st[team]["antall"].get(t, 0) * kurs_a.get(t, 0))
+                                        for t, a in o[team].items() if kurs_a.get(t)
+                                        and a * v_t - st[team]["antall"].get(t, 0) * kurs_a[t] > 0.25 * a * v_t)
     for t in st["ai"]["antall"]:                       # nye aksjer regnes fra kjøpskursen
         st.setdefault("forrige_kurs_ai", {}).setdefault(t, kurs_a.get(t))
     st["ordre"] = None
@@ -444,6 +561,9 @@ def main():
         "ai": ny_portefolje(), "regel": ny_portefolje()}
     st.setdefault("ordre", None)
     referat, logg = [], []
+    if "backtest" in sys.argv:
+        print(backtest.tekst(backtest.kjor_lang()))
+        return
 
     # 1) utfør ventende ordre hvis børsdagen de gjelder har åpnet (vanligvis i kveldskjøringen)
     utfort = fyll_ordre(st, datoer, apning_nok, logg)
@@ -477,9 +597,12 @@ def main():
         # --- regel-teamet (ingen AI)
         r_analyse = mb.analytikeren(pris, risiko, mom)
         r_valgt, r_andel, _ = mb.forvalter_og_risikosjef(r_analyse, set(st["regel"]["antall"]), verden_over)
-        r_vekt = min(0.10, r_andel / max(len(r_valgt), 1)) if r_valgt else 0
+        r_vekt = mb.vol_vekter(r_valgt, univers)
+        r_sum = sum(r_vekt.values())
+        if r_sum > r_andel:
+            r_vekt = {t: a * r_andel / r_sum for t, a in r_vekt.items()}
         ordre = {"besluttet": idag, "basert_paa": dato,
-                 "regel": {t: r_vekt for t in r_valgt},
+                 "regel": r_vekt,
                  "grunner_regel": {t: f"regel-score {r_analyse[t][0]:+.1f}" for t in r_valgt},
                  "ai": None, "grunner_ai": {}}
 
@@ -491,7 +614,15 @@ def main():
             eier = [mb.AKSJER[t][0] for t in st["ai"]["antall"]]
             analyse = analytikeren(univers, pris, risiko, mom, trend, nyheter, set(st["ai"]["antall"]), data, marked)
             print("  Forvalteren setter sammen porteføljen …")
-            plan = forvalteren(analyse, eier, marked)
+            print("  Djevelens advokat argumenterer mot nye kjøp …")
+            try:
+                advokat = advokaten(analyse, eier, data, nyheter)
+            except Budsjett:
+                raise
+            except Exception as e:
+                advokat = {}
+                referat.append(f"(djevelens advokat feilet: {e})")
+            plan = forvalteren(analyse, eier, marked, advokat)
             fall = verdi(st["ai"], kurs) / st["ai"]["topp"] - 1
             v_naa = verdi(st["ai"], kurs)
             naa_andel = {t: n * kurs[t] / v_naa for t, n in st["ai"]["antall"].items() if kurs.get(t)}
@@ -524,6 +655,7 @@ def main():
                 referat.append(f"(referenten feilet: {e})")
             mote_json = {"dato": idag, "basert_paa": dato, "kommentar": plan.get("kommentar", ""), "risikosjef": notater,
                          "marked": marked.get("signaler", []),
+                         "advokat": [{"aksje": k, **v} for k, v in sorted(advokat.items(), key=lambda x: -x[1]["risiko"])],
                          "handler": [{"aksje": mb.AKSJER[t][0], "handling": h,
                                       "andel": f"{godkjent.get(t, 0):.0%}" if h == "KJØP" else ""} for t, h in handlet.items()],
                          "saker": dagens_saker,
@@ -549,6 +681,12 @@ def main():
         except Exception as e:
             referat.append(f"\nAI-TEAMET FEILET ({e}). Prøver igjen neste kjøring.")
         st["ordre"] = ordre   # regel-teamets ordre lagres alltid; AI-delen er None hvis AI-en feilet
+        # ta ut nok fra rentekontoen hvis dagens kjøp trenger mer enn bufferen
+        for team in ("regel", "ai"):
+            maal_t = ordre.get(team) or {}
+            v_t = verdi(st[team], kurs)
+            behov = sum(max(0, a * v_t - st[team]["antall"].get(t, 0) * kurs.get(t, 0)) for t, a in maal_t.items())
+            rentefond(st[team], kurs, idag, behov)
         MOTEREFERAT.mkdir(exist_ok=True)
         (MOTEREFERAT / f"mote_{idag}.txt").write_text("\n".join(referat))
 
@@ -627,6 +765,10 @@ def main():
     for k in ("ai", "regel"):
         st[k]["topp"] = max(st[k]["topp"], verdi(st[k], kurs))
     td.registrer_bidrag(st, kurs, dato)                # fra åpning (eller i går) til dagens slutt
+    for team in ("regel", "ai"):
+        r = rentefond(st[team], kurs, idag)
+        if team == "ai" and r:
+            td.legg_til_bidrag(dato, "Rente fra rentekonto", r)
     TILSTAND.write_text(json.dumps(st, indent=1))
 
     # --- markedet, etterpå-sjekk og læringsboten (lærdommer skrives maks én gang i uka, i kveldskjøringen)
@@ -644,6 +786,12 @@ def main():
             pass
         except Exception as e:
             print(f"(læringsboten feilet: {e})")
+    if modus == "fyll" and backtest.trenger_ny():
+        try:
+            print("\nTester regel-teamet på gamle kurser (én gang i uka, tar litt tid) …")
+            print(backtest.tekst(backtest.kjor_lang()))
+        except Exception as e:
+            print(f"(backtesten feilet: {e})")
 
     L = [f"AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert {datetime.now():%d.%m.%Y %H:%M}",
          f"Startet {st['start']} med {mb.STARTKAPITAL:,.0f} kr per team. Siste team-møte: {st['siste_mote']}".replace(",", " "), ""]
@@ -659,7 +807,10 @@ def main():
     L.append("")
     L.append("AI-teamet eier: " + (", ".join(f"{mb.AKSJER[t][0]} ({n * kurs[t] / v_ai:.0%})"
                                              for t, n in st["ai"]["antall"].items() if kurs.get(t)) or "bare kontanter"))
-    L.append(f"Kontanter: {st['ai']['kontanter']:,.0f} kr. Kurtasje så langt: {st['ai']['kostnader']:,.0f} kr.".replace(",", " "))
+    paa_vei = sum(x["belop"] for x in st["ai"].get("rentefond_ut", []))
+    L.append(f"Kontanter: {st['ai']['kontanter']:,.0f} kr · på rentekonto: {st['ai'].get('rentefond', 0):,.0f} kr"
+             f"{f' · på vei fra rentekonto: {paa_vei:,.0f} kr' if paa_vei else ''} · renter så langt: {st['ai'].get('renter', 0):,.0f} kr. "
+             f"Kurtasje så langt: {st['ai']['kostnader']:,.0f} kr.".replace(",", " "))
     L.append(f"AI-kostnad denne måneden: {maanedens_kostnad():.2f} kr av maks {MAKS_KR_PER_MND:.0f} kr.")
     L += ["", "HVORFOR GIKK VI OPP/NED SISTE UKE: " + td.hvorfor_tekst(verdi_rader, 7)]
     ts = td.treffsikkerhet(sjekk_liste)
@@ -731,7 +882,10 @@ def main():
                         kursmaal=kursmaal, kjop_margin=KJOP_MARGIN,
                         marked=marked_naa, sjekk=sjekk_liste, hvorfor=td.hvorfor_tekst(verdi_rader, 7),
                         kalender={navn: td.kalender_tekst(td.aksjedata(t), 45) for t in st["ai"]["antall"]
-                                  for navn in [mb.AKSJER[t][0]]})
+                                  for navn in [mb.AKSJER[t][0]]},
+                        rente={"fond": st["ai"].get("rentefond", 0.0), "renter": st["ai"].get("renter", 0.0),
+                               "paa_vei": sum(x["belop"] for x in st["ai"].get("rentefond_ut", [])),
+                               "sats": mb.RENTE_PENGEMARKED, "buffer": mb.KONTANT_BUFFER})
     print(f"\nNettside: {side}")
 
     # --- varsling
