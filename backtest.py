@@ -6,7 +6,7 @@ som svinger mye mindre andel (volatilitetsvekting)?
 Realistisk:
   - teamet bestemmer ut fra gårsdagens sluttkurser og handler til dagens åpningskurs
   - kurtasje, valuta og spread på hver handel (samme som i dag)
-  - kontanter over bufferen står på rentekonto med omtrent den renten som var det året (uttak samme dag)
+  - penger som ikke står i aksjer er vanlige kontanter (rente bare hvis BRUK_RENTEKONTO er slått på i multibot.py)
   - filteret bruker bare data som fantes den dagen
 
 Ikke perfekt:

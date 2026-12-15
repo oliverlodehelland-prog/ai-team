@@ -236,7 +236,7 @@ def lag_backtest():
     farger = ["#1f4fd8", "#9b59b6", "#e67e22", "#7f8c8d"]
     sett = ",".join(f"{{label:{json.dumps(n, ensure_ascii=False)},data:{json.dumps(v)},borderColor:'{farger[k % 4]}',borderWidth:{2 if k < 2 else 1.3},pointRadius:0}}"
                     for k, (n, v) in enumerate(d["graf"]["serier"].items()))
-    return f"""<h2>Test på gamle kurser</h2><p class=dim style='margin-top:-4px'>Regel-teamet (uten AI) kjørt med dagens regler fra {_e(d['fra'])} til {_e(d['til'])}, med kurtasje og rente på pengene som ikke står i aksjer.
+    return f"""<h2>Test på gamle kurser</h2><p class=dim style='margin-top:-4px'>Regel-teamet (uten AI) kjørt med dagens regler fra {_e(d['fra'])} til {_e(d['til'])}, med kurtasje.
 Viser om strategien hadde holdt også i dårlige år som 2022, og om det hjelper å ha mindre i aksjer som svinger mye. AI-teamet kan ikke testes slik, fordi AI-en allerede vet hva som skjedde.</p>
 <div class=boks><div style="position:relative;height:260px"><canvas id="graf_bt"></canvas></div>
 <table style="margin-top:12px"><tr class=dim><td></td><td class=num>Totalt</td><td class=num>Per år</td><td class=num>Verste fall</td>{aar}</tr>{rader}</table>

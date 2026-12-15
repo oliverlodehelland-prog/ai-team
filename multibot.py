@@ -53,6 +53,11 @@ VALUTAPASLAG = {"Oslo": 0.0, "USA": 0.0025}   # veksling kr ↔ dollar ved hver 
 SPREAD = {"Oslo": 0.0010, "USA": 0.0003}      # halve forskjellen mellom kjøps- og salgskurs (anslag)
 
 
+# Penger som ikke står i aksjer blir liggende som vanlige kontanter på kontoen (ingen rente).
+# Mer penger kan legges inn fra investeringsselskapet hvis strategien trenger det.
+# Sett BRUK_RENTEKONTO = True for å la ledige penger stå på en rentekonto i stedet.
+BRUK_RENTEKONTO = False
+
 # Rentekonto for penger som ikke står i aksjer – som i familieselskapet: pengene kan tas ut SAMME DAG,
 # så teamet alltid kan kjøpe når det vil (f.eks. når børsen har falt mye).
 # Styringsrenten er 4,5 % (des. 2026). En bedrifts-rentekonto gir litt mindre; 4,0 % er et anslag – endre når dere vet satsen.
@@ -65,6 +70,8 @@ RENTEFOND_DAGER = 0            # dager før penger fra rentekontoen er tilgjenge
 
 
 def rente_aar(dato_iso):
+    if not BRUK_RENTEKONTO:
+        return 0.0
     return RENTE_HISTORIKK.get(int(dato_iso[:4]), RENTE_PENGEMARKED)
 
 

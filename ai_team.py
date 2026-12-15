@@ -412,6 +412,10 @@ def rentefond(p, kurs, idag, behov=None):
     Returnerer renter opptjent siden forrige gang (kr)."""
     for k, v in (("rentefond", 0.0), ("rentefond_ut", []), ("rente_dato", None), ("renter", 0.0)):
         p.setdefault(k, v)
+    if not mb.BRUK_RENTEKONTO:                       # rentekonto av: alt står som vanlige kontanter
+        p["kontanter"] += p["rentefond"] + sum(x["belop"] for x in p["rentefond_ut"])
+        p["rentefond"], p["rentefond_ut"] = 0.0, []
+        return 0.0
     renter = 0.0
     if p["rente_dato"] and p["rentefond"] > 0:
         dager = (date.fromisoformat(idag) - date.fromisoformat(p["rente_dato"])).days
@@ -815,7 +819,10 @@ def main():
     L.append("AI-teamet eier: " + (", ".join(f"{mb.AKSJER[t][0]} ({n * kurs[t] / v_ai:.0%})"
                                              for t, n in st["ai"]["antall"].items() if kurs.get(t)) or "bare kontanter"))
     paa_vei = sum(x["belop"] for x in st["ai"].get("rentefond_ut", []))
-    L.append(f"Kontanter: {st['ai']['kontanter']:,.0f} kr · på rentekonto: {st['ai'].get('rentefond', 0):,.0f} kr"
+    if not mb.BRUK_RENTEKONTO:
+        L.append(f"Kontanter: {st['ai']['kontanter']:,.0f} kr. Kurtasje så langt: {st['ai']['kostnader']:,.0f} kr.".replace(",", " "))
+    else:
+      L.append(f"Kontanter: {st['ai']['kontanter']:,.0f} kr · på rentekonto: {st['ai'].get('rentefond', 0):,.0f} kr"
              f"{f' · på vei fra rentekonto: {paa_vei:,.0f} kr' if paa_vei else ''} · renter så langt: {st['ai'].get('renter', 0):,.0f} kr. "
              f"Kurtasje så langt: {st['ai']['kostnader']:,.0f} kr.".replace(",", " "))
     L.append(f"AI-kostnad denne måneden: {maanedens_kostnad():.2f} kr av maks {MAKS_KR_PER_MND:.0f} kr.")
@@ -890,7 +897,7 @@ def main():
                         marked=marked_naa, sjekk=sjekk_liste, hvorfor=td.hvorfor_tekst(verdi_rader, 7),
                         kalender={navn: td.kalender_tekst(td.aksjedata(t), 45) for t in st["ai"]["antall"]
                                   for navn in [mb.AKSJER[t][0]]},
-                        rente={"fond": st["ai"].get("rentefond", 0.0), "renter": st["ai"].get("renter", 0.0),
+                        rente=None if not mb.BRUK_RENTEKONTO else {"fond": st["ai"].get("rentefond", 0.0), "renter": st["ai"].get("renter", 0.0),
                                "paa_vei": sum(x["belop"] for x in st["ai"].get("rentefond_ut", [])),
                                "sats": mb.RENTE_PENGEMARKED, "buffer": mb.KONTANT_BUFFER})
     print(f"\nNettside: {side}")
