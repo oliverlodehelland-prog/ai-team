@@ -8,6 +8,8 @@ from datetime import date
 from datetime import datetime
 from pathlib import Path
 
+import multibot as mb
+
 MAPPE = Path(__file__).resolve().parent
 
 
@@ -20,7 +22,7 @@ def kr(x):
 
 
 def lag(beholdning, kontanter, ai_kost_mnd, ai_kost_maks, handelskost, start, siste_mote, detaljer=None,
-        ventende=None, besluttet=None):
+        ventende=None, besluttet=None, kursmaal=None, kjop_margin=0.15):
     """beholdning: liste med dict(navn, marked, bransje, andel, verdi)"""
     verdi = _les_csv(MAPPE / "ai_verdi.csv")
     logg = _les_csv(MAPPE / "ai_beslutninger.csv")
@@ -53,6 +55,7 @@ def lag(beholdning, kontanter, ai_kost_mnd, ai_kost_maks, handelskost, start, si
             return 0.0
 
     kort = [("AI-teamet", "ai"), ("Uten AI", "regel"), ("OSEBX", "osebx"), ("KLP AksjeGlobal", "klp")]
+    kort += [(navn, k) for k, (navn, _, _) in mb.EKSTRA_INDEKSER.items() if siste.get(k)]
     kort_html = "".join(
         f'<div class="kort{" hoved" if k == "ai" else ""}"><div class="lbl">{n}</div>'
         f'<div class="tall">{float(siste.get(k, 300000)):,.0f} kr</div>'
@@ -73,7 +76,12 @@ def lag(beholdning, kontanter, ai_kost_mnd, ai_kost_maks, handelskost, start, si
         for r in reversed([r for r in logg if r["team"] == "AI-teamet"][-60:]))
 
     mote_html = lag_moter(moter_json, moter)
-    serie = {k: [float(r[k]) for r in verdi] for k in ("ai", "regel", "osebx", "klp")}
+    serie = {k: [float(r[k]) if r.get(k) else None for r in verdi] for k in ("ai", "regel", "osebx", "klp")}
+    for k in mb.EKSTRA_INDEKSER:
+        if any(r.get(k) for r in verdi):
+            serie[k] = [float(r[k]) if r.get(k) else None for r in verdi]
+    ekstra_navn = {k: n for k, (n, _, _) in mb.EKSTRA_INDEKSER.items() if k in serie}
+    kursmaal_html = lag_kursmaal(kursmaal or [], kjop_margin)
     datoer = [r["dato"] for r in verdi]
 
     cj = MAPPE / "chart.umd.min.js"   # grafbiblioteket legges inn i siden, så den virker uten internett
@@ -120,7 +128,7 @@ table{{width:100%;border-collapse:collapse}}td{{padding:8px 6px;border-top:1px s
 .boble{{background:var(--bg);border-radius:10px;padding:7px 11px;font-size:14px}}
 .to{{display:grid;grid-template-columns:1fr 1fr;gap:14px}}.kal{{background:var(--bg);border-radius:10px;padding:9px 12px}}
 @media(max-width:620px){{.to{{grid-template-columns:1fr}}.replikk{{grid-template-columns:1fr}}.hvem{{justify-self:start}}}}
-tr.klikk{{cursor:pointer}}tr.klikk:hover td{{background:var(--bg)}}.pil{{color:var(--dim)}}
+tr.klikk,td.klikk{{cursor:pointer}}tr.klikk:hover td{{background:var(--bg)}}.pil{{color:var(--dim)}}
 #panel{{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:9;overflow-y:auto;padding:24px 12px}}
 #panel .inn{{max-width:760px;margin:auto;background:var(--kort);border-radius:16px;padding:20px;border:1px solid var(--linje)}}
 #panel .lukk{{float:right;border:0;background:var(--bg);color:var(--tekst);border-radius:999px;width:34px;height:34px;font-size:18px;cursor:pointer}}
@@ -134,7 +142,7 @@ pre{{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;margin:8px 
 oppdatert {datetime.now():%d.%m.%Y kl. %H:%M}</div>
 <div class="rad">{kort_html}</div>
 <h2>Utvikling</h2><div class="boks"><div style="position:relative;height:300px"><canvas id="graf"></canvas></div></div>
-{ordre_html}<h2>Dette eier AI-teamet nå</h2><p class="dim" style="margin-top:-4px">Trykk på en aksje for graf, selskap, eiere og kursmål.</p><div class="boks"><table>{rader}</table>
+{ordre_html}{kursmaal_html}<h2>Dette eier AI-teamet nå</h2><p class="dim" style="margin-top:-4px">Trykk på en aksje for graf, selskap, eiere og kursmål.</p><div class="boks"><table>{rader}</table>
 <p class="dim">Kontanter: {kr(kontanter)} kr · Handelskostnader så langt: {kr(handelskost)} kr ·
 AI-kostnad denne måneden: {ai_kost_mnd:.2f} av maks {ai_kost_maks:.0f} kr</p></div>
 <h2>Møtene</h2>{mote_html}
@@ -142,13 +150,15 @@ AI-kostnad denne måneden: {ai_kost_mnd:.2f} av maks {ai_kost_maks:.0f} kr</p></
 <p class="dim">Dette er en simulering. Ingen ekte penger er brukt, og resultater fra en test er ingen garanti for fremtiden.</p>
 </main>
 <script>
-const d={json.dumps(datoer)},s={json.dumps(serie)};
+const d={json.dumps(datoer)},s={json.dumps(serie)},EN={json.dumps(ekstra_navn, ensure_ascii=False)};
+const EF={{sp500:'#c0392b',nasdaq:'#16a085',acwi:'#2c3e50',europa:'#d4ac0d'}};
 if(window.Chart&&d.length>1){{const f=getComputedStyle(document.body).color;
 new Chart(document.getElementById('graf'),{{type:'line',data:{{labels:d,datasets:[
 {{label:'AI-teamet',data:s.ai,borderColor:'#1f4fd8',borderWidth:2.5,pointRadius:0}},
 {{label:'Uten AI',data:s.regel,borderColor:'#9b59b6',borderWidth:1.5,pointRadius:0}},
 {{label:'OSEBX',data:s.osebx,borderColor:'#e67e22',borderWidth:1.5,pointRadius:0}},
-{{label:'KLP AksjeGlobal',data:s.klp,borderColor:'#7f8c8d',borderWidth:1.5,pointRadius:0}}]}},
+{{label:'KLP AksjeGlobal',data:s.klp,borderColor:'#7f8c8d',borderWidth:1.5,pointRadius:0}},
+...Object.keys(EN).map(k=>({{label:EN[k],data:s[k],borderColor:EF[k]||'#999',borderWidth:1.2,borderDash:[5,4],pointRadius:0,spanGaps:true}}))]}},
 options:{{maintainAspectRatio:false,interaction:{{mode:'index',intersect:false}},plugins:{{legend:{{labels:{{color:f}}}}}},
 scales:{{x:{{ticks:{{color:f,maxTicksLimit:6,maxRotation:0}}}},y:{{ticks:{{color:f}}}}}}}}}});}}
 else{{document.getElementById('graf').outerHTML='<p class=dim>Grafen kommer når det er minst to dager med tall.</p>'}}
@@ -159,6 +169,45 @@ else{{document.getElementById('graf').outerHTML='<p class=dim>Grafen kommer når
 </body></html>"""
     (MAPPE / "nettside.html").write_text(side, encoding="utf-8")
     return MAPPE / "nettside.html"
+
+
+ANB_NO = {"strong_buy": "Sterkt kjøp", "buy": "Kjøp", "hold": "Hold", "underperform": "Svakere enn markedet",
+          "sell": "Selg", "none": "–"}
+
+
+def _tall(x, d=1):
+    return f"{x:,.{d}f}".replace(",", " ").replace(".", ",") if x is not None else "–"
+
+
+def lag_kursmaal(rader, margin):
+    """Tabell: kurs nå, analytikernes kursmål (snitt, lav–høy), oppside, anbefaling og «kjøp under»-kurs."""
+    if not rader:
+        return ""
+    tr = []
+    for r in rader:
+        status = "<span class='tag kjøp'>SKAL KJØPE</span>" if r.get("status") == "SKAL KJØPE" else "<span class=tag>EIER</span>"
+        navn = (f"<td class=klikk onclick=\"vis('{_e(r['aksje'])}')\"><b>{_e(r['aksje'])}</b> <span class=pil>›</span>"
+                f"<br><span class=dim>{_e(r.get('selskap'))}</span><br>{status}</td>")
+        if not (r.get("snitt") and r.get("kurs")):
+            tr.append(f"<tr>{navn}<td colspan=5 class=dim>Ingen analytikere med kursmål hos Yahoo for denne aksjen.</td></tr>")
+            continue
+        v = _e(r.get("valuta"))
+        opp = r["oppside"]
+        under = r["kjop_under"]
+        billig = r["kurs"] <= under
+        tr.append(
+            f"<tr>{navn}<td class=num>{_tall(r['kurs'])} {v}</td>"
+            f"<td class=num><b>{_tall(r['snitt'])} {v}</b><br><span class=dim>{_tall(r.get('lav'))}–{_tall(r.get('hoy'))} · "
+            f"{_e(r.get('antall') or '?')} analytikere</span></td>"
+            f"<td class='num {'opp' if opp >= 0 else 'ned'}'>{opp:+.0%}</td>"
+            f"<td>{_e(ANB_NO.get(r.get('anbefaling'), r.get('anbefaling') or '–'))}</td>"
+            f"<td class=num><b>{_tall(under)} {v}</b><br><span class='{'opp' if billig else 'dim'}'>"
+            f"{'kursen er under nå ✓' if billig else 'kursen er over nå'}</span></td></tr>")
+    return (f"<h2>Analytikernes kursmål</h2><p class=dim style='margin-top:-4px'>Kursmål = hvor analytikerne tror kursen er om ca. 12 måneder. "
+            f"«Kjøp under» er vår egen tommelfingerregel: kursen der det er minst {margin:.0%} oppside til analytikernes snitt-kursmål.</p>"
+            f"<div class=boks><table><tr class=dim><td>Aksje</td><td class=num>Kurs nå</td><td class=num>Kursmål (snitt)</td>"
+            f"<td class=num>Oppside</td><td>Anbefaling</td><td class=num>Kjøp under ca.</td></tr>{''.join(tr)}</table>"
+            f"<p class=dim>Kilde: Yahoo Finance. Kursmål er meninger, ikke en garanti.</p></div>")
 
 
 def _e(x):

@@ -117,6 +117,42 @@ for t, b in USA.items():
 INDEKS_OSLO = ["OSEBX.OL", "^OSEAX", "OBXEDNB.OL"]
 INDEKS_VERDEN = ["URTH", "ACWI"]   # MSCI World i dollar ≈ KLP AksjeGlobal når regnet om til kroner
 VALUTA = "NOK=X"                   # kroner per dollar
+EUR_VALUTA = "EURNOK=X"            # kroner per euro
+
+# Ekstra indekser å sammenligne med (alt regnes om til kroner, som om du kjøpte et indeksfond i NOK)
+# nøkkel: (visningsnavn, yahoo-tickere å prøve i rekkefølge, valuta)
+EKSTRA_INDEKSER = {
+    "sp500":  ("S&P 500 (USA)", ["^GSPC", "SPY"], "USD"),
+    "nasdaq": ("Nasdaq 100 (USA-teknologi)", ["^NDX", "QQQ"], "USD"),
+    "acwi":   ("MSCI ACWI (hele verden)", ["ACWI"], "USD"),
+    "europa": ("STOXX Europe 600", ["^STOXX", "EXSA.DE"], "EUR"),
+}
+
+
+def ekstra_indekser(datoer):
+    """{nøkkel: liste med verdi i kroner per dato i datoer} for indeksene i EKSTRA_INDEKSER.
+    En indeks som ikke kan hentes blir bare hoppet over (resten av roboten går som vanlig)."""
+    usd = hent(VALUTA) or {}
+    eur = hent(EUR_VALUTA) or {}
+    ut = {}
+    for nokkel, (_, tickere, valuta) in EKSTRA_INDEKSER.items():
+        try:
+            _, data = hent_forste(tickere)
+            if not data:
+                continue
+            fx = usd if valuta == "USD" else eur
+            serie, siste, siste_fx = [], None, None
+            for d in datoer:
+                if d in fx:
+                    siste_fx = fx[d][1]
+                if d in data:
+                    siste = data[d][0]
+                serie.append(siste * siste_fx if (siste and siste_fx) else None)
+            if any(serie):
+                ut[nokkel] = serie
+        except Exception:
+            continue
+    return ut
 
 
 # ============================================================ DATA

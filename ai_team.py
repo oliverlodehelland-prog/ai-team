@@ -54,6 +54,9 @@ PRIS_PER_MTOK = {               # dollar per million tokens (inn, ut) – satt l
 }
 MAKS_BYTTER_PER_DAG = 3         # risikosjefen: maks 3 salg og 3 nye kjøp per dag (stopper unødvendig handel)
 NODBREMS_FALL = -0.15
+KJOP_MARGIN = 0.15              # «kjøp under»-kurs: minst 15 % oppside til analytikernes snitt-kursmål
+ANBEFALING = {"strong_buy": "Sterkt kjøp", "buy": "Kjøp", "hold": "Hold", "underperform": "Svakere enn markedet",
+              "sell": "Selg", "none": "–"}
 AKSJER_PER_NYHETSKALL = 10
 
 MAPPE = mb.MAPPE
@@ -545,8 +548,27 @@ def main():
         for r in csv.DictReader(open(VERDI)):
             rader[r["dato"]] = r
     rader[dato] = {"dato": dato, "ai": round(v_ai), "regel": round(v_regel), "osebx": round(v_osebx), "klp": round(v_klp)}
+
+    # --- flere indekser å sammenligne med (S&P 500, Nasdaq, hele verden, Europa) – alt i kroner fra startdagen
+    try:
+        ekstra = mb.ekstra_indekser(datoer)
+    except Exception as e:
+        print(f"(fikk ikke hentet ekstra indekser: {e})")
+        ekstra = {}
+    st0 = next((n for n, d in enumerate(datoer) if d >= st["start"]), i)
+    v_ekstra = {}
+    for k, serie in ekstra.items():
+        start_v = next((x for x in serie[st0:] if x), None)
+        if not start_v:
+            continue
+        for n in range(st0, i + 1):        # regn ut alle dager fra start, så grafen blir komplett med en gang
+            if datoer[n] in rader and serie[n]:
+                rader[datoer[n]][k] = round(mb.STARTKAPITAL * serie[n] / start_v)
+        if serie[i]:
+            v_ekstra[k] = mb.STARTKAPITAL * serie[i] / start_v
+    felt = ["dato", "ai", "regel", "osebx", "klp"] + list(mb.EKSTRA_INDEKSER)
     with open(VERDI, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["dato", "ai", "regel", "osebx", "klp"])
+        w = csv.DictWriter(f, fieldnames=felt, extrasaction="ignore", restval="")
         w.writeheader()
         w.writerows(rader[d] for d in sorted(rader))
     for k in ("ai", "regel"):
@@ -555,9 +577,15 @@ def main():
 
     L = [f"AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert {datetime.now():%d.%m.%Y %H:%M}",
          f"Startet {st['start']} med {mb.STARTKAPITAL:,.0f} kr per team. Siste team-møte: {st['siste_mote']}".replace(",", " "), ""]
-    for navn, v in sorted([("AI-teamet", v_ai), ("Regel-teamet (uten AI)", v_regel),
-                           ("OSEBX (indeksfond)", v_osebx), ("KLP AksjeGlobal", v_klp)], key=lambda x: -x[1]):
-        L.append(f"  {navn:26}{v:>12,.0f} kr  {v / mb.STARTKAPITAL - 1:+7.1%}".replace(",", " "))
+    sammen = [("AI-teamet", v_ai), ("Regel-teamet (uten AI)", v_regel),
+              ("OSEBX (indeksfond)", v_osebx), ("KLP AksjeGlobal", v_klp)]
+    sammen += [(mb.EKSTRA_INDEKSER[k][0], v) for k, v in v_ekstra.items()]
+    for navn, v in sorted(sammen, key=lambda x: -x[1]):
+        L.append(f"  {navn:28}{v:>12,.0f} kr  {v / mb.STARTKAPITAL - 1:+7.1%}".replace(",", " "))
+    L.append("")
+    L.append("SLÅR AI-TEAMET INDEKSENE? (forskjell i kroner)")
+    for navn, v in sammen[2:]:
+        L.append(f"  vs {navn:28}{v_ai - v:>+12,.0f} kr  {'✓ foran' if v_ai >= v else '✗ bak'}".replace(",", " "))
     L.append("")
     L.append("AI-teamet eier: " + (", ".join(f"{mb.AKSJER[t][0]} ({n * kurs[t] / v_ai:.0%})"
                                              for t, n in st["ai"]["antall"].items() if kurs.get(t)) or "bare kontanter"))
@@ -579,7 +607,14 @@ def main():
         for r in csv.DictReader(open(LOGG, encoding="utf-8")):
             if r["team"] == "AI-teamet" and r["handling"] == "KJØP":
                 kjopt[r["aksje"]] = r["dato"]
-    for t in st["ai"]["antall"]:
+    ventende, skal_kjope = [], []
+    if st.get("ordre") and st["ordre"].get("ai") is not None:
+        o_ai = st["ordre"]["ai"]
+        skal_kjope = [t for t in o_ai if t not in st["ai"]["antall"]]
+        ventende = ([{"handling": "SELG", "aksje": mb.AKSJER[t][0], "andel": ""} for t in st["ai"]["antall"] if t not in o_ai] +
+                    [{"handling": "KJØP", "aksje": mb.AKSJER[t][0], "andel": f"{o_ai[t]:.0%}"} for t in skal_kjope])
+    kursmaal = []   # analytikernes kursmål for aksjene vi eier + de vi skal kjøpe
+    for t in list(st["ai"]["antall"]) + skal_kjope:
         navn = mb.AKSJER[t][0]
         try:
             info = referent.selskapsinfo(t)
@@ -590,15 +625,32 @@ def main():
         detaljer[navn] = {"info": info, "marked": mb.AKSJER[t][1], "bransje": mb.AKSJER[t][2],
                           "kjopt": kjopt.get(navn), "datoer": datoer[fra:i + 1],
                           "kurs": [round(x, 2) if x else None for x in luk[fra:i + 1]]}
-    ventende = []
-    if st.get("ordre") and st["ordre"].get("ai") is not None:
-        o_ai = st["ordre"]["ai"]
-        ventende = ([{"handling": "SELG", "aksje": mb.AKSJER[t][0], "andel": ""} for t in st["ai"]["antall"] if t not in o_ai] +
-                    [{"handling": "KJØP", "aksje": mb.AKSJER[t][0], "andel": f"{a:.0%}"} for t, a in o_ai.items()
-                     if t not in st["ai"]["antall"]])
+        km = info.get("kursmaal") or {}
+        naa = info.get("kurs_naa") or (luk[i] if len(luk) > i else None)
+        rad = {"aksje": navn, "selskap": info.get("navn") or navn, "status": "EIER" if t in st["ai"]["antall"] else "SKAL KJØPE",
+               "valuta": info.get("valuta") or ("USD" if mb.AKSJER[t][1] == "USA" else "NOK"), "kurs": naa,
+               "snitt": km.get("snitt"), "lav": km.get("lav"), "hoy": km.get("hoy"), "antall": km.get("antall"),
+               "anbefaling": km.get("anbefaling")}
+        if rad["snitt"] and naa:
+            rad["oppside"] = rad["snitt"] / naa - 1
+            rad["kjop_under"] = rad["snitt"] / (1 + KJOP_MARGIN)   # vår tommelfingerregel, ikke analytikernes
+        kursmaal.append(rad)
+    if kursmaal:
+        L2 = ["", f"ANALYTIKERNES KURSMÅL (fra Yahoo Finance) – «kjøp under» = minst {KJOP_MARGIN:.0%} oppside til snittet"]
+        for r in kursmaal:
+            if r.get("snitt") and r.get("kurs"):
+                L2.append(f"  {r['aksje']:7} {r['status']:10} kurs {r['kurs']:>9,.1f}  kursmål {r['snitt']:>9,.1f} {r['valuta']}"
+                          f" ({r['oppside']:+.0%})  kjøp under ca. {r['kjop_under']:,.1f}  [{ANBEFALING.get(r['anbefaling'], r['anbefaling'] or '–')}]"
+                          .replace(",", " "))
+            else:
+                L2.append(f"  {r['aksje']:7} {r['status']:10} ingen kursmål hos Yahoo")
+        tekst = RAPPORT.read_text()
+        RAPPORT.write_text(tekst + "\n" + "\n".join(L2))
+        print("\n".join(L2))
     side = nettside.lag(beholdning, st["ai"]["kontanter"], maanedens_kostnad(), MAKS_KR_PER_MND,
                         st["ai"]["kostnader"], st["start"], st["siste_mote"], detaljer,
-                        ventende, st["ordre"]["besluttet"] if st.get("ordre") else None)
+                        ventende, st["ordre"]["besluttet"] if st.get("ordre") else None,
+                        kursmaal=kursmaal, kjop_margin=KJOP_MARGIN)
     print(f"\nNettside: {side}")
 
     # --- varsling
