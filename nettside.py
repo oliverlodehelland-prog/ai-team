@@ -386,10 +386,15 @@ def lag_moter(moter_json, moter_txt):
         adv = "".join(f"<li><b>{_e(x['aksje'])}</b> <span class='chip {'n' if x['risiko'] >= 4 else ''}'>risiko {x['risiko']}/5</span> {_e(x['mot'])}</li>"
                       for x in (m.get("advokat") or []))
         nyheter = "".join(f"<li><b>{_e(x['aksje'])}</b> {x['score']:+} – {_e(x['kort'])}</li>" for x in (m.get("nyheter") or [])[:12])
+        mot = "".join(f"<li><b>{_e(x['aksje'])}</b> <span class=chip>egen: {_e(x.get('egen'))}</span> "
+                      f"<span class=chip>analytikerne: {_e(x.get('analytikerne') or '–')}</span> "
+                      f"<span class='chip {'n' if x.get('endret') else ''}'>{'endret til ' if x.get('endret') else 'holdt fast: '}{_e(x.get('endelig'))}</span> "
+                      f"{_e(x.get('hvorfor'))}</li>" for x in (m.get("mot_analytikerne") or []))
         innhold = f"""<div class=forvalter><b>Forvalteren:</b> {_e(m.get('kommentar')) or '–'}<br>
 <span class=dim><b>Risikosjefen:</b> {_e(risiko)}</span>{f"<br><span class=dim><b>Markedsboten:</b> {_e(mk)}</span>" if mk else ""}</div>
 {''.join(sak_html(s) for s in saker.values())}
 {'<details><summary>Djevelens advokat: argumentene mot kjøpene</summary><ul>' + adv + '</ul></details>' if adv else ''}
+{'<details><summary>Teamet mot analytikerne: der egen research er uenig med meglerhusene</summary><ul>' + mot + '</ul></details>' if mot else ''}
 {'<details><summary>Hva nyhetsboten fant om andre aksjer</summary><ul>' + nyheter + '</ul></details>' if nyheter else ''}"""
         tittel = f"<h3>Møte {_e(_dagtekst(m.get('dato', '')).split(' (')[0])}</h3><span class=dim>{_e(overskrift)}</span>"
         if n == 0:
