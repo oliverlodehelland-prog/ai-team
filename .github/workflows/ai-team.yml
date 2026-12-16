@@ -29,9 +29,6 @@ jobs:
   kjor:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    environment:
-      name: github-pages
-      url: ${{ steps.publiser.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -67,5 +64,24 @@ jobs:
         with:
           path: side
 
-      - id: publiser
+  # Publiseringen er en egen jobb. Feiler den, kan den kjøres på nytt alene ("Re-run failed jobs")
+  # uten at AI-teamet kjører igjen. Den prøver også automatisk én gang til etter 30 sekunder.
+  publiser:
+    needs: kjor
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.forsok2.outputs.page_url || steps.forsok1.outputs.page_url }}
+    steps:
+      - id: forsok1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Vent litt før nytt forsøk
+        if: steps.forsok1.outcome == 'failure'
+        run: sleep 30
+
+      - id: forsok2
+        if: steps.forsok1.outcome == 'failure'
         uses: actions/deploy-pages@v4
