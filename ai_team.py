@@ -8,7 +8,12 @@ Team-møte hver dag børsen har vært åpen:
   3. RISIKOBOTEN (kode)      score −5…+5 for hvor lite aksjen faller            – gratis
   4. NYHETSBOTEN (AI, Haiku) leser siste ukes overskrifter for hver aksje,
                              også rapporter, utbytte og oppkjøp → score og kort oppsummering
-  5. ANALYTIKEREN (AI, Sonnet) leser alle rapportene → KJØP / HOLD / SELG med begrunnelse
+  5. ANALYTIKEREN (AI, Sonnet) i to steg:
+       a) BLINDANALYSE: egen vurdering ut fra kurs, nyheter, verdsettelse, innsidehandel og kalender,
+          UTEN å se hva meglerhusenes analytikere mener → KJØP / HOLD / SELG med begrunnelse
+       b) SAMMENLIGNING: ser først NÅ analytikernes kursmål og graderinger, sier enig/uenig og hvorfor.
+          Endrer bare egen vurdering hvis analytikerne peker på et konkret faktum teamet overså.
+       Begge vurderingene logges i ai_analytiker_sjekk.csv, så vi senere kan se hvem som hadde rett.
   6. FORVALTEREN (AI, Sonnet) ser hele porteføljen → hvilke aksjer, hvor mye, hvor mye kontanter
   7. RISIKOSJEFEN (kode, IKKE AI) kan overstyre AI-en med faste regler:
        maks 10 aksjer, maks 10 % per aksje, maks 2 per bransje, bare aksjer fra filteret,
@@ -178,16 +183,32 @@ SYSTEM_NYHET = (
 )
 SYSTEM_ANALYTIKER = (
     "Du er ANALYTIKEREN i et lite AI-aksjeteam som paper-trader med lekepenger, med horisont uker til måneder. "
+    "Dette er steg 1, BLINDANALYSE: du skal gjøre din EGEN research og ser med vilje IKKE hva meglerhusenes analytikere mener "
+    "(kursmål og anbefalinger får du først etterpå). Ikke gjett på hva de mener, og ikke bruk det du tror de mener. "
     "Du får rapporter fra prisboten (momentum og trend), risikoboten (hvor lite aksjen faller på dårlige dager) og "
-    "nyhetsboten for hver aksje, alle på skala -5 til +5. I tillegg: analytikernes kursmål (oppside til snittet), "
-    "opp-/nedgraderinger og endrede kursmål siste 30 dager, innsidehandel, kalender (kvartalsrapport/utbytte de neste "
-    "3 ukene), VERDSETTELSE (P/E mot bransjen, gjeld, lønnsomhet, vekst – en aksje kan ha steget fordi den har blitt for dyr), teamets NOTATBOK (viktige saker fra før som ikke er avgjort), MARKEDSBOTEN (olje, renter, dollar, uro) "
-    "og LÆRDOMMER fra læringsboten om hva som har gått bra og dårlig for teamet før. Vurder alt samlet. "
-    "Momentum er hovedsignalet, men nyheter, notater, graderinger og innsidekjøp kan veie opp eller ned. "
+    "nyhetsboten for hver aksje, alle på skala -5 til +5. I tillegg: innsidehandel, kalender (kvartalsrapport/utbytte de neste "
+    "3 ukene), VERDSETTELSE (P/E mot bransjen, gjeld, lønnsomhet, vekst – en aksje kan ha steget fordi den har blitt for dyr), "
+    "teamets NOTATBOK (viktige saker fra før som ikke er avgjort), MARKEDSBOTEN (olje, renter, dollar, uro) "
+    "og LÆRDOMMER fra læringsboten om hva som har gått bra og dårlig for teamet før. Vurder alt samlet og kom fram til ditt eget syn. "
+    "Momentum er hovedsignalet, men nyheter, notater, verdsettelse og innsidekjøp kan veie opp eller ned. "
     "Vær ekstra forsiktig med å kjøpe rett før en kvartalsrapport hvis du ikke har god grunn. "
     "Følg lærdommene når de passer. Ikke finn på fakta du ikke har fått. "
+    "I begrunnelsen: si hvilke tall eller nyheter du bygger på. "
     'Svar KUN med JSON: {"TICKER": {"anbefaling": "KJØP"|"HOLD"|"SELG", "sikkerhet": 1-5, '
     '"begrunnelse": "maks 25 ord på norsk"}}'
+)
+SYSTEM_SAMMENLIGN = (
+    "Du er ANALYTIKEREN i et lite AI-aksjeteam (paper trading, lekepenger). Dette er steg 2, SAMMENLIGNING. "
+    "I steg 1 gjorde du din egen analyse uten å se meglerhusenes analytikere. Nå får du din egen vurdering ved siden av "
+    "analytikernes syn: snitt-kursmål og oppside, anbefaling, antall analytikere og opp-/nedgraderinger siste 30 dager. "
+    "For hver aksje: si om du er ENIG eller UENIG med analytikerne (INGEN DATA hvis de mangler), og hvorfor, med fakta. "
+    "VIKTIG: Ikke følg analytikerne bare fordi de er mange eller er uenige med deg. Det markedet allerede vet, gir ingen fordel. "
+    "Endre bare din egen anbefaling hvis analytikernes data viser noe konkret du overså i steg 1 "
+    "(f.eks. mange nedgraderinger eller senkede kursmål nylig, eller at aksjen allerede ligger over kursmålet). "
+    "Hvis du holder fast på et syn som er uenig med analytikerne, forklar kort hva du ser som de ikke ser. "
+    "Ikke finn på fakta du ikke har fått. "
+    'Svar KUN med JSON: {"TICKER": {"endelig": "KJØP"|"HOLD"|"SELG", "sikkerhet": 1-5, '
+    '"analytikere": "ENIG"|"UENIG"|"INGEN DATA", "hvorfor": "maks 25 ord på norsk"}}'
 )
 SYSTEM_ADVOKAT = (
     "Du er DJEVELENS ADVOKAT i et lite AI-aksjeteam som paper-trader med lekepenger. Analytikeren vil KJØPE aksjene under. "
@@ -254,29 +275,118 @@ def nyhetsboten(univers):
     return resultat
 
 
+def analytikernes_syn(d):
+    """Meglerhusenes syn som KJØP/HOLD/SELG ut fra Yahoo-anbefalingen (eller oppsiden hvis anbefaling mangler)."""
+    if not d:
+        return None
+    a = (d.get("anbefaling") or "").lower()
+    if a in ("strong_buy", "buy"):
+        return "KJØP"
+    if a == "hold":
+        return "HOLD"
+    if a in ("underperform", "sell"):
+        return "SELG"
+    o = d.get("oppside")
+    if o is None:
+        return None
+    return "KJØP" if o >= 0.10 else ("SELG" if o <= -0.05 else "HOLD")
+
+
 def analytikeren(univers, pris, risiko, mom, trend, nyheter, eier, data=None, marked=None):
+    """Steg 1: blindanalyse uten meglerhusenes kursmål/graderinger. Steg 2: sammenligning med dem.
+    Returnerer {navn: {"anbefaling", "sikkerhet", "begrunnelse", "egen", "egen_sikkerhet", "egen_begrunnelse",
+                       "analytikernes_syn", "analytikere", "hvorfor", "endret"}}"""
     data = data or {}
     bok = td.notatbok()
+
+    # ---------- steg 1: BLINDANALYSE (ingen kursmål, ingen anbefalinger, ingen graderinger)
     linjer = []
     if marked and marked.get("tekst"):
         linjer.append("MARKEDSBOTEN:\n" + marked["tekst"] + "\n")
     linjer.append("Aksje | marked | bransje | pris | risiko | nyheter | opp siste år | trend | eier vi den? | nyhet kort | "
-                  "kursmål | graderinger 30d | innsidehandel | kalender | verdsettelse | notatbok")
+                  "innsidehandel | kalender | verdsettelse | notatbok")
     median = td.bransje_median(data)
     for t in pris:
         n = nyheter.get(t, {"score": 0, "kort": ""})
-        km, gr, inn, kal = td.aksjedata_tekst(data.get(t))
+        _km, _gr, inn, kal = td.aksjedata_tekst(data.get(t))
         linjer.append(f"{mb.AKSJER[t][0]} | {mb.AKSJER[t][1]} | {mb.AKSJER[t][2]} | {pris[t]:+.1f} | "
                       f"{risiko[t]:+.1f} | {n['score']:+.0f} | {mom[t]:+.0%} | "
                       f"{'over' if trend[t] else 'under'} 200d | {'ja' if t in eier else 'nei'} | {n['kort']} | "
-                      f"{km} | {gr} | {inn} | {kal} | {td.verdsettelse_tekst(data.get(t), median.get(mb.AKSJER[t][2]))} | "
+                      f"{inn} | {kal} | {td.verdsettelse_tekst(data.get(t), median.get(mb.AKSJER[t][2]))} | "
                       f"{td.notat_tekst(mb.AKSJER[t][0], bok) or '–'}")
     linjer.append(td.laerdommer_tekst())
     if FAKE:
-        return {mb.AKSJER[t][0]: {"anbefaling": "KJØP" if pris[t] + n_s > 2 else ("HOLD" if pris[t] > 0 else "SELG"),
+        egen = {mb.AKSJER[t][0]: {"anbefaling": "KJØP" if pris[t] + n_s > 2 else ("HOLD" if pris[t] > 0 else "SELG"),
                                   "sikkerhet": 3, "begrunnelse": "falsk test"}
                 for t in pris for n_s in [nyheter.get(t, {"score": 0})["score"]]}
-    return spor_ai(MODELL_SMART, SYSTEM_ANALYTIKER, "\n".join(linjer), 8000)
+    else:
+        egen = spor_ai(MODELL_SMART, SYSTEM_ANALYTIKER, "\n".join(linjer), 8000) or {}
+
+    # ---------- steg 2: SAMMENLIGNING med meglerhusenes analytikere
+    navn_t = {mb.AKSJER[t][0]: t for t in pris}
+    rader = []
+    for k, v in egen.items():
+        t = navn_t.get(k)
+        if not t or not isinstance(v, dict):
+            continue
+        km, gr, _inn, _kal = td.aksjedata_tekst(data.get(t))
+        syn = analytikernes_syn(data.get(t)) or "ingen data"
+        rader.append(f"{k} | egen: {v.get('anbefaling')} (sikkerhet {v.get('sikkerhet', '?')}) – {v.get('begrunnelse', '')} | "
+                     f"analytikerne: {syn}, kursmål {km} | graderinger 30d: {gr}")
+    if not rader:
+        sml = {}
+    elif FAKE:
+        sml = {k: {"endelig": v["anbefaling"], "sikkerhet": v.get("sikkerhet", 3),
+                   "analytikere": "UENIG" if len(k) % 3 == 0 else "ENIG", "hvorfor": "falsk test"}
+               for k, v in egen.items() if isinstance(v, dict)}
+    else:
+        try:
+            sml = spor_ai(MODELL_SMART, SYSTEM_SAMMENLIGN,
+                          "Aksje | din egen vurdering fra steg 1 | analytikernes syn | graderinger\n" + "\n".join(rader),
+                          5000) or {}
+        except Budsjett:
+            raise
+        except Exception:
+            sml = {}   # steg 2 feilet: bruk blindanalysen uendret
+
+    ut = {}
+    for k, v in egen.items():
+        t = navn_t.get(k)
+        if not t or not isinstance(v, dict):
+            continue
+        s2 = sml.get(k) if isinstance(sml.get(k), dict) else {}
+        endelig = s2.get("endelig") if s2.get("endelig") in ("KJØP", "HOLD", "SELG") else v.get("anbefaling")
+        ut[k] = {"anbefaling": endelig,
+                 "sikkerhet": s2.get("sikkerhet", v.get("sikkerhet")),
+                 "begrunnelse": v.get("begrunnelse", "") + (f" | Sammenlignet med analytikerne ({s2.get('analytikere', '?').lower()}): {s2['hvorfor']}" if s2.get("hvorfor") else ""),
+                 "egen": v.get("anbefaling"), "egen_sikkerhet": v.get("sikkerhet"),
+                 "egen_begrunnelse": v.get("begrunnelse", ""),
+                 "analytikernes_syn": analytikernes_syn(data.get(t)),
+                 "oppside": (data.get(t) or {}).get("oppside"),
+                 "analytikere": s2.get("analytikere") or ("INGEN DATA" if not analytikernes_syn(data.get(t)) else "?"),
+                 "hvorfor": str(s2.get("hvorfor", ""))[:200],
+                 "endret": endelig != v.get("anbefaling")}
+    return ut
+
+
+ANALYTIKER_LOGG = MAPPE / "ai_analytiker_sjekk.csv"
+
+
+def logg_analytiker_sjekk(dato, analyse, kurs_nok):
+    """Lagrer egen vurdering og analytikernes syn side om side hver dag, så vi senere kan måle hvem som traff."""
+    ny = not ANALYTIKER_LOGG.exists()
+    navn_t = {mb.AKSJER[t][0]: t for t in mb.AKSJER}
+    with open(ANALYTIKER_LOGG, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if ny:
+            w.writerow(["dato", "aksje", "kurs_nok", "egen", "egen_sikkerhet", "analytikernes_syn", "oppside_kursmaal",
+                        "enig_uenig", "endelig", "endret", "egen_begrunnelse", "hvorfor"])
+        for k, v in analyse.items():
+            t = navn_t.get(k)
+            w.writerow([dato, k, f"{kurs_nok.get(t, 0):.2f}" if t else "", v.get("egen"), v.get("egen_sikkerhet"),
+                        v.get("analytikernes_syn") or "", f"{v['oppside']:.3f}" if v.get("oppside") is not None else "",
+                        v.get("analytikere"), v.get("anbefaling"), "ja" if v.get("endret") else "nei",
+                        v.get("egen_begrunnelse", ""), v.get("hvorfor", "")])
 
 
 def advokaten(analyse, eier, data, nyheter):
@@ -624,6 +734,10 @@ def main():
             print("  Analytikeren vurderer …")
             eier = [mb.AKSJER[t][0] for t in st["ai"]["antall"]]
             analyse = analytikeren(univers, pris, risiko, mom, trend, nyheter, set(st["ai"]["antall"]), data, marked)
+            try:
+                logg_analytiker_sjekk(idag, analyse, kurs)
+            except Exception as e:
+                referat.append(f"(loggingen av analytiker-sjekken feilet: {e})")
             print("  Forvalteren setter sammen porteføljen …")
             print("  Djevelens advokat argumenterer mot nye kjøp …")
             try:
@@ -672,7 +786,12 @@ def main():
                          "saker": dagens_saker,
                          "nyheter": [{"aksje": mb.AKSJER[t][0], "score": n["score"], "kort": n["kort"]}
                                      for t, n in sorted(nyheter.items(), key=lambda x: -abs(x[1]["score"])) if n["score"]],
-                         "kjop_liste": [{"aksje": k, **v} for k, v in analyse.items() if v.get("anbefaling") == "KJØP"]}
+                         "kjop_liste": [{"aksje": k, **v} for k, v in analyse.items() if v.get("anbefaling") == "KJØP"],
+                         "mot_analytikerne": [{"aksje": k, "egen": v.get("egen"), "analytikerne": v.get("analytikernes_syn"),
+                                               "endelig": v.get("anbefaling"), "endret": v.get("endret"),
+                                               "hvorfor": v.get("hvorfor", "")}
+                                              for k, v in analyse.items()
+                                              if v.get("analytikere") == "UENIG" or v.get("endret")]}
             MOTEREFERAT.mkdir(exist_ok=True)
             (MOTEREFERAT / f"mote_{idag}.json").write_text(json.dumps(mote_json, ensure_ascii=False, indent=1))
             referat.append("\nFORVALTEREN SIER: " + str(plan.get("kommentar", "")))
@@ -681,6 +800,13 @@ def main():
             for t, n in sorted(nyheter.items(), key=lambda x: -abs(x[1]["score"])):
                 if n["score"] != 0:
                     referat.append(f"  {mb.AKSJER[t][0]:7} {n['score']:+.0f}  {n['kort']}")
+            uenig = [(k, v) for k, v in analyse.items() if v.get("analytikere") == "UENIG" or v.get("endret")]
+            referat.append("\nTEAMET MOT ANALYTIKERNE (egen research først, så sammenlignet):")
+            for k, v in uenig:
+                referat.append(f"  {k:7} egen {v.get('egen')} / analytikerne {v.get('analytikernes_syn') or '?'} → "
+                               f"{v.get('anbefaling')}{' (endret)' if v.get('endret') else ''}  {v.get('hvorfor', '')}")
+            if not uenig:
+                referat.append("  enig med analytikerne om alt")
             referat.append("\nANALYTIKEREN (KJØP):")
             for k, v in analyse.items():
                 if v.get("anbefaling") == "KJØP":
