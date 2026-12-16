@@ -1,31 +1,31 @@
-AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 16.12.2026 17:00
+AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 16.12.2026 18:06
 Startet 2026-12-14 med 300 000 kr per team. Siste team-møte: 2026-12-14
 
-  Nasdaq 100 (USA-teknologi)       305 631 kr    +1.9%
-  S&P 500 (USA)                    302 510 kr    +0.8%
-  MSCI ACWI (hele verden)          302 303 kr    +0.8%
-  AI-teamet                        298 679 kr    -0.4%
-  Regel-teamet (uten AI)           297 246 kr    -0.9%
-  STOXX Europe 600                 296 989 kr    -1.0%
-  KLP AksjeGlobal                  296 010 kr    -1.3%
+  Nasdaq 100 (USA-teknologi)       306 646 kr    +2.2%
+  S&P 500 (USA)                    303 732 kr    +1.2%
+  MSCI ACWI (hele verden)          303 334 kr    +1.1%
+  AI-teamet                        298 432 kr    -0.5%
+  Regel-teamet (uten AI)           297 123 kr    -1.0%
+  KLP AksjeGlobal                  297 122 kr    -1.0%
+  STOXX Europe 600                 296 510 kr    -1.2%
   OSEBX (indeksfond)               295 015 kr    -1.7%
 
 SLÅR AI-TEAMET INDEKSENE? (forskjell i kroner)
-  vs OSEBX (indeksfond)                +3 664 kr  ✓ foran
-  vs KLP AksjeGlobal                   +2 669 kr  ✓ foran
-  vs S&P 500 (USA)                     -3 830 kr  ✗ bak
-  vs Nasdaq 100 (USA-teknologi)        -6 951 kr  ✗ bak
-  vs MSCI ACWI (hele verden)           -3 624 kr  ✗ bak
-  vs STOXX Europe 600                  +1 690 kr  ✓ foran
+  vs OSEBX (indeksfond)                +3 417 kr  ✓ foran
+  vs KLP AksjeGlobal                   +1 311 kr  ✓ foran
+  vs S&P 500 (USA)                     -5 300 kr  ✗ bak
+  vs Nasdaq 100 (USA-teknologi)        -8 213 kr  ✗ bak
+  vs MSCI ACWI (hele verden)           -4 901 kr  ✗ bak
+  vs STOXX Europe 600                  +1 923 kr  ✓ foran
 
 AI-teamet eier: MRK (10%), SUBC (10%), HAUTO (10%)
 Kontanter: 210 500 kr. Kurtasje så langt: 400 kr.
 AI-kostnad denne måneden: 2.55 kr av maks 100 kr.
 
-HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-14: AI-teamet -1 032 kr (-0.3%). Til sammenligning: OSEBX -1.7%, KLP AksjeGlobal -0.6%, S&P 500 +0.8%. Dro opp: SUBC +409 kr, HAUTO +185 kr, MRK +87 kr.
-MARKEDSBOTEN: dollaren har styrket seg 5% mot kronen siste måned (hjelper USA-aksjer målt i kroner); VIX er 25: litt mer uro enn vanlig
+HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-14: AI-teamet -1 279 kr (-0.4%). Til sammenligning: OSEBX -1.7%, KLP AksjeGlobal -0.2%, S&P 500 +1.2%. Trakk ned: MRK -160 kr. Dro opp: SUBC +409 kr, HAUTO +185 kr.
+MARKEDSBOTEN: dollaren har styrket seg 5% mot kronen siste måned (hjelper USA-aksjer målt i kroner); VIX er 24: litt mer uro enn vanlig
 
 ANALYTIKERNES KURSMÅL (fra Yahoo Finance) – «kjøp under» = minst 15% oppside til snittet
-  MRK     EIER       kurs     135.4  kursmål     161.5 USD (+19%)  kjøp under ca. 140.4  [Kjøp]
-  SUBC    EIER       kurs     376.8  kursmål     399.8 NOK (+6%)  kjøp under ca. 347.6  [Kjøp]
-  HAUTO   EIER       kurs     157.8  kursmål     202.9 NOK (+29%)  kjøp under ca. 176.5  [Kjøp]
+  MRK     EIER       kurs     134.1  kursmål     161.5 USD (+20%)  kjøp under ca. 140.4  [Kjøp]
+  SUBC    EIER       kurs     376.8  kursmål     399.7 NOK (+6%)  kjøp under ca. 347.6  [Kjøp]
+  HAUTO   EIER       kurs     157.8  kursmål     202.9 NOK (+29%)  kjøp under ca. 176.4  [Kjøp]
