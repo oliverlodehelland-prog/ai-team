@@ -15,3 +15,9 @@ dato,team,aksje,handling,andel,begrunnelse
 2026-12-14,AI-teamet,HAUTO,KJØP,10%,KJØP: Maksimalt momentum over 200d og nøytral risikoscore. Ingen negative nyheter. | nyheter: ingen nyheter siste uke
 2026-12-17,AI-teamet,-,RISIKOSJEF,,verdensindeksen er under 200-dagers snitt → maks 50 % i aksjer
 2026-12-17,AI-teamet,-,RISIKOSJEF,,stoppet JNJ: allerede 2 aksjer i Helse
+2026-12-17,AI-teamet,DNB,KJØP,8%,"KJØP: Momentum +1.6, risiko +5.0, over 200d, P/E 11, utbytte 5.9%. Defensiv kvalitet, men salgsvekst -3%. | nyheter: nyhetsboten svarte ikke (utført til åpningskurs)"
+2026-12-17,AI-teamet,ABBV,KJØP,7%,"KJØP: Momentum +1.9, risiko +2.1, over 200d, neste års P/E 18, vekst +10%, ett innsidesalg. | nyheter: nyhetsboten svarte ikke (utført til åpningskurs)"
+2026-12-17,AI-teamet,SUBC,JUSTER,7%,andelen hadde endret seg mye
+2026-12-17,AI-teamet,HAUTO,JUSTER,7%,andelen hadde endret seg mye
+2026-12-17,AI-teamet,XOM,KJØP,7%,"KJØP: Momentum +3.1, over 200d, risiko +1.3, P/E 16 og 12 neste år. Oljeprisen faller, men trenden er sterk. | nyheter: nyhetsboten svarte ikke (utført til åpningskurs)"
+2026-12-17,AI-teamet,WAWI,KJØP,7%,"KJØP: Momentum +4.8, over 200d, risiko -0.1, P/E 11 og 8 neste år, utbytte 5.4%. Merket dyr mot bransjen. | nyheter: ingen nyheter siste uke (utført til åpningskurs)"
