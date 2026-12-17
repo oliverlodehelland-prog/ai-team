@@ -2,7 +2,7 @@
  "start": "2026-12-14",
  "osebx_start": 2091.300048828125,
  "klp_start": 1921.7761537020415,
- "siste_mote": "2026-12-14",
+ "siste_mote": "2026-12-17",
  "ai": {
   "kontanter": 210500.44,
   "antall": {
@@ -40,11 +40,56 @@
   "rente_dato": "2026-12-16",
   "renter": 0.0
  },
- "ordre": null,
+ "ordre": {
+  "besluttet": "2026-12-17",
+  "basert_paa": "2026-12-16",
+  "regel": {
+   "SUBC.OL": 0.05031759537302775,
+   "WAWI.OL": 0.05031759537302775,
+   "DOFG.OL": 0.05031759537302775,
+   "HAUTO.OL": 0.04714164164275031,
+   "KO": 0.05031759537302775,
+   "MRK": 0.05031759537302775,
+   "DNB.OL": 0.05031759537302775,
+   "STB.OL": 0.05031759537302775,
+   "JNJ": 0.05031759537302775,
+   "V": 0.05031759537302775
+  },
+  "grunner_regel": {
+   "SUBC.OL": "regel-score +3.5",
+   "WAWI.OL": "regel-score +3.3",
+   "DOFG.OL": "regel-score +3.2",
+   "HAUTO.OL": "regel-score +3.2",
+   "KO": "regel-score +3.2",
+   "MRK": "regel-score +2.9",
+   "DNB.OL": "regel-score +2.6",
+   "STB.OL": "regel-score +2.4",
+   "JNJ": "regel-score +2.3",
+   "V": "regel-score +1.5"
+  },
+  "ai": {
+   "MRK": 0.0819672131147541,
+   "DNB.OL": 0.0819672131147541,
+   "ABBV": 0.07377049180327869,
+   "SUBC.OL": 0.06557377049180328,
+   "HAUTO.OL": 0.06557377049180328,
+   "XOM": 0.06557377049180328,
+   "WAWI.OL": 0.06557377049180328
+  },
+  "grunner_ai": {
+   "MRK": "HOLD: Eier allerede. Momentum +3.5, over 200d og risiko +1.4. P/E 134 trailing er dyrt, men 15 neste \u00e5r. | nyheter: nyhetsboten svarte ikke",
+   "DNB.OL": "KJ\u00d8P: Momentum +1.6, risiko +5.0, over 200d, P/E 11, utbytte 5.9%. Defensiv kvalitet, men salgsvekst -3%. | nyheter: nyhetsboten svarte ikke",
+   "ABBV": "KJ\u00d8P: Momentum +1.9, risiko +2.1, over 200d, neste \u00e5rs P/E 18, vekst +10%, ett innsidesalg. | nyheter: nyhetsboten svarte ikke",
+   "SUBC.OL": "HOLD: Eier allerede. Momentum +5.0 og over 200d. Nyheten er indirekte og usikker; behold posisjonen. | nyheter: ExxonMobil tildelte Longtail-kontrakt til SLB OneSubsea, ikke direkte til Subsea 7. Indirekte effekt er usikker.",
+   "HAUTO.OL": "HOLD: Eier allerede. Momentum +5.0, over 200d, risiko -0.9. Merket dyr mot bransjen og +100% p\u00e5 et \u00e5r, men trenden holder. | nyheter: ingen nyheter siste uke",
+   "XOM": "KJ\u00d8P: Momentum +3.1, over 200d, risiko +1.3, P/E 16 og 12 neste \u00e5r. Oljeprisen faller, men trenden er sterk. | nyheter: nyhetsboten svarte ikke",
+   "WAWI.OL": "KJ\u00d8P: Momentum +4.8, over 200d, risiko -0.1, P/E 11 og 8 neste \u00e5r, utbytte 5.4%. Merket dyr mot bransjen. | nyheter: ingen nyheter siste uke"
+  }
+ },
  "forrige_kurs_ai": {
-  "MRK": 1362.7667354293226,
-  "SUBC.OL": 376.79998779296875,
-  "HAUTO.OL": 157.8000030517578
+  "MRK": 1355.3308803762775,
+  "SUBC.OL": 371.6000061035156,
+  "HAUTO.OL": 156.8000030517578
  },
  "forrige_kostnader_ai": 399.56
 }

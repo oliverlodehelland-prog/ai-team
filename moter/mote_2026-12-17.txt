@@ -1,0 +1,34 @@
+TEAM-MØTE 2026-12-17 (basert på sluttkurser 2026-12-16)  –  60 aksjer i filteret
+
+MARKEDSBOTEN:
+Brent-olje (USD): 86.39 (uke -4.2%, måned -7.2%, 3 mnd -16.8%)
+USA 10-års rente (%): 4.89 (uke -0.9%, måned -4.4%, 3 mnd -1.1%)
+Dollar (NOK per USD): 10.13 (uke +3.1%, måned +5.2%, 3 mnd +7.6%)
+Euro (NOK per EUR): 10.81 (uke +1.1%, måned +2.2%, 3 mnd +0.1%)
+Uro i markedet (VIX): 23.77 (uke +14.7%, måned -6.6%, 3 mnd +60.5%)
+Signaler: dollaren har styrket seg 5% mot kronen siste måned (hjelper USA-aksjer målt i kroner); VIX er 24: litt mer uro enn vanlig
+
+FORVALTEREN SIER: Beholder eksisterende og bygger ut med KJØP-aksjer med moderat advokatrisiko, spredt på bank, helse, energi og shipping, fire i Oslo og fire i USA. Hopper over CVX (risiko 4) og LLY (dyr). Litt lavere vekt på volatile shipping- og energiposisjoner, og 30 % kontanter pga. VIX 24 og fallende oljepris.
+
+RISIKOSJEFEN: verdensindeksen er under 200-dagers snitt → maks 50 % i aksjer; stoppet JNJ: allerede 2 aksjer i Helse
+
+NYHETSBOTEN (aksjer med nyheter):
+  MSFT    -2  Aksjen falt 23 % på seks uker, og Nadella stiller spørsmål ved AI-investeringene; AI-avtale med Trump-administrasjonen er nøytral.
+  GS      +1  Flere positive analytikerkjøp fra Goldman om andre aksjer; egne nyheter er mest rutine og kostnadskutt.
+  PROT    +1  Svak positiv nyhet: en modellbasert undervurderingsartikkel etter sterk egenkapitalavkastning.
+  JPM     -1  DOJ-etterforskning om debanking der fem store banker nevnes, sannsynligvis inkludert JPM; ellers mest analytikerstøy.
+  VAR     +1  Balder-feltet har startet produksjon, en positiv driftsmilepæl. Resten er generell omtale.
+  EQNR    -1  Aksjetilbakekjøp er positivt, men Visund-gjenoppretting er forsinket, det er et klimasøksmål, og oljeprisen er på lavt nivå.
+
+TEAMET MOT ANALYTIKERNE (egen research først, så sammenlignet):
+  enig med analytikerne om alt
+
+ANALYTIKEREN (KJØP):
+  DNB     sikkerhet 3  Momentum +1.6, risiko +5.0, over 200d, P/E 11, utbytte 5.9%. Defensiv kvalitet, men salgsvekst -3%.
+  JNJ     sikkerhet 3  Momentum +1.8, risiko +3.6, over 200d, ingen innsidesalg. Neste års P/E 23 og utbytte 2.1%.
+  ABBV    sikkerhet 3  Momentum +1.9, risiko +2.1, over 200d, neste års P/E 18, vekst +10%, ett innsidesalg.
+  LLY     sikkerhet 3  Momentum +2.3, over 200d, vekst +39%, ROE 86%. P/E 43 er dyrt, men fallende neste års P/E 26.
+  XOM     sikkerhet 3  Momentum +3.1, over 200d, risiko +1.3, P/E 16 og 12 neste år. Oljeprisen faller, men trenden er sterk.
+  CVX     sikkerhet 3  Momentum +3.6, over 200d, risiko +2.8, P/E 14 og 12 neste år, utbytte 3.7%. Innsidesalg 5 trekker litt ned.
+  DOFG    sikkerhet 3  Momentum +3.8, over 200d, risiko +1.9, P/E 7, vekst +24%, utbytte 10.2%. Oljefall er en risiko.
+  WAWI    sikkerhet 3  Momentum +4.8, over 200d, risiko -0.1, P/E 11 og 8 neste år, utbytte 5.4%. Merket dyr mot bransjen.

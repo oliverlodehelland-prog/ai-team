@@ -202,5 +202,274 @@
    "analytiker": null,
    "sikkerhet": null
   }
+ },
+ "DNB": {
+  "kort": "Teamet kjøpte DNB, 8 % av porteføljen. Hovedgrunnen er at aksjen har steget mye det siste året, ligger over snittet de siste 200 dagene og gir god utbytteavkastning.",
+  "om": "DNB er en bank i Oslo som tilbyr sparing, lån, forsikring, betaling og investeringstjenester til privatpersoner og bedrifter i Norge og utlandet.",
+  "skjedd": [
+   "Aksjen er ned 5,5 % den siste uken og 5,1 % den siste måneden.",
+   "Den har likevel steget 21,8 % det siste året.",
+   "Aksjen falt 3,2 % 11. desember og 2,2 % 15. desember.",
+   "Kursen ligger 5,5 % under toppen, men over snittet de siste 200 dagene."
+  ],
+  "diskusjon": [
+   {
+    "bot": "Prisboten",
+    "sier": "Jeg ser at aksjen har steget rundt 28 % det siste året, utenom den siste måneden. Momentumet mitt er 1,6."
+   },
+   {
+    "bot": "Risikoboten",
+    "sier": "Jeg gir DNB 5,0 på risiko. Det betyr at den faller lite på dårlige dager."
+   },
+   {
+    "bot": "Nyhetsboten",
+    "sier": "Jeg svarte ikke denne gangen, så jeg har ingen nyheter å vise."
+   },
+   {
+    "bot": "Analytikeren",
+    "sier": "Jeg anbefaler KJØP med sikkerhet 3. Banken er defensiv, men salgsveksten er negativ på -3 %."
+   }
+  ],
+  "hvorfor": [
+   "Aksjen har steget 21,8 % det siste året og ligger over snittet de siste 200 dagene.",
+   "Banken er defensiv og faller lite på dårlige dager, med risikoscore 5,0.",
+   "Lav pris i forhold til årsoverskudd (P/E 11) og utbytte på 5,9 %."
+  ],
+  "risiko": [
+   "Flest analytikere sier hold, ikke kjøp, og snittkursmålet er 335,6 kr.",
+   "Salgsveksten er negativ, på -3 %.",
+   "Aksjen har falt kraftig på enkeltdager nylig, blant annet 3,2 % på en dag."
+  ],
+  "kommende": [
+   "Regnskap for DNB kommer 4. februar 2027.",
+   "Siste dag med rett til utbytte (ex-dato) er 22. april 2026. Utbyttebeløpet er ikke oppgitt."
+  ],
+  "aksje": "DNB",
+  "dato": "2026-12-16",
+  "handling": "KJØP",
+  "andel": "8%",
+  "marked": "Oslo",
+  "bransje": "Bank og finans",
+  "selskap": "DNB Bank ASA",
+  "hjemmeside": "https://www.dnb.no",
+  "rapport": "2027-02-04",
+  "utbytte_ex": "2026-04-22",
+  "kurs": {
+   "uke": "-5.5%",
+   "maaned": "-5.1%",
+   "tre_mnd": "-1.1%",
+   "aar": "+21.8%",
+   "fra_topp": "-5.5%",
+   "store_dager": [
+    "2026-12-11: -3.2%",
+    "2026-12-15: -2.2%"
+   ]
+  },
+  "score": {
+   "pris": 1.6,
+   "risiko": 5.0,
+   "nyheter": 0,
+   "analytiker": "KJØP",
+   "sikkerhet": 3
+  }
+ },
+ "ABBV": {
+  "kort": "Teamet kjøpte AbbVie, 7 % av porteføljen. Hovedgrunnen er sterk kursutvikling, at aksjen ligger over 200-dagers snittet og at analytikerne anbefaler kjøp.",
+  "om": "AbbVie er et amerikansk legemiddelselskap som utvikler og selger medisiner mot blant annet autoimmune sykdommer, kreft, migrene og øyesykdommer. Det selger også Botox og hudpleieprodukter.",
+  "skjedd": [
+   "Aksjen har steget 31,6 % det siste året og 16,2 % de siste tre månedene.",
+   "Den er opp 1,6 % den siste måneden og ned 2,7 % fra toppen.",
+   "Det har ikke vært store kursfall på enkeltdager nylig.",
+   "Selskapet har rundt 57 000 ansatte."
+  ],
+  "diskusjon": [
+   {
+    "bot": "Prisboten",
+    "sier": "Jeg ser sterk oppgang, og aksjen ligger over 200-dagers snittet. Momentumet mitt er 1,9."
+   },
+   {
+    "bot": "Risikoboten",
+    "sier": "Jeg gir AbbVie 2,1 på risiko. Det betyr at den faller mer enn DNB på dårlige dager."
+   },
+   {
+    "bot": "Nyhetsboten",
+    "sier": "Jeg svarte ikke denne gangen, så jeg har ingen nyheter å vise."
+   },
+   {
+    "bot": "Analytikeren",
+    "sier": "Jeg anbefaler KJØP med sikkerhet 3. Forventet vekst er 10 %, og neste års P/E er 18."
+   }
+  ],
+  "hvorfor": [
+   "Aksjen har steget 31,6 % det siste året og 16,2 % de siste tre månedene.",
+   "24 av 30 analytikere anbefaler kjøp, og kun ett sier salg.",
+   "Analytikeren forventer 10 % vekst og en P/E på 18 neste år."
+  ],
+  "risiko": [
+   "Aksjen faller mer enn DNB på dårlige dager, med risikoscore 2,1.",
+   "Det er registrert ett innsidesalg.",
+   "Snittkursmålet er 320 kr, og kursen er nå 284,5 kr, så den har allerede steget mye."
+  ],
+  "kommende": [
+   "Regnskap for AbbVie kommer 3. februar 2027.",
+   "Siste dag med rett til utbytte (ex-dato) er 15. januar 2027. Utbetaling er 16. februar 2027."
+  ],
+  "aksje": "ABBV",
+  "dato": "2026-12-16",
+  "handling": "KJØP",
+  "andel": "7%",
+  "marked": "USA",
+  "bransje": "Helse",
+  "selskap": "AbbVie Inc.",
+  "hjemmeside": "https://www.abbvie.com",
+  "rapport": "2027-02-03",
+  "utbytte_ex": "2027-01-15",
+  "kurs": {
+   "uke": "-0.1%",
+   "maaned": "+1.6%",
+   "tre_mnd": "+16.2%",
+   "aar": "+31.6%",
+   "fra_topp": "-2.7%",
+   "store_dager": []
+  },
+  "score": {
+   "pris": 1.9,
+   "risiko": 2.1,
+   "nyheter": 0,
+   "analytiker": "KJØP",
+   "sikkerhet": 3
+  }
+ },
+ "XOM": {
+  "kort": "Teamet kjøpte ExxonMobil for 7 % av porteføljen. Hovedgrunnen er at aksjen har en sterk oppadgående trend (momentum) og er rimelig priset.",
+  "om": "ExxonMobil leter etter og produserer olje og gass i USA, Canada og internasjonalt. Selskapet selger også drivstoff, kjemikalier og smøreoljer.",
+  "skjedd": [
+   "Aksjen er ned 7,9 % siste uke og 8,1 % siste måned.",
+   "Likevel er den opp 27,3 % siste år og 13,8 % under toppen.",
+   "Den falt kraftig 11. desember (-4,1 %) og 15. desember (-2,1 %).",
+   "Selskapet har nylig skiftet navn til ExxonMobil Holdings."
+  ],
+  "diskusjon": [
+   {
+    "bot": "Prisboten",
+    "sier": "Jeg ser en sterk oppgang siste år, og kursen ligger over 200-dagersgjennomsnittet. Det trekker opp min score på 3,1."
+   },
+   {
+    "bot": "Risikoboten",
+    "sier": "Jeg gir XOM 1,3. Det er en moderat score, så aksjen kan falle noe på dårlige dager."
+   },
+   {
+    "bot": "Analytikeren",
+    "sier": "Jeg mener kjøp med sikkerhet 3. Trenden er sterk og P/E er 16, men oljeprisen faller."
+   }
+  ],
+  "hvorfor": [
+   "Trenden er sterk: aksjen er opp 39 % siste år, utenom siste måned.",
+   "Rimelig verdsatt: P/E er 16 nå og 12 neste år.",
+   "Analytikerne er stort sett positive: 10 kjøp, 17 hold og ingen salg."
+  ],
+  "risiko": [
+   "Oljeprisen faller, og det kan gi lavere inntjening.",
+   "Kursen er 146,9 USD, under analytikernes laveste mål på 162 USD.",
+   "Aksjen har falt mye de siste ukene, og fallet kan fortsette."
+  ],
+  "kommende": [
+   "Utbytte ex-dato 16. november 2026, utbetaling 10. desember 2026.",
+   "Kvartalsregnskap 29. januar 2027. Følg med på oljeprisen."
+  ],
+  "aksje": "XOM",
+  "dato": "2026-12-16",
+  "handling": "KJØP",
+  "andel": "7%",
+  "marked": "USA",
+  "bransje": "Energi",
+  "selskap": "ExxonMobil Holdings Corporation",
+  "hjemmeside": "https://corporate.exxonmobil.com",
+  "rapport": "2027-01-29",
+  "utbytte_ex": "2026-11-16",
+  "kurs": {
+   "uke": "-7.9%",
+   "maaned": "-8.1%",
+   "tre_mnd": "-3.1%",
+   "aar": "+27.3%",
+   "fra_topp": "-13.8%",
+   "store_dager": [
+    "2026-12-11: -4.1%",
+    "2026-12-15: -2.1%"
+   ]
+  },
+  "score": {
+   "pris": 3.1,
+   "risiko": 1.3,
+   "nyheter": 0,
+   "analytiker": "KJØP",
+   "sikkerhet": 3
+  }
+ },
+ "WAWI": {
+  "kort": "Teamet kjøpte Wallenius Wilhelmsen for 7 % av porteføljen. Hovedgrunnene er sterk trend (momentum), lav P/E og høyt utbytte.",
+  "om": "Wallenius Wilhelmsen frakter biler, maskiner og tungt utstyr med skip og tilbyr logistikk på land. Selskapet har rundt 127 skip på 15 ruter.",
+  "skjedd": [
+   "Aksjen er ned 7,1 % siste uke og 9,3 % siste tre måneder.",
+   "Likevel er den opp 59,3 % siste år og 11 % under toppen.",
+   "Den falt 11. desember (-5,7 %) og steg 3. desember (+4,2 %).",
+   "Det har ikke kommet nyheter siste uke."
+  ],
+  "diskusjon": [
+   {
+    "bot": "Prisboten",
+    "sier": "Jeg ser en av de sterkeste trendene i porteføljen, med score 4,8. Kursen er over 200-dagersgjennomsnittet."
+   },
+   {
+    "bot": "Risikoboten",
+    "sier": "Jeg gir -0,1, så aksjen faller mer enn XOM på dårlige dager. Det er den største svakheten min."
+   },
+   {
+    "bot": "Analytikeren",
+    "sier": "Jeg mener kjøp med sikkerhet 3. Trenden, lav P/E og 5,4 % utbytte veier tyngst, men merket er dyrt mot bransjen."
+   }
+  ],
+  "hvorfor": [
+   "Sterk trend: aksjen er opp 62 % siste år, utenom siste måned.",
+   "Lav verdsetting: P/E er 11 nå og 8 neste år.",
+   "Høyt utbytte på 5,4 %, og analytikerne er positive: 4 kjøp, 1 hold og ingen salg."
+  ],
+  "risiko": [
+   "Analytikeren mener aksjen er dyr sammenlignet med bransjen.",
+   "Innsidere eier over 73 % av aksjene, og det kan gjøre handelen mindre jevn.",
+   "Kursen er 162,6 NOK, under laveste kursmål på 193 NOK."
+  ],
+  "kommende": [
+   "Utbytte ex-dato 26. august 2026. Utbetalingsdato er ikke oppgitt.",
+   "Kvartalsregnskap 9. februar 2027. Følg med på fraktmarkedet og bilhandelen."
+  ],
+  "aksje": "WAWI",
+  "dato": "2026-12-16",
+  "handling": "KJØP",
+  "andel": "7%",
+  "marked": "Oslo",
+  "bransje": "Shipping",
+  "selskap": "Wallenius Wilhelmsen ASA",
+  "hjemmeside": "https://www.walleniuswilhelmsen.com",
+  "rapport": "2027-02-09",
+  "utbytte_ex": "2026-08-26",
+  "kurs": {
+   "uke": "-7.1%",
+   "maaned": "-1.6%",
+   "tre_mnd": "-9.3%",
+   "aar": "+59.3%",
+   "fra_topp": "-11.0%",
+   "store_dager": [
+    "2026-12-11: -5.7%",
+    "2026-12-03: +4.2%"
+   ]
+  },
+  "score": {
+   "pris": 4.8,
+   "risiko": -0.1,
+   "nyheter": 0,
+   "analytiker": "KJØP",
+   "sikkerhet": 3
+  }
  }
 }

@@ -1,31 +1,70 @@
-AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 16.12.2026 22:20
-Startet 2026-12-14 med 300 000 kr per team. Siste team-møte: 2026-12-14
+AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 17.12.2026 06:23
+Startet 2026-12-14 med 300 000 kr per team. Siste team-møte: 2026-12-17
 
-  Nasdaq 100 (USA-teknologi)       309 132 kr    +3.0%
-  S&P 500 (USA)                    305 127 kr    +1.7%
-  MSCI ACWI (hele verden)          304 857 kr    +1.6%
-  AI-teamet                        298 418 kr    -0.5%
-  KLP AksjeGlobal                  297 960 kr    -0.7%
-  Regel-teamet (uten AI)           296 955 kr    -1.0%
-  STOXX Europe 600                 296 095 kr    -1.3%
+  Nasdaq 100 (USA-teknologi)       307 445 kr    +2.5%
+  S&P 500 (USA)                    303 462 kr    +1.2%
+  MSCI ACWI (hele verden)          303 193 kr    +1.1%
+  AI-teamet                        297 665 kr    -0.8%
+  STOXX Europe 600                 297 014 kr    -1.0%
+  Regel-teamet (uten AI)           296 547 kr    -1.2%
+  KLP AksjeGlobal                  296 334 kr    -1.2%
   OSEBX (indeksfond)               295 015 kr    -1.7%
 
 SLÅR AI-TEAMET INDEKSENE? (forskjell i kroner)
-  vs OSEBX (indeksfond)                +3 403 kr  ✓ foran
-  vs KLP AksjeGlobal                     +458 kr  ✓ foran
-  vs S&P 500 (USA)                     -6 709 kr  ✗ bak
-  vs Nasdaq 100 (USA-teknologi)       -10 714 kr  ✗ bak
-  vs MSCI ACWI (hele verden)           -6 439 kr  ✗ bak
-  vs STOXX Europe 600                  +2 323 kr  ✓ foran
+  vs OSEBX (indeksfond)                +2 650 kr  ✓ foran
+  vs KLP AksjeGlobal                   +1 331 kr  ✓ foran
+  vs S&P 500 (USA)                     -5 797 kr  ✗ bak
+  vs Nasdaq 100 (USA-teknologi)        -9 780 kr  ✗ bak
+  vs MSCI ACWI (hele verden)           -5 528 kr  ✗ bak
+  vs STOXX Europe 600                    +651 kr  ✓ foran
 
 AI-teamet eier: MRK (10%), SUBC (10%), HAUTO (10%)
 Kontanter: 210 500 kr. Kurtasje så langt: 400 kr.
-AI-kostnad denne måneden: 2.55 kr av maks 100 kr.
+AI-kostnad denne måneden: 6.63 kr av maks 100 kr.
 
-HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-14: AI-teamet -1 293 kr (-0.4%). Til sammenligning: OSEBX -1.7%, KLP AksjeGlobal +0.1%, S&P 500 +1.7%. Trakk ned: MRK -174 kr. Dro opp: SUBC +409 kr, HAUTO +185 kr.
+HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-14: AI-teamet -2 046 kr (-0.7%). Til sammenligning: OSEBX -1.7%, KLP AksjeGlobal -0.5%, S&P 500 +1.2%. Trakk ned: MRK -333 kr.
 MARKEDSBOTEN: dollaren har styrket seg 5% mot kronen siste måned (hjelper USA-aksjer målt i kroner); VIX er 24: litt mer uro enn vanlig
 
+TEAM-MØTE 2026-12-17 (basert på sluttkurser 2026-12-16)  –  60 aksjer i filteret
+
+MARKEDSBOTEN:
+Brent-olje (USD): 86.39 (uke -4.2%, måned -7.2%, 3 mnd -16.8%)
+USA 10-års rente (%): 4.89 (uke -0.9%, måned -4.4%, 3 mnd -1.1%)
+Dollar (NOK per USD): 10.13 (uke +3.1%, måned +5.2%, 3 mnd +7.6%)
+Euro (NOK per EUR): 10.81 (uke +1.1%, måned +2.2%, 3 mnd +0.1%)
+Uro i markedet (VIX): 23.77 (uke +14.7%, måned -6.6%, 3 mnd +60.5%)
+Signaler: dollaren har styrket seg 5% mot kronen siste måned (hjelper USA-aksjer målt i kroner); VIX er 24: litt mer uro enn vanlig
+
+FORVALTEREN SIER: Beholder eksisterende og bygger ut med KJØP-aksjer med moderat advokatrisiko, spredt på bank, helse, energi og shipping, fire i Oslo og fire i USA. Hopper over CVX (risiko 4) og LLY (dyr). Litt lavere vekt på volatile shipping- og energiposisjoner, og 30 % kontanter pga. VIX 24 og fallende oljepris.
+
+RISIKOSJEFEN: verdensindeksen er under 200-dagers snitt → maks 50 % i aksjer; stoppet JNJ: allerede 2 aksjer i Helse
+
+NYHETSBOTEN (aksjer med nyheter):
+  MSFT    -2  Aksjen falt 23 % på seks uker, og Nadella stiller spørsmål ved AI-investeringene; AI-avtale med Trump-administrasjonen er nøytral.
+  GS      +1  Flere positive analytikerkjøp fra Goldman om andre aksjer; egne nyheter er mest rutine og kostnadskutt.
+  PROT    +1  Svak positiv nyhet: en modellbasert undervurderingsartikkel etter sterk egenkapitalavkastning.
+  JPM     -1  DOJ-etterforskning om debanking der fem store banker nevnes, sannsynligvis inkludert JPM; ellers mest analytikerstøy.
+  VAR     +1  Balder-feltet har startet produksjon, en positiv driftsmilepæl. Resten er generell omtale.
+  EQNR    -1  Aksjetilbakekjøp er positivt, men Visund-gjenoppretting er forsinket, det er et klimasøksmål, og oljeprisen er på lavt nivå.
+
+TEAMET MOT ANALYTIKERNE (egen research først, så sammenlignet):
+  enig med analytikerne om alt
+
+ANALYTIKEREN (KJØP):
+  DNB     sikkerhet 3  Momentum +1.6, risiko +5.0, over 200d, P/E 11, utbytte 5.9%. Defensiv kvalitet, men salgsvekst -3%.
+  JNJ     sikkerhet 3  Momentum +1.8, risiko +3.6, over 200d, ingen innsidesalg. Neste års P/E 23 og utbytte 2.1%.
+  ABBV    sikkerhet 3  Momentum +1.9, risiko +2.1, over 200d, neste års P/E 18, vekst +10%, ett innsidesalg.
+  LLY     sikkerhet 3  Momentum +2.3, over 200d, vekst +39%, ROE 86%. P/E 43 er dyrt, men fallende neste års P/E 26.
+  XOM     sikkerhet 3  Momentum +3.1, over 200d, risiko +1.3, P/E 16 og 12 neste år. Oljeprisen faller, men trenden er sterk.
+  CVX     sikkerhet 3  Momentum +3.6, over 200d, risiko +2.8, P/E 14 og 12 neste år, utbytte 3.7%. Innsidesalg 5 trekker litt ned.
+  DOFG    sikkerhet 3  Momentum +3.8, over 200d, risiko +1.9, P/E 7, vekst +24%, utbytte 10.2%. Oljefall er en risiko.
+  WAWI    sikkerhet 3  Momentum +4.8, over 200d, risiko -0.1, P/E 11 og 8 neste år, utbytte 5.4%. Merket dyr mot bransjen.
+
 ANALYTIKERNES KURSMÅL (fra Yahoo Finance) – «kjøp under» = minst 15% oppside til snittet
-  MRK     EIER       kurs     134.3  kursmål     161.5 USD (+20%)  kjøp under ca. 140.4  [Kjøp]
-  SUBC    EIER       kurs     376.8  kursmål     399.5 NOK (+6%)  kjøp under ca. 347.4  [Kjøp]
-  HAUTO   EIER       kurs     157.8  kursmål     202.8 NOK (+29%)  kjøp under ca. 176.3  [Kjøp]
+  MRK     EIER       kurs     134.3  kursmål     161.3 USD (+20%)  kjøp under ca. 140.3  [Kjøp]
+  SUBC    EIER       kurs     376.8  kursmål     398.5 NOK (+6%)  kjøp under ca. 346.5  [Kjøp]
+  HAUTO   EIER       kurs     157.8  kursmål     202.3 NOK (+28%)  kjøp under ca. 175.9  [Kjøp]
+  DNB     SKAL KJØPE kurs     307.7  kursmål     335.6 NOK (+9%)  kjøp under ca. 291.9  [Hold]
+  ABBV    SKAL KJØPE kurs     284.5  kursmål     320.1 USD (+13%)  kjøp under ca. 278.3  [Kjøp]
+  XOM     SKAL KJØPE kurs     146.9  kursmål     183.3 USD (+25%)  kjøp under ca. 159.4  [Kjøp]
+  WAWI    SKAL KJØPE kurs     162.6  kursmål     214.0 NOK (+32%)  kjøp under ca. 186.1  [Kjøp]
