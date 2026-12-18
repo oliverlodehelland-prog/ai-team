@@ -1,34 +1,34 @@
-AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 18.12.2026 13:35
+AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 18.12.2026 22:20
 Startet 2026-12-14 med 300 000 kr per team. Siste team-møte: 2026-12-17
 
-  Nasdaq 100 (USA-teknologi)       318 026 kr    +6.0%
-  S&P 500 (USA)                    310 288 kr    +3.4%
-  MSCI ACWI (hele verden)          308 541 kr    +2.8%
-  KLP AksjeGlobal                  302 155 kr    +0.7%
-  AI-teamet                        300 596 kr    +0.2%
-  OSEBX (indeksfond)               299 749 kr    -0.1%
-  Regel-teamet (uten AI)           298 969 kr    -0.3%
-  STOXX Europe 600                 298 484 kr    -0.5%
+  Nasdaq 100 (USA-teknologi)       322 201 kr    +7.4%
+  S&P 500 (USA)                    314 116 kr    +4.7%
+  MSCI ACWI (hele verden)          310 935 kr    +3.6%
+  KLP AksjeGlobal                  304 908 kr    +1.6%
+  OSEBX (indeksfond)               301 739 kr    +0.6%
+  AI-teamet                        301 000 kr    +0.3%
+  Regel-teamet (uten AI)           299 255 kr    -0.2%
+  STOXX Europe 600                 298 052 kr    -0.6%
 
 SLÅR AI-TEAMET INDEKSENE? (forskjell i kroner)
-  vs OSEBX (indeksfond)                  +847 kr  ✓ foran
-  vs KLP AksjeGlobal                   -1 559 kr  ✗ bak
-  vs S&P 500 (USA)                     -9 691 kr  ✗ bak
-  vs Nasdaq 100 (USA-teknologi)       -17 430 kr  ✗ bak
-  vs MSCI ACWI (hele verden)           -7 945 kr  ✗ bak
-  vs STOXX Europe 600                  +2 112 kr  ✓ foran
+  vs OSEBX (indeksfond)                  -739 kr  ✗ bak
+  vs KLP AksjeGlobal                   -3 908 kr  ✗ bak
+  vs S&P 500 (USA)                    -13 117 kr  ✗ bak
+  vs Nasdaq 100 (USA-teknologi)       -21 201 kr  ✗ bak
+  vs MSCI ACWI (hele verden)           -9 935 kr  ✗ bak
+  vs STOXX Europe 600                  +2 948 kr  ✓ foran
 
-AI-teamet eier: MRK (10%), SUBC (6%), HAUTO (7%), DNB (8%), ABBV (7%), XOM (7%), WAWI (7%)
+AI-teamet eier: MRK (10%), SUBC (7%), HAUTO (7%), DNB (8%), ABBV (7%), XOM (7%), WAWI (7%)
 Kontanter: 145 300 kr. Kurtasje så langt: 1 093 kr.
 AI-kostnad denne måneden: 6.63 kr av maks 100 kr.
 
-HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-14: AI-teamet +885 kr (+0.3%). Til sammenligning: OSEBX -0.1%, KLP AksjeGlobal +1.5%, S&P 500 +3.4%. Trakk ned: Kurtasje og valuta -693 kr. Dro opp: HAUTO +952 kr, SUBC +705 kr, ABBV +440 kr.
+HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-14: AI-teamet +1 289 kr (+0.4%). Til sammenligning: OSEBX +0.6%, KLP AksjeGlobal +2.4%, S&P 500 +4.7%. Trakk ned: Kurtasje og valuta -693 kr, MRK -287 kr. Dro opp: HAUTO +878 kr, SUBC +869 kr, XOM +781 kr.
 
 ANALYTIKERNES KURSMÅL (fra Yahoo Finance) – «kjøp under» = minst 15% oppside til snittet
-  MRK     EIER       kurs     137.9  kursmål     161.4 USD (+17%)  kjøp under ca. 140.4  [Kjøp]
-  SUBC    EIER       kurs     381.4  kursmål     393.7 NOK (+3%)  kjøp under ca. 342.3  [Kjøp]
-  HAUTO   EIER       kurs     164.0  kursmål     199.8 NOK (+22%)  kjøp under ca. 173.8  [Kjøp]
-  DNB     EIER       kurs     314.7  kursmål     335.6 NOK (+7%)  kjøp under ca. 291.9  [Hold]
-  ABBV    EIER       kurs     284.9  kursmål     318.6 USD (+12%)  kjøp under ca. 277.1  [Kjøp]
-  XOM     EIER       kurs     150.1  kursmål     183.3 USD (+22%)  kjøp under ca. 159.4  [Kjøp]
-  WAWI    EIER       kurs     166.4  kursmål     211.4 NOK (+27%)  kjøp under ca. 183.8  [Kjøp]
+  MRK     EIER       kurs     136.0  kursmål     161.4 USD (+19%)  kjøp under ca. 140.4  [Kjøp]
+  SUBC    EIER       kurs     384.4  kursmål     392.9 NOK (+2%)  kjøp under ca. 341.7  [Kjøp]
+  HAUTO   EIER       kurs     163.4  kursmål     199.5 NOK (+22%)  kjøp under ca. 173.4  [Kjøp]
+  DNB     EIER       kurs     316.1  kursmål     335.6 NOK (+6%)  kjøp under ca. 291.9  [Hold]
+  ABBV    EIER       kurs     285.2  kursmål     318.6 USD (+12%)  kjøp under ca. 277.1  [Kjøp]
+  XOM     EIER       kurs     154.3  kursmål     183.3 USD (+19%)  kjøp under ca. 159.4  [Kjøp]
+  WAWI    EIER       kurs     168.0  kursmål     211.0 NOK (+26%)  kjøp under ca. 183.4  [Kjøp]
