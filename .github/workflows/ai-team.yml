@@ -39,12 +39,31 @@ jobs:
       - name: Installer verktøy
         run: pip install curl_cffi certifi
 
+      # Modus bestemmes av HVILKEN kjøring som startet, ikke av klokka. GitHub forsinker av og til planlagte
+      # kjøringer med flere timer, og da skal en sen morgenkjøring ikke bli til en kveldskjøring.
+      # Morgenmøtet holdes bare før børsen åpner kl. 09.00; ellers ville teamet valgt kjøp til en åpningskurs
+      # det allerede kjenner. En for sen morgenkjøring blir derfor en «sjekk» som ikke endrer noe.
+      - name: Bestem modus
+        env:
+          HENDELSE: ${{ github.event_name }}
+          PLAN: ${{ github.event.schedule }}
+          VALGT: ${{ inputs.modus }}
+        run: |
+          if [ "$HENDELSE" = "workflow_dispatch" ]; then M="$VALGT"
+          elif [ "$PLAN" = "17 5 * * 1-5" ] || [ "$PLAN" = "7 6 * * 1-5" ]; then M=mote
+          else M=fyll; fi
+          if [ "$M" = "mote" ] && [ "$(TZ=Europe/Oslo date +%-H)" -ge 9 ]; then
+            echo "For sent for morgenmøte ($(TZ=Europe/Oslo date +%H:%M)) – børsen har åpnet. Kjører bare sjekk."
+            M=sjekk
+          fi
+          echo "Modus: $M"
+          echo "MODUS=$M" >> "$GITHUB_ENV"
+
       - name: Kjør AI-teamet
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NTFY_KANAL: ${{ secrets.NTFY_KANAL }}
           TZ: Europe/Oslo
-          MODUS: ${{ github.event_name == 'workflow_dispatch' && inputs.modus || 'auto' }}   # auto: før kl. 12 = møte, etter = kveld
         run: python ai_team.py "$MODUS"
 
       - name: Lagre data i repoet
