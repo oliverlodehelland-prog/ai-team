@@ -24,7 +24,7 @@ def kr(x):
 
 def lag(beholdning, kontanter, ai_kost_mnd, ai_kost_maks, handelskost, start, siste_mote, detaljer=None,
         ventende=None, besluttet=None, kursmaal=None, kjop_margin=0.15, marked=None, sjekk=None, hvorfor=None,
-        kalender=None, rente=None):
+        kalender=None, rente=None, plan=None):
     """beholdning: liste med dict(navn, marked, bransje, andel, verdi)"""
     verdi = _les_csv(MAPPE / "ai_verdi.csv")
     logg = _les_csv(MAPPE / "ai_beslutninger.csv")
@@ -96,14 +96,7 @@ def lag(beholdning, kontanter, ai_kost_mnd, ai_kost_maks, handelskost, start, si
     cj = MAPPE / "chart.umd.min.js"   # grafbiblioteket legges inn i siden, så den virker uten internett
     chartjs = (f"<script>{cj.read_text(encoding='utf-8')}</script>" if cj.exists() else
                '<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>')
-    ordre_html = ""
-    if ventende:
-        rad = "".join(f"<tr><td><span class='tag {v['handling'].lower()}'>{v['handling']}</span></td>"
-                      f"<td><a href='#sak-{html.escape(v['aksje'])}' style='color:inherit'><b>{html.escape(v['aksje'])}</b></a></td>"
-                      f"<td class=num>{html.escape(v['andel'])}</td></tr>" for v in ventende)
-        ordre_html = (f"<h2>Dagens ordre</h2><p class=dim style='margin-top:-4px'>Bestemt i morgenmøtet {html.escape(besluttet or '')}. "
-                      f"Utføres til åpningskursen og vises i porteføljen etter kveldskjøringen.</p>"
-                      f"<div class=boks><table>{rad}</table></div>")
+    ordre_html = lag_dagens_kort(verdi, logg, plan or [], besluttet)
     detalj_json = json.dumps(detaljer or {}, ensure_ascii=False).replace("</", "<\\/")
     side = f"""<!DOCTYPE html>
 <html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -122,7 +115,12 @@ main{{max-width:1000px;margin:auto;padding:20px 16px 60px}}h1{{font-size:22px;ma
 table{{width:100%;border-collapse:collapse}}td{{padding:8px 6px;border-top:1px solid var(--linje);vertical-align:top}}
 .num{{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}}.hvorfor{{font-size:13px;min-width:220px}}
 .tag{{font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--linje)}}.tag.kjøp{{background:#d1f5e4;color:#075e3b}}
-.tag.selg{{background:#fde2e0;color:#8f2219}}details{{border-top:1px solid var(--linje);padding:8px 0}}summary{{cursor:pointer;font-weight:600}}
+.tag.selg{{background:#fde2e0;color:#8f2219}}
+.dk{{border-color:var(--aksent)}}.dk .dag{{font-size:18px;font-weight:600}}.dk .linje1{{margin:2px 0 4px}}
+.dk h5{{margin:14px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}}
+.hrad{{display:grid;grid-template-columns:58px 1fr auto;gap:4px 10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--linje)}}
+.hrad .pris{{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}}.hrad .grunn{{grid-column:2/4;font-size:13px;color:var(--dim)}}
+.ingen{{padding:8px 0;border-top:1px solid var(--linje)}}details{{border-top:1px solid var(--linje);padding:8px 0}}summary{{cursor:pointer;font-weight:600}}
 @media(max-width:620px){{.kjopt{{display:none}}.hvorfor{{min-width:0}}td{{padding:7px 4px}}#handler td:first-child{{display:none}}}}
 .mote{{margin-bottom:22px}}.motehode{{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}}
 .motehode h3{{margin:0;font-size:17px}}.forvalter{{background:var(--kort);border:1px solid var(--linje);border-left:4px solid var(--aksent);border-radius:10px;padding:10px 14px;margin:10px 0}}
@@ -151,8 +149,9 @@ pre{{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;margin:8px 
 <div class="dim">Paper trading med lekepenger · startet {start} med 300 000 kr per strategi · siste møte {siste_mote} ·
 oppdatert {datetime.now():%d.%m.%Y kl. %H:%M}</div>
 <div class="rad">{kort_html}</div>
+{ordre_html}
 <h2>Utvikling</h2><div class="boks"><div style="position:relative;height:300px"><canvas id="graf"></canvas></div></div>
-{laering_html}{ordre_html}{marked_html}{kursmaal_html}{notat_html}<h2>Dette eier AI-teamet nå</h2><p class="dim" style="margin-top:-4px">Trykk på en aksje for graf, selskap, eiere og kursmål.</p><div class="boks"><table>{rader}</table>
+{laering_html}{marked_html}{kursmaal_html}{notat_html}<h2>Dette eier AI-teamet nå</h2><p class="dim" style="margin-top:-4px">Trykk på en aksje for graf, selskap, eiere og kursmål.</p><div class="boks"><table>{rader}</table>
 <p class="dim">Kontanter på konto: {kr(kontanter)} kr{rente_tekst} · Handelskostnader så langt: {kr(handelskost)} kr ·
 AI-kostnad denne måneden: {ai_kost_mnd:.2f} av maks {ai_kost_maks:.0f} kr</p></div>
 {f'<p class=dim>Penger som ikke står i aksjer, står på en rentekonto med ca. {str(round(rente.get("sats", 0) * 100, 1)).replace(".", ",")} % rente (anslag), og kan tas ut samme dag – slik familieselskapet gjør. Da er pengene alltid i arbeid, og teamet kan kjøpe med en gang, også når børsen har falt mye. Bare {rente.get("buffer", 0):.0%} står som vanlige kontanter.</p>' if rente else ""}
@@ -181,6 +180,93 @@ else{{document.getElementById('graf').outerHTML='<p class=dim>Grafen kommer når
 </body></html>"""
     (MAPPE / "nettside.html").write_text(side, encoding="utf-8")
     return MAPPE / "nettside.html"
+
+
+UKEDAG = ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"]
+MND = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"]
+
+
+def _dato_lang(d):
+    try:
+        dd = date.fromisoformat(d)
+        return f"{UKEDAG[dd.weekday()]} {dd.day}. {MND[dd.month - 1]}"
+    except Exception:
+        return d or ""
+
+
+def _antall(x):
+    return f"{x:.0f}" if abs(x - round(x)) < 0.05 or x >= 10 else f"{x:.1f}".replace(".", ",")
+
+
+def _handel_rad(h, ca=False):
+    """Én linje: KJØP  DNB  78 stk à 316 kr = 24 700 kr  (+ kort grunn)."""
+    tilde = "ca. " if ca else ""
+    ekstra = {"alt": " (alt)", "juster": " (justert)"}.get(h.get("type"), "")
+    pris = (f"{tilde}{_antall(h['antall'])} stk à {kr(h['kurs'])} kr<br><b>{'≈ ' if ca else ''}{kr(h['belop'])} kr</b>"
+            if h.get("kurs") else "<span class=dim>pris ikke lagret</span>")
+    return (f"<div class=hrad><span><span class='tag {h['handling'].lower()}'>{_e(h['handling'])}</span></span>"
+            f"<span><a href=\"#\" onclick=\"vis('{_e(h['aksje'])}');return false\" style='color:inherit'><b>{_e(h['aksje'])}</b></a>{ekstra}</span>"
+            f"<span class=pris>{pris}</span>"
+            + (f"<span class=grunn>{_e(h['grunn'])}</span>" if h.get("grunn") else "") + "</div>")
+
+
+def lag_dagens_kort(verdi, logg, plan, besluttet):
+    """Kort og enkelt: hva skjer i dag – planlagte kjøp/salg, utførte handler med pris, og hvordan det gikk."""
+    try:
+        historikk = json.loads((MAPPE / "ai_handler.json").read_text(encoding="utf-8") or "[]")
+    except Exception:
+        historikk = []
+    utfort = {x["dato"]: x["handler"] for x in historikk}
+    # dager før prisene ble lagret: bruk loggen (uten pris)
+    for r in logg:
+        if r["team"] == "AI-teamet" and r["handling"] in ("KJØP", "SELG") and r["dato"] not in {x["dato"] for x in historikk}:
+            utfort.setdefault(r["dato"], []).append({"aksje": r["aksje"], "handling": r["handling"],
+                                                    "grunn": _kort(r.get("begrunnelse", ""))})
+    # porteføljen
+    if len(verdi) >= 1:
+        siste = verdi[-1]
+        v = float(siste["ai"])
+        forrige = float(verdi[-2]["ai"]) if len(verdi) >= 2 else 300000
+        dag = v - forrige
+        port = (f"<div class=linje1>AI-teamet: <b>{kr(v)} kr</b> · {_dato_lang(siste['dato'])}: "
+                f"<span class={'opp' if dag >= 0 else 'ned'}>{'+' if dag >= 0 else '−'}{kr(abs(dag))} kr ({_p(dag / forrige)})</span>"
+                f" · siden start: <span class={'opp' if v >= 300000 else 'ned'}>{_p(v / 300000 - 1)}</span></div>")
+    else:
+        port = ""
+    deler = []
+    if plan:
+        deler.append(f"<h5>Plan for i dag (bestemt i morgenmøtet {_e(_dato_lang(besluttet))})</h5>"
+                     + "".join(_handel_rad(h, ca=True) for h in plan)
+                     + "<p class=dim style='margin:6px 0 0'>Prisen er gårsdagens sluttkurs. Den ekte prisen blir åpningskursen, "
+                       "og handelen vises under «utført» etter kveldskjøringen.</p>")
+    if utfort:
+        d = max(utfort)
+        hs = utfort[d]
+        kurt = sum(h.get("kurtasje", 0) for h in hs)
+        deler.append(f"<h5>Siste handler · utført {_e(_dato_lang(d))} til åpningskurs</h5>"
+                     + ("".join(_handel_rad(h) for h in hs) if hs else "<div class=ingen>Ingen kjøp eller salg.</div>")
+                     + (f"<p class=dim style='margin:6px 0 0'>Kurtasje og valuta for disse: {kr(kurt)} kr.</p>" if kurt else ""))
+        eldre = sorted((x for x in utfort if x != d), reverse=True)[:20]
+        if eldre:
+            deler.append("<details><summary>Tidligere dager</summary>" + "".join(
+                f"<h5>{_e(_dato_lang(x))}</h5>" + ("".join(_handel_rad(h) for h in utfort[x]) or "<div class=ingen>Ingen kjøp eller salg.</div>")
+                for x in eldre) + "</details>")
+    idag = date.today()
+    if not plan and not (utfort and max(utfort) == idag.isoformat()):
+        tekst = ("Børsen er stengt i dag. Neste morgenmøte er mandag før børsen åpner." if idag.weekday() >= 5
+                 else "Ingen nye kjøp eller salg i dag – teamet beholder porteføljen.")
+        deler.insert(0, f"<h5>I dag</h5><div class=ingen>{tekst}</div>")
+    return (f"<h2>Dagens kort</h2><div class='boks dk'><div class=dag>{_e(_dato_lang(date.today().isoformat())).capitalize()}</div>"
+            f"{port}{''.join(deler)}<p class=dim style='margin:8px 0 0'>Priser i norske kroner (USA-aksjer er regnet om). Lekepenger – ikke et råd om å kjøpe eller selge.</p></div>")
+
+
+def _kort(g):
+    g = (g or "").split(" | nyheter")[0]
+    for p in ("KJØP:", "SELG:", "BEHOLD:"):
+        if g.startswith(p):
+            g = g[len(p):]
+    g = g.strip().split(". ")[0].rstrip(".")
+    return g if len(g) <= 110 else g[:107].rsplit(" ", 1)[0] + " …"
 
 
 def _p(x):

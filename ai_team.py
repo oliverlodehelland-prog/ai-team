@@ -74,6 +74,7 @@ VERDI = MAPPE / "ai_verdi.csv"
 RAPPORT = MAPPE / "ai_rapport.txt"
 MOTEREFERAT = MAPPE / "moter"
 SAKER = MAPPE / "saker.json"   # siste sak for hver aksje teamet eier
+HANDLER = MAPPE / "ai_handler.json"   # «dagens kort»: hva AI-teamet kjøpte/solgte, hvor mange og til hvilken pris
 FAKE = mb.FAKE
 
 
@@ -621,6 +622,38 @@ def lag_saker(tickere, handlinger, andeler, i, kurs_nok, datoer, pris, risiko, m
     return ut
 
 
+def kort_grunn(g):
+    """Første setning av begrunnelsen, uten «KJØP:» foran og uten nyhetsdelen."""
+    g = (g or "").split(" | nyheter")[0].replace(" (utført til åpningskurs)", "")
+    for p in ("KJØP:", "SELG:", "BEHOLD:"):
+        if g.startswith(p):
+            g = g[len(p):]
+    g = g.strip().split(". ")[0].rstrip(".")
+    return g if len(g) <= 110 else g[:107].rsplit(" ", 1)[0] + " …"
+
+
+def lagre_kvittering(dato, for_, etter, kurs, grunner):
+    """Lagrer hva AI-teamet faktisk kjøpte og solgte denne dagen (antall, pris i kr, beløp, kurtasje)."""
+    rader = []
+    for t in sorted(set(for_) | set(etter)):
+        d = etter.get(t, 0) - for_.get(t, 0)
+        if not kurs.get(t) or abs(d * kurs[t]) < 1:
+            continue
+        belop = abs(d) * kurs[t]
+        rader.append({"aksje": mb.AKSJER[t][0], "handling": "KJØP" if d > 0 else "SELG",
+                      "type": "ny" if t not in for_ else ("alt" if t not in etter else "juster"),
+                      "antall": round(abs(d), 2), "kurs": round(kurs[t], 2), "belop": round(belop),
+                      "kurtasje": round(mb.handelskostnad(mb.AKSJER[t][1], belop)),
+                      "grunn": ("økte andelen" if d > 0 else "minsket andelen") if t in for_ and t in etter
+                      else (kort_grunn(grunner.get(t, "")) or ("ikke lenger valgt" if d < 0 else ""))})
+    try:
+        data = json.loads(HANDLER.read_text(encoding="utf-8") or "[]")
+    except Exception:
+        data = []
+    data = [x for x in data if x["dato"] != dato] + [{"dato": dato, "handler": rader}]
+    HANDLER.write_text(json.dumps(data[-90:], ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def fyll_ordre(st, datoer, apning_nok, logg):
     """Utfører ventende ordre til ÅPNINGSKURSEN første børsdag etter kursene møtet brukte.
     Returnerer datoen de ble utført, eller None hvis den børsdagen ikke har kommet ennå."""
@@ -639,7 +672,13 @@ def fyll_ordre(st, datoer, apning_nok, logg):
     for team, navn in (("regel", "Regel-teamet"), ("ai", "AI-teamet")):
         if o.get(team) is not None:
             grunner = {t: g + " (utført til åpningskurs)" for t, g in (o.get("grunner_" + team) or {}).items()}
+            for_ = dict(st[team]["antall"])
             bytt(st[team], o[team], kurs_a, navn, datoer[k], grunner, logg)
+            if team == "ai":
+                try:
+                    lagre_kvittering(datoer[k], for_, st[team]["antall"], kurs_a, grunner)
+                except Exception as e:
+                    print(f"(fikk ikke lagret dagens handler: {e})")
             v_t = verdi(st[team], kurs_a)
             st[team]["reservert"] = sum(max(0, a * v_t - st[team]["antall"].get(t, 0) * kurs_a.get(t, 0))
                                         for t, a in o[team].items() if kurs_a.get(t)
@@ -976,12 +1015,24 @@ def main():
         for r in csv.DictReader(open(LOGG, encoding="utf-8")):
             if r["team"] == "AI-teamet" and r["handling"] == "KJØP":
                 kjopt[r["aksje"]] = r["dato"]
-    ventende, skal_kjope = [], []
+    ventende, skal_kjope, plan = [], [], []
     if st.get("ordre") and st["ordre"].get("ai") is not None:
         o_ai = st["ordre"]["ai"]
         skal_kjope = [t for t in o_ai if t not in st["ai"]["antall"]]
         ventende = ([{"handling": "SELG", "aksje": mb.AKSJER[t][0], "andel": ""} for t in st["ai"]["antall"] if t not in o_ai] +
                     [{"handling": "KJØP", "aksje": mb.AKSJER[t][0], "andel": f"{o_ai[t]:.0%}"} for t in skal_kjope])
+        # plan med omtrentlig antall og pris (gårsdagens sluttkurs) – endelig pris blir åpningskursen
+        g_ai = st["ordre"].get("grunner_ai") or {}
+        for t in st["ai"]["antall"]:
+            if t not in o_ai and kurs.get(t):
+                n = st["ai"]["antall"][t]
+                plan.append({"aksje": mb.AKSJER[t][0], "handling": "SELG", "antall": n, "kurs": kurs[t],
+                             "belop": n * kurs[t], "grunn": kort_grunn(g_ai.get(t, "")) or "ikke lenger valgt"})
+        for t in skal_kjope:
+            if kurs.get(t):
+                b = o_ai[t] * v_ai * 0.99
+                plan.append({"aksje": mb.AKSJER[t][0], "handling": "KJØP", "antall": b / kurs[t], "kurs": kurs[t],
+                             "belop": b, "grunn": kort_grunn(g_ai.get(t, ""))})
     kursmaal = []   # analytikernes kursmål for aksjene vi eier + de vi skal kjøpe
     for t in list(st["ai"]["antall"]) + skal_kjope:
         navn = mb.AKSJER[t][0]
@@ -1019,7 +1070,7 @@ def main():
     side = nettside.lag(beholdning, st["ai"]["kontanter"], maanedens_kostnad(), MAKS_KR_PER_MND,
                         st["ai"]["kostnader"], st["start"], st["siste_mote"], detaljer,
                         ventende, st["ordre"]["besluttet"] if st.get("ordre") else None,
-                        kursmaal=kursmaal, kjop_margin=KJOP_MARGIN,
+                        kursmaal=kursmaal, kjop_margin=KJOP_MARGIN, plan=plan,
                         marked=marked_naa, sjekk=sjekk_liste, hvorfor=td.hvorfor_tekst(verdi_rader, 7),
                         kalender={navn: td.kalender_tekst(td.aksjedata(t), 45) for t in st["ai"]["antall"]
                                   for navn in [mb.AKSJER[t][0]]},
