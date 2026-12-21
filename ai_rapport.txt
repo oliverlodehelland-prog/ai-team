@@ -1,4 +1,4 @@
-AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 21.12.2026 06:22
+AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 21.12.2026 07:10
 Startet 2026-12-14 med 300 000 kr per team. Siste team-møte: 2026-12-21
 
   Nasdaq 100 (USA-teknologi)       323 324 kr    +7.8%
@@ -24,50 +24,12 @@ AI-kostnad denne måneden: 10.33 kr av maks 100 kr.
 
 HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-14: AI-teamet +1 538 kr (+0.5%). Til sammenligning: OSEBX +0.6%, KLP AksjeGlobal +2.8%, S&P 500 +5.1%. Trakk ned: Kurtasje og valuta -693 kr, MRK -186 kr. Dro opp: HAUTO +878 kr, SUBC +869 kr, XOM +851 kr.
 
-TEAM-MØTE 2026-12-21 (basert på sluttkurser 2026-12-18)  –  60 aksjer i filteret
-
-MARKEDSBOTEN:
-Brent-olje (USD): 88.27 (uke +4.1%, måned -4.0%, 3 mnd -11.1%)
-USA 10-års rente (%): 4.98 (uke +2.0%, måned -1.7%, 3 mnd +0.3%)
-Dollar (NOK per USD): 9.96 (uke -0.0%, måned +1.9%, 3 mnd +5.5%)
-Euro (NOK per EUR): 10.64 (uke -1.0%, måned -0.7%, 3 mnd -1.5%)
-Uro i markedet (VIX): 17.39 (uke -25.2%, måned -38.9%, 3 mnd +22.4%)
-
-FORVALTEREN SIER: Beholder alle eksisterende uten handel. Kjøper EQNR (sikkerhet 4, lav advokatrisiko, P/E 8). KO tas med liten andel for spredning mot defensiv dagligvare, siden vi er tunge på energi og shipping. Advokatens risiko 4 på KO tilsier forsiktig størrelse. Hopper over TGS og FRO (risiko 4) og CVX (energi-overlapp).
-
-RISIKOSJEFEN: verdensindeksen er under 200-dagers snitt → maks 50 % i aksjer; stoppet EQNR: allerede 2 aksjer i Energi
-
-NYHETSBOTEN (aksjer med nyheter):
-  XOM     +2  Iraq-avtale for oljefelt foreløpig godkjent og ny LNG-satsing på 14,5 milliarder dollar gir positive signaler.
-  CVX     +2  Signert Iraq-avtale for tre store sørfelt og godkjent kraftverk for Microsoft i Texas; aksjen opp 28,7 % i 2026.
-  TGS     +2  Kontrakt for 4D-streamer-oppkjøp i Nordsjøen. Konkret ordre gir positiv score.
-  EQNR    +2  10-årig gasskontrakt med Eni for Frankrike og Wisting-utvikling. Ansattprogram for tilbakekjøp er nøytralt.
-  NOD     +1  Analyse peker på en gradvis kontantstrømsbedring, men ingen konkret ny hendelse.
-  TXN     +1  Mest analyse og meningsytring. Mindre kursoppgang og fri kontantstrøm-fortelling gir svak positiv tone.
-  SUBC    +1  Subsea7 fikk kontrakt i britisk Nordsjø. Longtail gikk til SLB, ikke SUBC.
-  BWLPG   +1  Kjøp av Gas Gabriela gir flåtevekst. Webinar-påminnelse er støy.
-  FRO     +1  Omtale av direkte eksponering mot oljefraktforstyrrelser kan gi høyere tankerrater. Webinar er støy.
-
-TEAMET MOT ANALYTIKERNE (egen research først, så sammenlignet):
-  enig med analytikerne om alt
-
-ANALYTIKEREN (KJØP):
-  DNB     sikkerhet 3  Eier. Pris +2.1, risiko +5.0, over 200d, P/E 12 og utbytte 5.7%. Solid og defensiv, men salg -3%.
-  KO      sikkerhet 3  Pris +2.4, risiko +4.5, over 200d og +33% siste år. Stabil ROE 41%, utbytte 2.3%. Innsidesalg 6 er mild.
-  CVX     sikkerhet 3  Pris +3.3, risiko +2.8, nyheter +2 (Iraq-avtale, Microsoft-kraftverk), P/E 15 og lav gjeld. Avtalen er foreløpig, 5 innsidesalg.
-  DOFG    sikkerhet 3  Pris +4.0, risiko +2.3, over 200d. Billig P/E 8, vekst +24% og utbytte 9.8%.
-  TGS     sikkerhet 3  Pris +4.6, nyheter +2 (kontrakt for 4D-streamer), over 200d. Dyr på nåværende inntjening, men neste års P/E 12.
-  SUBC    sikkerhet 3  Eier. Pris +5.0, over 200d, nyhet +1 (kontrakt), lav gjeld, risiko +0.1. Sterk trend, men Longtail tapt.
-  BWLPG   sikkerhet 3  Pris +5.0, over 200d, nyhet +1 (flåtekjøp), P/E 5, ROE 38% og vekst +20%. Risiko -2.3.
-  EQNR    sikkerhet 4  Pris +5.0, over 200d, nyheter +2 (Eni-gasskontrakt, Wisting), P/E 8, ROE 28% og utbytte 4.2%.
-  FRO     sikkerhet 2  Pris +5.0, over 200d, P/E 5, vekst +113% og utbytte 20.7%. Risiko -4.5 og +90% siste år gir lavere sikkerhet.
-
 ANALYTIKERNES KURSMÅL (fra Yahoo Finance) – «kjøp under» = minst 15% oppside til snittet
   MRK     EIER       kurs     136.0  kursmål     161.6 USD (+19%)  kjøp under ca. 140.5  [Kjøp]
-  SUBC    EIER       kurs     384.4  kursmål     392.1 NOK (+2%)  kjøp under ca. 341.0  [Kjøp]
-  HAUTO   EIER       kurs     163.4  kursmål     199.0 NOK (+22%)  kjøp under ca. 173.1  [Kjøp]
+  SUBC    EIER       kurs     384.4  kursmål     392.2 NOK (+2%)  kjøp under ca. 341.1  [Kjøp]
+  HAUTO   EIER       kurs     163.4  kursmål     199.1 NOK (+22%)  kjøp under ca. 173.1  [Kjøp]
   DNB     EIER       kurs     316.1  kursmål     335.6 NOK (+6%)  kjøp under ca. 291.9  [Hold]
   ABBV    EIER       kurs     285.2  kursmål     318.6 USD (+12%)  kjøp under ca. 277.1  [Kjøp]
   XOM     EIER       kurs     154.3  kursmål     183.6 USD (+19%)  kjøp under ca. 159.6  [Kjøp]
-  WAWI    EIER       kurs     168.0  kursmål     210.5 NOK (+25%)  kjøp under ca. 183.0  [Kjøp]
+  WAWI    EIER       kurs     168.0  kursmål     210.6 NOK (+25%)  kjøp under ca. 183.1  [Kjøp]
   KO      SKAL KJØPE kurs      93.4  kursmål     101.1 USD (+8%)  kjøp under ca. 87.9  [Kjøp]
