@@ -4,19 +4,20 @@
  "klp_start": 1921.7761537020415,
  "siste_mote": "2026-12-21",
  "ai": {
-  "kontanter": 145299.67927556435,
+  "kontanter": 141646.40338897202,
   "antall": {
-   "MRK": 21.36568152792851,
+   "MRK": 14.928940251005466,
    "SUBC.OL": 51.07411655336962,
    "HAUTO.OL": 122.72020429158613,
    "DNB.OL": 78.03447120507595,
    "ABBV": 7.805180981550747,
    "XOM": 13.08947039700468,
-   "WAWI.OL": 118.88048778292494
+   "WAWI.OL": 118.88048778292494,
+   "KO": 13.04115108946529
   },
-  "topp": 301248.51656292623,
-  "kostnader": 1092.7247118082284,
-  "handler": 9,
+  "topp": 301301.48153528,
+  "kostnader": 1348.8176773408636,
+  "handler": 11,
   "rentefond": 0.0,
   "rentefond_ut": [],
   "rente_dato": "2026-12-16",
@@ -37,7 +38,7 @@
    "JNJ": 5.680952726845661,
    "V": 3.4397070314664777
   },
-  "topp": 300000.0,
+  "topp": 300016.73260977643,
   "kostnader": 1125.4199999999998,
   "handler": 10,
   "rentefond": 0.0,
@@ -46,63 +47,17 @@
   "renter": 0.0,
   "reservert": 0
  },
- "ordre": {
-  "besluttet": "2026-12-21",
-  "basert_paa": "2026-12-18",
-  "regel": {
-   "SUBC.OL": 0.0503239425013377,
-   "DOFG.OL": 0.0503239425013377,
-   "WAWI.OL": 0.0503239425013377,
-   "HAUTO.OL": 0.04708451748796077,
-   "KO": 0.0503239425013377,
-   "DNB.OL": 0.0503239425013377,
-   "STB.OL": 0.0503239425013377,
-   "JNJ": 0.0503239425013377,
-   "MRK": 0.0503239425013377,
-   "V": 0.0503239425013377
-  },
-  "grunner_regel": {
-   "SUBC.OL": "regel-score +3.5",
-   "DOFG.OL": "regel-score +3.5",
-   "WAWI.OL": "regel-score +3.3",
-   "HAUTO.OL": "regel-score +3.2",
-   "KO": "regel-score +3.1",
-   "DNB.OL": "regel-score +3.0",
-   "STB.OL": "regel-score +2.5",
-   "JNJ": "regel-score +2.3",
-   "MRK": "regel-score +2.0",
-   "V": "regel-score +1.5"
-  },
-  "ai": {
-   "MRK": 0.06756756756756757,
-   "SUBC.OL": 0.06756756756756757,
-   "DNB.OL": 0.06756756756756757,
-   "ABBV": 0.06756756756756757,
-   "XOM": 0.06756756756756757,
-   "WAWI.OL": 0.06756756756756757,
-   "HAUTO.OL": 0.05405405405405406,
-   "KO": 0.04054054054054054
-  },
-  "grunner_ai": {
-   "MRK": "HOLD: Eier. Pris +2.3, over 200d, men P/E 136 og ROE 5%. Neste \u00e5rs P/E 15 gir st\u00f8tte. | nyheter: nyhetsboten svarte ikke",
-   "SUBC.OL": "KJ\u00d8P: Eier. Pris +5.0, over 200d, nyhet +1 (kontrakt), lav gjeld, risiko +0.1. Sterk trend, men Longtail tapt. | nyheter: Subsea7 fikk kontrakt i britisk Nordsj\u00f8. Longtail gikk til SLB, ikke SUBC.",
-   "DNB.OL": "KJ\u00d8P: Eier. Pris +2.1, risiko +5.0, over 200d, P/E 12 og utbytte 5.7%. Solid og defensiv, men salg -3%. | nyheter: nyhetsboten svarte ikke",
-   "ABBV": "HOLD: Eier. Pris +1.9, over 200d, neste \u00e5rs P/E 18 og vekst +10%. Moderat momentum, behold. | nyheter: nyhetsboten svarte ikke",
-   "XOM": "HOLD: Eier. Pris +2.8, nyheter +2 (Iraq-avtale, LNG), men avtalen er forel\u00f8pig og oljeavhengig. Behold. | nyheter: Iraq-avtale for oljefelt forel\u00f8pig godkjent og ny LNG-satsing p\u00e5 14,5 milliarder dollar gir positive signaler.",
-   "WAWI.OL": "HOLD: Eier. Pris +4.8, over 200d, P/E 12 med neste \u00e5r 9, utbytte 5.2%. Allerede stor oppgang, behold. | nyheter: ingen nyheter siste uke",
-   "HAUTO.OL": "HOLD: Eier. Pris +5.0, over 200d, lav risiko -0.9, utbytte 9.4%. Etter +93% siste \u00e5r, behold uten \u00e5 \u00f8ke. | nyheter: ingen nyheter siste uke",
-   "KO": "KJ\u00d8P: Pris +2.4, risiko +4.5, over 200d og +33% siste \u00e5r. Stabil ROE 41%, utbytte 2.3%. Innsidesalg 6 er mild. | nyheter: nyhetsboten svarte ikke"
-  }
- },
+ "ordre": null,
  "forrige_kurs_ai": {
-  "MRK": 1362.2322172040294,
-  "SUBC.OL": 384.3999938964844,
-  "HAUTO.OL": 163.39999389648438,
-  "DNB.OL": 316.1000061035156,
-  "ABBV": 2855.9606489471043,
-  "XOM": 1545.4054073541192,
-  "WAWI.OL": 168.0
+  "MRK": 1354.5240508188726,
+  "SUBC.OL": 392.20001220703125,
+  "HAUTO.OL": 165.39999389648438,
+  "DNB.OL": 312.6000061035156,
+  "ABBV": 2860.048295831075,
+  "XOM": 1551.8098795844708,
+  "WAWI.OL": 168.5,
+  "KO": 923.5210030165035
  },
- "forrige_kostnader_ai": 1092.7247118082284,
- "siste_utfort": "2026-12-17"
+ "forrige_kostnader_ai": 1348.8176773408636,
+ "siste_utfort": "2026-12-21"
 }

@@ -1,0 +1,27 @@
+[
+ {
+  "dato": "2026-12-21",
+  "handler": [
+   {
+    "aksje": "KO",
+    "handling": "KJØP",
+    "type": "ny",
+    "antall": 13.04,
+    "kurs": 925.71,
+    "belop": 12072,
+    "kurtasje": 133,
+    "grunn": "Pris +2.4, risiko +4.5, over 200d og +33% siste år"
+   },
+   {
+    "aksje": "MRK",
+    "handling": "SELG",
+    "type": "juster",
+    "antall": 6.44,
+    "kurs": 1347.76,
+    "belop": 8675,
+    "kurtasje": 123,
+    "grunn": "minsket andelen"
+   }
+  ]
+ }
+]
