@@ -7,5 +7,23 @@
    "folg_opp": null,
    "aktiv": true
   }
+ ],
+ "XOM": [
+  {
+   "id": 1,
+   "dato": "2026-12-21",
+   "tekst": "Iraq-oljefeltavtalen er foreløpig og oljeprisavhengig; endelige vilkår gjenstår.",
+   "folg_opp": null,
+   "aktiv": true
+  }
+ ],
+ "CVX": [
+  {
+   "id": 1,
+   "dato": "2026-12-21",
+   "tekst": "Iraq-avtalen er foreløpig og oljeprisavhengig; endelige vilkår gjenstår.",
+   "folg_opp": null,
+   "aktiv": true
+  }
  ]
 }

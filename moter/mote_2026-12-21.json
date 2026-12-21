@@ -1,0 +1,296 @@
+{
+ "dato": "2026-12-21",
+ "basert_paa": "2026-12-18",
+ "kommentar": "Beholder alle eksisterende uten handel. Kjøper EQNR (sikkerhet 4, lav advokatrisiko, P/E 8). KO tas med liten andel for spredning mot defensiv dagligvare, siden vi er tunge på energi og shipping. Advokatens risiko 4 på KO tilsier forsiktig størrelse. Hopper over TGS og FRO (risiko 4) og CVX (energi-overlapp).",
+ "risikosjef": [
+  "verdensindeksen er under 200-dagers snitt → maks 50 % i aksjer",
+  "stoppet EQNR: allerede 2 aksjer i Energi"
+ ],
+ "marked": [],
+ "advokat": [
+  {
+   "aksje": "KO",
+   "risiko": 4,
+   "mot": "Aksjen er opp 33 % siste år, P/E er 27 og gjeld/egenkapital 107 %. Innsidere har solgt for 6 og kjøpt for 0 siste tre måneder. Nyhetsdata mangler, og kursmålet er bare +8 %."
+  },
+  {
+   "aksje": "TGS",
+   "risiko": 4,
+   "mot": "P/E på 42 er dyr for bransjen, og avkastningen på egenkapital er bare 4 %. Salgsveksten er 1 %. Kontrakten er én ordre, og den lave P/E-en neste år forutsetter bedre inntjening som ikke er dokumentert"
+  },
+  {
+   "aksje": "FRO",
+   "risiko": 4,
+   "mot": "Aksjen er opp 90 % siste år, og utbyttet på 20,7 % kan være toppnivå i en syklisk bransje. Neste års P/E på 6 mot 5 nå tyder på fallende inntjening. Gjeld/egenkapital er 87 %, og kursmålet er bare +7 "
+  },
+  {
+   "aksje": "CVX",
+   "risiko": 3,
+   "mot": "Iraq-avtalen er foreløpig og avhenger av oljeprisen, med endelige vilkår som gjenstår. Aksjen er opp 28,7 % i år. Fem innsidesalg uten kjøp siste tre måneder."
+  },
+  {
+   "aksje": "EQNR",
+   "risiko": 2,
+   "mot": "Kursmålet på +12 % ligger bare i snitt, og konsensus er hold uten endringer i graderingene. Gjeld/egenkapital er 66 %. Eni-kontrakten og Wisting gir først effekt på lang sikt."
+  },
+  {
+   "aksje": "DOFG",
+   "risiko": 2,
+   "mot": "Lav P/E og 9,8 % utbytte ser attraktivt ut. Dekningen er svak med bare 6 analytikere uten rating, og ingen nyheter siste uke. Gjeld/egenkapital er 77 %."
+  },
+  {
+   "aksje": "BWLPG",
+   "risiko": 2,
+   "mot": "Neste års P/E på 10 mot 5 i dag tyder på forventet lavere inntjening. Et utbytte på 14,6 % kan bli vanskelig å opprettholde da. Flåtekjøpet er positivt, men er ikke stort nok til å endre bildet alene."
+  }
+ ],
+ "handler": [
+  {
+   "aksje": "KO",
+   "handling": "KJØP",
+   "andel": "4%"
+  }
+ ],
+ "saker": {
+  "KO": {
+   "kort": "Teamet kjøpte Coca-Cola for 4 % av porteføljen. Hovedgrunnen er at aksjen har steget jevnt det siste året, ligger over snittet og faller lite på dårlige dager.",
+   "om": "Coca-Cola lager og selger alkoholfrie drikker over hele verden, blant annet brusen Coca-Cola, Fanta og Sprite, samt vann, juice og kaffe. Selskapet har rundt 65 900 ansatte.",
+   "skjedd": [
+    "Aksjen har steget 34,4 % siste år, og 12,4 % siste tre måneder.",
+    "Kursen er 2,6 % under toppen den har nådd i den siste perioden.",
+    "Kursen er nå 93,38 USD. Analytikerne har kursmål mellom 88 og 112 USD, med snitt på 101,08 USD.",
+    "Selskapet skal betale utbytte. Utbyttet utbetales 15. desember 2026."
+   ],
+   "diskusjon": [
+    {
+     "bot": "Prisboten",
+     "sier": "Jeg gir Coca-Cola 2,4 på pris. Aksjen har steget 33 % siste år, utenom siste måned, og ligger over snittet for de siste 200 dagene."
+    },
+    {
+     "bot": "Risikoboten",
+     "sier": "Jeg gir 4,5 på risiko. Høy score betyr at aksjen faller lite på dårlige dager, så den virker stabil."
+    },
+    {
+     "bot": "Analytikeren",
+     "sier": "Jeg anbefaler kjøp med sikkerhet 3. Selskapet har stabil avkastning på egenkapital på 41 % og utbytte på 2,3 %. Innsidesalget ser jeg på som mildt."
+    }
+   ],
+   "hvorfor": [
+    "Aksjen har steget mye det siste året, og kursen ligger over det vanlige snittet for de siste 200 dagene.",
+    "Selskapet tjener godt på egenkapitalen sin, med avkastning på 41 %, og betaler utbytte på 2,3 %.",
+    "De fleste analytikerne anbefaler kjøp: 20 av 25 har kjøp eller sterkt kjøp, og ingen anbefaler salg."
+   ],
+   "risiko": [
+    "Kursen kan falle hvis forventningene til selskapet ikke innfris.",
+    "Innsidere har solgt aksjer. Analytikeren mener det er mildt, men det kan være et lite varselsignal.",
+    "Aksjen har steget mye, så en oppbremsing er mulig etter den store oppgangen."
+   ],
+   "kommende": [
+    "Ex-utbytte-dato er 1. desember 2026. Den som kjøper etter dette får ikke det kommende utbyttet.",
+    "Utbytte utbetales 15. desember 2026.",
+    "Neste kvartalsrapport er ventet 9. februar 2027. Følg med på om selskapet holder forventningene."
+   ],
+   "aksje": "KO",
+   "dato": "2026-12-18",
+   "handling": "KJØP",
+   "andel": "4%",
+   "marked": "USA",
+   "bransje": "Dagligvarer",
+   "selskap": "The Coca-Cola Company",
+   "hjemmeside": "https://www.coca-colacompany.com",
+   "rapport": "2027-02-09",
+   "utbytte_ex": "2026-12-01",
+   "kurs": {
+    "uke": "-0.2%",
+    "maaned": "+0.9%",
+    "tre_mnd": "+12.4%",
+    "aar": "+34.4%",
+    "fra_topp": "-2.6%",
+    "store_dager": []
+   },
+   "score": {
+    "pris": 2.4,
+    "risiko": 4.5,
+    "nyheter": 0,
+    "analytiker": "KJØP",
+    "sikkerhet": 3
+   }
+  }
+ },
+ "nyheter": [
+  {
+   "aksje": "XOM",
+   "score": 2.0,
+   "kort": "Iraq-avtale for oljefelt foreløpig godkjent og ny LNG-satsing på 14,5 milliarder dollar gir positive signaler."
+  },
+  {
+   "aksje": "CVX",
+   "score": 2.0,
+   "kort": "Signert Iraq-avtale for tre store sørfelt og godkjent kraftverk for Microsoft i Texas; aksjen opp 28,7 % i 2026."
+  },
+  {
+   "aksje": "TGS",
+   "score": 2.0,
+   "kort": "Kontrakt for 4D-streamer-oppkjøp i Nordsjøen. Konkret ordre gir positiv score."
+  },
+  {
+   "aksje": "EQNR",
+   "score": 2.0,
+   "kort": "10-årig gasskontrakt med Eni for Frankrike og Wisting-utvikling. Ansattprogram for tilbakekjøp er nøytralt."
+  },
+  {
+   "aksje": "NOD",
+   "score": 1.0,
+   "kort": "Analyse peker på en gradvis kontantstrømsbedring, men ingen konkret ny hendelse."
+  },
+  {
+   "aksje": "TXN",
+   "score": 1.0,
+   "kort": "Mest analyse og meningsytring. Mindre kursoppgang og fri kontantstrøm-fortelling gir svak positiv tone."
+  },
+  {
+   "aksje": "SUBC",
+   "score": 1.0,
+   "kort": "Subsea7 fikk kontrakt i britisk Nordsjø. Longtail gikk til SLB, ikke SUBC."
+  },
+  {
+   "aksje": "BWLPG",
+   "score": 1.0,
+   "kort": "Kjøp av Gas Gabriela gir flåtevekst. Webinar-påminnelse er støy."
+  },
+  {
+   "aksje": "FRO",
+   "score": 1.0,
+   "kort": "Omtale av direkte eksponering mot oljefraktforstyrrelser kan gi høyere tankerrater. Webinar er støy."
+  }
+ ],
+ "kjop_liste": [
+  {
+   "aksje": "DNB",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Eier. Pris +2.1, risiko +5.0, over 200d, P/E 12 og utbytte 5.7%. Solid og defensiv, men salg -3%.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Eier. Pris +2.1, risiko +5.0, over 200d, P/E 12 og utbytte 5.7%. Solid og defensiv, men salg -3%.",
+   "analytikernes_syn": "HOLD",
+   "oppside": 0.0618382157545081,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "KO",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Pris +2.4, risiko +4.5, over 200d og +33% siste år. Stabil ROE 41%, utbytte 2.3%. Innsidesalg 6 er mild.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Pris +2.4, risiko +4.5, over 200d og +33% siste år. Stabil ROE 41%, utbytte 2.3%. Innsidesalg 6 er mild.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.08245877061469264,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "CVX",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Pris +3.3, risiko +2.8, nyheter +2 (Iraq-avtale, Microsoft-kraftverk), P/E 15 og lav gjeld. Avtalen er foreløpig, 5 innsidesalg.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Pris +3.3, risiko +2.8, nyheter +2 (Iraq-avtale, Microsoft-kraftverk), P/E 15 og lav gjeld. Avtalen er foreløpig, 5 innsidesalg.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.20416812085556169,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "DOFG",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Pris +4.0, risiko +2.3, over 200d. Billig P/E 8, vekst +24% og utbytte 9.8%.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Pris +4.0, risiko +2.3, over 200d. Billig P/E 8, vekst +24% og utbytte 9.8%.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.10631053719008277,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "TGS",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Pris +4.6, nyheter +2 (kontrakt for 4D-streamer), over 200d. Dyr på nåværende inntjening, men neste års P/E 12.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Pris +4.6, nyheter +2 (kontrakt for 4D-streamer), over 200d. Dyr på nåværende inntjening, men neste års P/E 12.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.10506104611149336,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "SUBC",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Eier. Pris +5.0, over 200d, nyhet +1 (kontrakt), lav gjeld, risiko +0.1. Sterk trend, men Longtail tapt.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Eier. Pris +5.0, over 200d, nyhet +1 (kontrakt), lav gjeld, risiko +0.1. Sterk trend, men Longtail tapt.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.01996129032258076,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "BWLPG",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Pris +5.0, over 200d, nyhet +1 (flåtekjøp), P/E 5, ROE 38% og vekst +20%. Risiko -2.3.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Pris +5.0, over 200d, nyhet +1 (flåtekjøp), P/E 5, ROE 38% og vekst +20%. Risiko -2.3.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.12204277632724114,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "EQNR",
+   "anbefaling": "KJØP",
+   "sikkerhet": 4,
+   "begrunnelse": "Pris +5.0, over 200d, nyheter +2 (Eni-gasskontrakt, Wisting), P/E 8, ROE 28% og utbytte 4.2%.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 4,
+   "egen_begrunnelse": "Pris +5.0, over 200d, nyheter +2 (Eni-gasskontrakt, Wisting), P/E 8, ROE 28% og utbytte 4.2%.",
+   "analytikernes_syn": "HOLD",
+   "oppside": 0.12035282868525887,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "FRO",
+   "anbefaling": "KJØP",
+   "sikkerhet": 2,
+   "begrunnelse": "Pris +5.0, over 200d, P/E 5, vekst +113% og utbytte 20.7%. Risiko -4.5 og +90% siste år gir lavere sikkerhet.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 2,
+   "egen_begrunnelse": "Pris +5.0, over 200d, P/E 5, vekst +113% og utbytte 20.7%. Risiko -4.5 og +90% siste år gir lavere sikkerhet.",
+   "analytikernes_syn": "HOLD",
+   "oppside": 0.06896559513466571,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  }
+ ],
+ "mot_analytikerne": []
+}
