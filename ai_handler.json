@@ -23,5 +23,30 @@
     "grunn": "minsket andelen"
    }
   ]
+ },
+ {
+  "dato": "2026-12-22",
+  "handler": [
+   {
+    "aksje": "DNB",
+    "handling": "SELG",
+    "type": "juster",
+    "antall": 18.25,
+    "kurs": 315.1,
+    "belop": 5749,
+    "kurtasje": 85,
+    "grunn": "minsket andelen"
+   },
+   {
+    "aksje": "KO",
+    "handling": "KJØP",
+    "type": "juster",
+    "antall": 7.13,
+    "kurs": 933.98,
+    "belop": 6659,
+    "kurtasje": 118,
+    "grunn": "økte andelen"
+   }
+  ]
  }
 ]
