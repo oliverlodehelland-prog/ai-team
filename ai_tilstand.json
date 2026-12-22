@@ -2,7 +2,7 @@
  "start": "2026-12-14",
  "osebx_start": 2091.300048828125,
  "klp_start": 1921.7761537020415,
- "siste_mote": "2026-12-21",
+ "siste_mote": "2026-12-22",
  "ai": {
   "kontanter": 141646.40338897202,
   "antall": {
@@ -47,7 +47,54 @@
   "renter": 0.0,
   "reservert": 0
  },
- "ordre": null,
+ "ordre": {
+  "besluttet": "2026-12-22",
+  "basert_paa": "2026-12-21",
+  "regel": {
+   "DOFG.OL": 0.05032501311581685,
+   "KO": 0.05032501311581685,
+   "SUBC.OL": 0.05032501311581685,
+   "WAWI.OL": 0.05032501311581685,
+   "HAUTO.OL": 0.047074881957648355,
+   "DNB.OL": 0.05032501311581685,
+   "JNJ": 0.05032501311581685,
+   "MRK": 0.05032501311581685,
+   "STB.OL": 0.05032501311581685,
+   "V": 0.05032501311581685
+  },
+  "grunner_regel": {
+   "DOFG.OL": "regel-score +3.7",
+   "KO": "regel-score +3.5",
+   "SUBC.OL": "regel-score +3.5",
+   "WAWI.OL": "regel-score +3.3",
+   "HAUTO.OL": "regel-score +3.2",
+   "DNB.OL": "regel-score +2.6",
+   "JNJ": "regel-score +2.4",
+   "MRK": "regel-score +2.4",
+   "STB.OL": "regel-score +2.3",
+   "V": "regel-score +1.5"
+  },
+  "ai": {
+   "MRK": 0.06300865959866911,
+   "SUBC.OL": 0.06300865959866911,
+   "HAUTO.OL": 0.058939382809316335,
+   "DNB.OL": 0.06300865959866911,
+   "ABBV": 0.06300865959866911,
+   "XOM": 0.06300865959866911,
+   "WAWI.OL": 0.06300865959866911,
+   "KO": 0.06300865959866911
+  },
+  "grunner_ai": {
+   "MRK": "HOLD: Eier allerede. Pris +2,8, men P/E 136 og ROE 5%. Nyhetene er sm\u00e5 og kan v\u00e6re priset inn, jf. l\u00e6ringen. | nyheter: Utvidet AI-vaksinesamarbeid med Evaxion gir sm\u00e5 positive signaler; resten er generell sektorst\u00f8y.",
+   "SUBC.OL": "HOLD: Eier allerede. Pris +5,0, nyheter +2 (UK-kontrakt), men ExxonMobil-kontrakten gikk til konkurrent. +71% siste \u00e5r. Behold. | nyheter: Subsea7 har f\u00e5tt kontrakt i britisk Nordsj\u00f8. ExxonMobil-kontrakten gikk til SLB OneSubsea, en konkurrent.",
+   "HAUTO.OL": "HOLD: Eier allerede. Pris +5,0, risiko -0,9, utbytte 9,4%, P/E 9. Ingen nyheter. Behold posisjonen. | nyheter: ingen nyheter siste uke",
+   "DNB.OL": "HOLD: Eier allerede. Pris +1,6, risiko +5,0, over 200d, utbytte 5,7% og P/E 12. Fortsatt solid stabil posisjon. | nyheter: nyhetsboten svarte ikke",
+   "ABBV": "HOLD: Eier allerede. Pris +2,1, over 200d, neste \u00e5rs P/E 18 mot 49 n\u00e5 og vekst +10%. Behold. | nyheter: nyhetsboten svarte ikke",
+   "XOM": "HOLD: Eier allerede. Pris +2,9, nyheter +1, P/E 15, lav gjeld. Iraq-avtalen er forel\u00f8pig og oljeavhengig. Behold. | nyheter: Mizuho ser attraktivt innstegspunkt, men Iraq-avtalen er fortsatt forel\u00f8pig og oljeprisavhengig.",
+   "WAWI.OL": "HOLD: Eier allerede. Pris +4,8, risiko -0,1, over 200d, utbytte 5,2%. +63% siste \u00e5r, s\u00e5 behold uten \u00e5 \u00f8ke. | nyheter: ingen nyheter siste uke",
+   "KO": "HOLD: Eier allerede. Pris +3,1, risiko +4,5, over 200d. Nyheter er st\u00f8y og seks innsidesalg. Behold. | nyheter: Overskrifter om utbytte, Sprite-lansering og kursm\u00e5l er stort sett generell st\u00f8y."
+  }
+ },
  "forrige_kurs_ai": {
   "MRK": 1357.1503277859738,
   "SUBC.OL": 384.3999938964844,

@@ -1,0 +1,161 @@
+{
+ "dato": "2026-12-22",
+ "basert_paa": "2026-12-21",
+ "kommentar": "Beholder alle åtte eksisterende for å spare kurtasje. Legger til EQNR med liten vekt: høyeste sikkerhet (4), lav P/E og lav Oslo-kurtasje. Advokaten har risiko 3. Hopper over CVX og DOFG, siden vi allerede har mye energi og shipping. Mer kontanter gir buffer.",
+ "risikosjef": [
+  "verdensindeksen er under 200-dagers snitt → maks 50 % i aksjer",
+  "kuttet HAUTO fra 10% til 9% (svinger mye)",
+  "stoppet EQNR: allerede 2 aksjer i Energi"
+ ],
+ "marked": [],
+ "advokat": [
+  {
+   "aksje": "CVX",
+   "risiko": 4,
+   "mot": "Fem innsidesalg og ingen innsidekjøp siste 3 mnd. Iraq-avtalen er foreløpig, oljeprisavhengig og endelige vilkår mangler. Kursmålet på +18% er optimistisk."
+  },
+  {
+   "aksje": "EQNR",
+   "risiko": 3,
+   "mot": "Aksjen har steget 72% siste år, og kursmålet gir bare +11% med 25 analytikere på hold. Gjeld/egenkapital på 66% og Eni-avtalen er allerede priset inn."
+  },
+  {
+   "aksje": "DOFG",
+   "risiko": 3,
+   "mot": "Kjøpet bygger på pris og trend, uten nyheter. Neste års P/E på 9 mot 8 i dag tyder på lavere forventet inntjening. Gjeld/egenkapital på 77% er høyest i gruppen."
+  },
+  {
+   "aksje": "BWLPG",
+   "risiko": 3,
+   "mot": "Aksjen har steget 77% siste år, og utbyttet på 14,6% kan være vanskelig å opprettholde. Neste års P/E på 10 mot 5 i dag antyder lavere inntjening. Nyhetene er bare moderat positive."
+  }
+ ],
+ "handler": [],
+ "saker": {},
+ "nyheter": [
+  {
+   "aksje": "JPM",
+   "score": 2.0,
+   "kort": "Fed holder kapitaltillegg flat gjennom 2027, positivt for JPM. DOJ-saken i notatboka er uendret."
+  },
+  {
+   "aksje": "CVX",
+   "score": 2.0,
+   "kort": "Chevron har signert Iraq-oljefeltavtale og fikk klarering i Texas for kraftverk til Microsoft; avtalen er foreløpig."
+  },
+  {
+   "aksje": "TGS",
+   "score": 2.0,
+   "kort": "Ny kontrakt om 4D-streamer-oppkjøp i Nordsjøen gir positiv ordrebeholdning, men omfanget er uklart."
+  },
+  {
+   "aksje": "SUBC",
+   "score": 2.0,
+   "kort": "Subsea7 har fått kontrakt i britisk Nordsjø. ExxonMobil-kontrakten gikk til SLB OneSubsea, en konkurrent."
+  },
+  {
+   "aksje": "EQNR",
+   "score": 2.0,
+   "kort": "Ti års gassavtale med Eni for Frankrike og fremdrift i Wisting er positive. Resten er markedsstøy."
+  },
+  {
+   "aksje": "HD",
+   "score": -1.0,
+   "kort": "Overskrifter er mest meningsytring; SRS-takpressen er en svak negativ faktor."
+  },
+  {
+   "aksje": "MSFT",
+   "score": 1.0,
+   "kort": "Mest kommentarer om AI-sikkerhet og skatt; Cloudflare-kurs og Microsoft-uttalelser gir svakt positiv stemning."
+  },
+  {
+   "aksje": "YAR",
+   "score": 1.0,
+   "kort": "Gjødselaksjer pekes ut som interessante i 2027 på grunn av god landbruksøkonomi; svakt positivt."
+  },
+  {
+   "aksje": "MRK",
+   "score": 1.0,
+   "kort": "Utvidet AI-vaksinesamarbeid med Evaxion gir små positive signaler; resten er generell sektorstøy."
+  },
+  {
+   "aksje": "XOM",
+   "score": 1.0,
+   "kort": "Mizuho ser attraktivt innstegspunkt, men Iraq-avtalen er fortsatt foreløpig og oljeprisavhengig."
+  },
+  {
+   "aksje": "TXN",
+   "score": 1.0,
+   "kort": "Analytikere ser analog-oppgang mot 2027, men nyhetene er i hovedsak forventninger og støy."
+  },
+  {
+   "aksje": "BWLPG",
+   "score": 1.0,
+   "kort": "Kjøp av Gas Gabriela for 74 mill. USD og salg av BW Breeze tyder på fornyelse av flåten. Moderat positivt."
+  },
+  {
+   "aksje": "FRO",
+   "score": 1.0,
+   "kort": "Artikkelen peker på direkte eksponering mot forstyrrelser i oljefrakt. Spekulativ, og gir lite konkret."
+  }
+ ],
+ "kjop_liste": [
+  {
+   "aksje": "CVX",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Pris +3,5, risiko +2,8, nyheter +2 (Iraq-avtale, Texas-kraftverk). P/E 15, lav gjeld. Avtalen er foreløpig, og fem innsidesalg trekker ned.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Pris +3,5, risiko +2,8, nyheter +2 (Iraq-avtale, Texas-kraftverk). P/E 15, lav gjeld. Avtalen er foreløpig, og fem innsidesalg trekker ned.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.1822409320084195,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "DOFG",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Pris +4,3, risiko +2,3, over 200d. P/E 8, vekst +24%, utbytte 9,8%. Ingen nyheter, men sterk trend og verdsettelse.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Pris +4,3, risiko +2,3, over 200d. P/E 8, vekst +24%, utbytte 9,8%. Ingen nyheter, men sterk trend og verdsettelse.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.08838750844024323,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "EQNR",
+   "anbefaling": "KJØP",
+   "sikkerhet": 4,
+   "begrunnelse": "Pris +5,0, nyheter +2 (Eni-gassavtale, Wisting). P/E 8, vekst +27%, utbytte 4,2%. Risiko -3,1 og +72% siste år trekker litt ned.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 4,
+   "egen_begrunnelse": "Pris +5,0, nyheter +2 (Eni-gassavtale, Wisting). P/E 8, vekst +27%, utbytte 4,2%. Risiko -3,1 og +72% siste år trekker litt ned.",
+   "analytikernes_syn": "HOLD",
+   "oppside": 0.10671715634837353,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "BWLPG",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Pris +5,0, nyheter +1 (flåtefornyelse). P/E 5, ROE 38%, utbytte 14,6%, risiko -2,3. Sterk trend, men +77% siste år.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Pris +5,0, nyheter +1 (flåtefornyelse). P/E 5, ROE 38%, utbytte 14,6%, risiko -2,3. Sterk trend, men +77% siste år.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.12124713043478264,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  }
+ ],
+ "mot_analytikerne": []
+}
