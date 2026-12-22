@@ -1,5 +1,10 @@
 {
- "dato": "2026-12-21",
- "hvorfor": "Siden 2026-12-14: AI-teamet +1 590 kr (+0.5%). Til sammenligning: OSEBX +1.4%, KLP AksjeGlobal +3.0%, S&P 500 +5.1%. Trakk ned: Kurtasje og valuta -949 kr, MRK -394 kr, KO -29 kr. Dro opp: SUBC +1 267 kr, HAUTO +1 124 kr, XOM +935 kr.",
- "laerdommer": []
+ "dato": "2026-12-22",
+ "hvorfor": "Teamet gikk +1.0% siden 15. desember, under OSEBX (+2.6%), KLP (+4.4%) og S&P 500 (+5.7%). Oljeaksjer som XOM bidro, og VIX falt kraftig. Kurtasje og valuta (-949 kr) og MRK (-355 kr) trakk ned mest.",
+ "laerdommer": [
+  "Kurtasje og valuta spiste nesten en tredjedel av gevinsten. Skill disse to postene og vurder færre, større handler.",
+  "MRK falt nesten 6 % etter positive nyheter. Positive nyheter alene er ikke nok, sjekk om kursen allerede har priset dem inn.",
+  "Tre like momentum-kjøp gir lite variasjon. Test om andre begrunnelser, for eksempel verdsettelse, gir bedre resultater.",
+  "Med tre handler kan vi ikke trekke sikre konklusjoner. Samle flere handler før vi endrer strategien mye."
+ ]
 }
