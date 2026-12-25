@@ -1,0 +1,106 @@
+{
+ "dato": "2026-12-25",
+ "basert_paa": "2026-12-24",
+ "kommentar": "Beholder alle åtte eiere, ingen grunn til å bytte. Kjøper bare DOFG, der lav P/E, momentum og utbytte peker samme vei (ikke bare momentum). Hopper over EQNR (+74 %, priset inn) og JNJ (dyr, mye helse fra før). Energieksponeringen er allerede stor, så DOFG får en mindre andel.",
+ "risikosjef": [
+  "kuttet HAUTO fra 10% til 9% (svinger mye)",
+  "stoppet DOFG: allerede 2 aksjer i Energi"
+ ],
+ "marked": [],
+ "advokat": [
+  {
+   "aksje": "EQNR",
+   "risiko": 3,
+   "mot": "Aksjen er opp 74 % siste år og kursmålet gir bare +9 %, så mye er trolig priset inn. Gjeld/egenkapital på 66 % er ikke lav. De positive nyhetene er kjente."
+  },
+  {
+   "aksje": "JNJ",
+   "risiko": 3,
+   "mot": "Trailing P/E på 39 er høy, og kursmålet gir bare +11 %. Aksjen er opp 31 %, nyhetsdata mangler og salgsveksten er kun 6 %. Vi vet ikke hva som driver kursen."
+  },
+  {
+   "aksje": "DOFG",
+   "risiko": 3,
+   "mot": "Forward P/E 9 over dagens 8 tyder på ventet fall i inntjening. Utbytte på 9,5 % kan være uholdbart. Gjeld/egenkapital på 77 % er høyest i gruppen, og kursmålet gir bare +7 %."
+  }
+ ],
+ "handler": [],
+ "saker": {},
+ "nyheter": [
+  {
+   "aksje": "META",
+   "score": 2.0,
+   "kort": "Positiv stemning etter lansering av AI-agenten Muse; flere analytikere er optimistiske, men overskriftene er overdrevne."
+  },
+  {
+   "aksje": "MSFT",
+   "score": 2.0,
+   "kort": "Analytikere ser sterk AI-etterspørsel, akselererende inntekter og etterspørsel større enn tilbudet; positivt, men ingen konkret hendelse."
+  },
+  {
+   "aksje": "EQNR",
+   "score": 2.0,
+   "kort": "Ny aksjetilbakekjøpstranche, 10-års gasskontrakt med Eni og fremgang i Wisting. Samlet positivt."
+  },
+  {
+   "aksje": "YAR",
+   "score": 1.0,
+   "kort": "Billig naturgass gir gunstige rammevilkår for gjødselprodusenter; generell bransjeanalyse, lite konkret nytt."
+  },
+  {
+   "aksje": "JPM",
+   "score": -1.0,
+   "kort": "Voldgiftsdom på rundt 19 millioner dollar i sak om kundekonto; mindre juridisk risiko, og DOJ-saken er uendret."
+  },
+  {
+   "aksje": "BWLPG",
+   "score": 1.0,
+   "kort": "Kjøper VLGC Gas Gabriela for 74 mill. USD og selger BW Breeze. Fornyelse og vekst av flåten."
+  }
+ ],
+ "kjop_liste": [
+  {
+   "aksje": "JNJ",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Momentum +2.8, risiko +3.6, over 200d, +31 %. Ingen innsidesalg, neste års P/E 23. Stabil kandidat.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Momentum +2.8, risiko +3.6, over 200d, +31 %. Ingen innsidesalg, neste års P/E 23. Stabil kandidat.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.10861402079453764,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "DOFG",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Momentum +4.5, over 200d, P/E 8, vekst +24 %, ROE 23 % og 9,5 % utbytte. Risiko +2.1. Momentum og verdsettelse trekker samme vei.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Momentum +4.5, over 200d, P/E 8, vekst +24 %, ROE 23 % og 9,5 % utbytte. Risiko +2.1. Momentum og verdsettelse trekker samme vei.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.07048487674883419,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "EQNR",
+   "anbefaling": "KJØP",
+   "sikkerhet": 4,
+   "begrunnelse": "Momentum +5.0, P/E 8, nyhetsscore +2 (tilbakekjøp, Eni-kontrakt, Wisting) og utbytte 4 %. Risiko -3.1 og +74 % siste år trekker ned.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 4,
+   "egen_begrunnelse": "Momentum +5.0, P/E 8, nyhetsscore +2 (tilbakekjøp, Eni-kontrakt, Wisting) og utbytte 4 %. Risiko -3.1 og +74 % siste år trekker ned.",
+   "analytikernes_syn": "HOLD",
+   "oppside": 0.09488336370736783,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  }
+ ],
+ "mot_analytikerne": []
+}

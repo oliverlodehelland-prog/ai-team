@@ -1,0 +1,28 @@
+TEAM-MØTE 2026-12-25 (basert på sluttkurser 2026-12-24)  –  60 aksjer i filteret
+
+MARKEDSBOTEN:
+Brent-olje (USD): 90.80 (uke +1.3%, måned -0.7%, 3 mnd -13.0%)
+USA 10-års rente (%): 5.03 (uke +1.1%, måned +2.5%, 3 mnd -3.0%)
+Dollar (NOK per USD): 9.94 (uke -2.0%, måned +1.5%, 3 mnd +4.4%)
+Euro (NOK per EUR): 10.61 (uke -1.9%, måned -1.2%, 3 mnd -2.0%)
+Uro i markedet (VIX): 14.82 (uke -27.3%, måned -47.6%, 3 mnd -7.8%)
+
+FORVALTEREN SIER: Beholder alle åtte eiere, ingen grunn til å bytte. Kjøper bare DOFG, der lav P/E, momentum og utbytte peker samme vei (ikke bare momentum). Hopper over EQNR (+74 %, priset inn) og JNJ (dyr, mye helse fra før). Energieksponeringen er allerede stor, så DOFG får en mindre andel.
+
+RISIKOSJEFEN: kuttet HAUTO fra 10% til 9% (svinger mye); stoppet DOFG: allerede 2 aksjer i Energi
+
+NYHETSBOTEN (aksjer med nyheter):
+  META    +2  Positiv stemning etter lansering av AI-agenten Muse; flere analytikere er optimistiske, men overskriftene er overdrevne.
+  MSFT    +2  Analytikere ser sterk AI-etterspørsel, akselererende inntekter og etterspørsel større enn tilbudet; positivt, men ingen konkret hendelse.
+  EQNR    +2  Ny aksjetilbakekjøpstranche, 10-års gasskontrakt med Eni og fremgang i Wisting. Samlet positivt.
+  YAR     +1  Billig naturgass gir gunstige rammevilkår for gjødselprodusenter; generell bransjeanalyse, lite konkret nytt.
+  JPM     -1  Voldgiftsdom på rundt 19 millioner dollar i sak om kundekonto; mindre juridisk risiko, og DOJ-saken er uendret.
+  BWLPG   +1  Kjøper VLGC Gas Gabriela for 74 mill. USD og selger BW Breeze. Fornyelse og vekst av flåten.
+
+TEAMET MOT ANALYTIKERNE (egen research først, så sammenlignet):
+  enig med analytikerne om alt
+
+ANALYTIKEREN (KJØP):
+  JNJ     sikkerhet 3  Momentum +2.8, risiko +3.6, over 200d, +31 %. Ingen innsidesalg, neste års P/E 23. Stabil kandidat.
+  DOFG    sikkerhet 3  Momentum +4.5, over 200d, P/E 8, vekst +24 %, ROE 23 % og 9,5 % utbytte. Risiko +2.1. Momentum og verdsettelse trekker samme vei.
+  EQNR    sikkerhet 4  Momentum +5.0, P/E 8, nyhetsscore +2 (tilbakekjøp, Eni-kontrakt, Wisting) og utbytte 4 %. Risiko -3.1 og +74 % siste år trekker ned.
