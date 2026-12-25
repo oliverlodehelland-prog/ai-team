@@ -1,36 +1,36 @@
-AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 24.12.2026 22:20
+AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 25.12.2026 02:20
 Startet 2026-12-14 med 300 000 kr per team. Siste team-møte: 2026-12-22
 
-  Nasdaq 100 (USA-teknologi)       323 004 kr    +7.7%
-  S&P 500 (USA)                    318 466 kr    +6.2%
-  MSCI ACWI (hele verden)          315 854 kr    +5.3%
-  KLP AksjeGlobal                  310 210 kr    +3.4%
+  Nasdaq 100 (USA-teknologi)       323 093 kr    +7.7%
+  S&P 500 (USA)                    318 554 kr    +6.2%
+  MSCI ACWI (hele verden)          313 467 kr    +4.5%
   OSEBX (indeksfond)               309 134 kr    +3.0%
-  STOXX Europe 600                 304 687 kr    +1.6%
-  AI-teamet                        304 088 kr    +1.4%
-  Regel-teamet (uten AI)           302 843 kr    +0.9%
+  KLP AksjeGlobal                  307 859 kr    +2.6%
+  STOXX Europe 600                 303 923 kr    +1.3%
+  AI-teamet                        303 595 kr    +1.2%
+  Regel-teamet (uten AI)           302 362 kr    +0.8%
 
 SLÅR AI-TEAMET INDEKSENE? (forskjell i kroner)
-  vs OSEBX (indeksfond)                -5 046 kr  ✗ bak
-  vs KLP AksjeGlobal                   -6 123 kr  ✗ bak
-  vs S&P 500 (USA)                    -14 378 kr  ✗ bak
-  vs Nasdaq 100 (USA-teknologi)       -18 916 kr  ✗ bak
-  vs MSCI ACWI (hele verden)          -11 766 kr  ✗ bak
-  vs STOXX Europe 600                    -600 kr  ✗ bak
+  vs OSEBX (indeksfond)                -5 538 kr  ✗ bak
+  vs KLP AksjeGlobal                   -4 263 kr  ✗ bak
+  vs S&P 500 (USA)                    -14 959 kr  ✗ bak
+  vs Nasdaq 100 (USA-teknologi)       -19 498 kr  ✗ bak
+  vs MSCI ACWI (hele verden)           -9 871 kr  ✗ bak
+  vs STOXX Europe 600                    -328 kr  ✗ bak
 
 AI-teamet eier: MRK (7%), SUBC (7%), HAUTO (7%), DNB (6%), ABBV (7%), XOM (7%), WAWI (7%), KO (6%)
 Kontanter: 140 534 kr. Kurtasje så langt: 1 551 kr.
 AI-kostnad denne måneden: 14.00 kr av maks 100 kr.
 
-HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-17: AI-teamet +4 158 kr (+1.4%). Til sammenligning: OSEBX +3.8%, KLP AksjeGlobal +2.6%, S&P 500 +1.2%. Trakk ned: Kurtasje og valuta -1 152 kr. Dro opp: SUBC +1 788 kr, XOM +1 465 kr, HAUTO +1 296 kr.
+HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-18: AI-teamet +2 346 kr (+0.8%). Til sammenligning: OSEBX +2.5%, KLP AksjeGlobal +0.6%, S&P 500 +1.1%. Trakk ned: Kurtasje og valuta -458 kr, MRK -354 kr. Dro opp: XOM +1 044 kr, SUBC +1 001 kr, WAWI +796 kr.
 ETTERPÅ-SJEKK: etter 1 uke: 4 av 7 handler slo indeksen
 
 ANALYTIKERNES KURSMÅL (fra Yahoo Finance) – «kjøp under» = minst 15% oppside til snittet
   MRK     EIER       kurs     138.9  kursmål     161.4 USD (+16%)  kjøp under ca. 140.3  [Kjøp]
-  SUBC    EIER       kurs     402.4  kursmål     391.2 NOK (-3%)  kjøp under ca. 340.2  [Kjøp]
-  HAUTO   EIER       kurs     166.8  kursmål     198.6 NOK (+19%)  kjøp under ca. 172.7  [Kjøp]
+  SUBC    EIER       kurs     402.4  kursmål     390.9 NOK (-3%)  kjøp under ca. 339.9  [Kjøp]
+  HAUTO   EIER       kurs     166.8  kursmål     198.4 NOK (+19%)  kjøp under ca. 172.5  [Kjøp]
   DNB     EIER       kurs     319.4  kursmål     335.6 NOK (+5%)  kjøp under ca. 291.9  [Hold]
   ABBV    EIER       kurs     292.6  kursmål     318.6 USD (+9%)  kjøp under ca. 277.1  [Kjøp]
   XOM     EIER       kurs     160.2  kursmål     183.6 USD (+15%)  kjøp under ca. 159.6  [Kjøp]
-  WAWI    EIER       kurs     171.7  kursmål     210.0 NOK (+22%)  kjøp under ca. 182.6  [Kjøp]
+  WAWI    EIER       kurs     171.7  kursmål     209.9 NOK (+22%)  kjøp under ca. 182.5  [Kjøp]
   KO      EIER       kurs      94.1  kursmål     101.0 USD (+7%)  kjøp under ca. 87.9  [Kjøp]
