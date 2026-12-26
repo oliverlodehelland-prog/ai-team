@@ -1,4 +1,4 @@
-AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 25.12.2026 22:20
+AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 26.12.2026 02:11
 Startet 2026-12-14 med 300 000 kr per team. Siste team-møte: 2026-12-25
 
   Nasdaq 100 (USA-teknologi)       323 093 kr    +7.7%
@@ -22,7 +22,7 @@ AI-teamet eier: MRK (7%), SUBC (7%), HAUTO (7%), DNB (6%), ABBV (7%), XOM (7%), 
 Kontanter: 140 534 kr. Kurtasje så langt: 1 551 kr.
 AI-kostnad denne måneden: 17.58 kr av maks 100 kr.
 
-HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-18: AI-teamet +2 862 kr (+1.0%). Til sammenligning: OSEBX +2.5%, KLP AksjeGlobal +1.4%, S&P 500 +1.1%. Trakk ned: Kurtasje og valuta -458 kr, MRK -208 kr. Dro opp: XOM +1 172 kr, SUBC +1 001 kr, WAWI +796 kr.
+HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-21: AI-teamet +3 094 kr (+1.0%). Til sammenligning: OSEBX +1.6%, KLP AksjeGlobal +1.0%, S&P 500 +0.8%. Trakk ned: Kurtasje og valuta -458 kr. Dro opp: SUBC +919 kr, XOM +619 kr, WAWI +440 kr.
 ETTERPÅ-SJEKK: etter 1 uke: 4 av 7 handler slo indeksen
 
 ANALYTIKERNES KURSMÅL (fra Yahoo Finance) – «kjøp under» = minst 15% oppside til snittet
