@@ -135,6 +135,7 @@ def spor_ai(modell, system, tekst, maks_ut=2000):
     try:
         return json.loads(m.group(0)) if m else {}
     except json.JSONDecodeError:
+        print(f"    (uleselig svar fra {modell}, stop={svar.get('stop_reason')}, {ut} tokens)")
         (MAPPE / "logg").mkdir(exist_ok=True)
         with open(MAPPE / "logg" / "ai_feil.txt", "a", encoding="utf-8") as f:
             f.write(f"\n=== {datetime.now():%Y-%m-%d %H:%M} {modell} stop={svar.get('stop_reason')} ===\n{tekst_svar[:4000]}\n")
@@ -225,6 +226,8 @@ SYSTEM_FORVALTER = (
     "maks 10 % i hver, resten kontanter. Spre på bransjer og på Oslo og USA. Unngå unødvendige bytter, "
     "for hver handel koster penger: Oslo ca. 0,15 % (min 79 kr), USA ca. 0,7 % inkl. valutaveksling (min 99 kr), "
     "og et salg + nytt kjøp koster dobbelt. Bytt bare hvis du har en klar grunn, ikke på grunn av små endringer i score. "
+    "Du ser hvor stor andel hver aksje har nå. Aksjer vi eier som analytikeren sier HOLD på, blir IKKE kjøpt mer av, "
+    "selv om du setter en høyere andel; bruk dagens andel for dem. Vil du ha mindre kontanter, må det skje gjennom aksjer med KJØP. "
     "Maks 3 salg og 3 nye kjøp per dag når vi eier 5 aksjer eller flere. En risikosjef med faste regler sjekker valget ditt etterpå. "
     "DJEVELENS ADVOKAT har argumentert mot hvert nye kjøp (risiko 1–5). Ta det på alvor: ved risiko 4–5 trenger du en "
     "god grunn for å kjøpe likevel. Risikosjefen gir aksjer som svinger mye mindre andel automatisk. "
@@ -233,13 +236,37 @@ SYSTEM_FORVALTER = (
 )
 
 
+def spor_nyheter(tekster):
+    """tekster: {navn: overskrifter}. Spør på nytt om aksjene som mangler i svaret, i mindre grupper (10 → 5 → 2),
+    så ett avkuttet eller ødelagt svar ikke gjør at vi mister nyhetene for hele gruppa."""
+    svar = {}
+    for storrelse in (AKSJER_PER_NYHETSKALL, 5, 2):
+        mangler = [n for n in tekster if n not in svar]
+        if not mangler:
+            break
+        if storrelse < AKSJER_PER_NYHETSKALL:
+            print(f"    Nyhetsboten svarte ikke for {', '.join(mangler)} – prøver igjen")
+        for i in range(0, len(mangler), storrelse):
+            bit = mangler[i:i + storrelse]
+            try:
+                ny = spor_ai(MODELL_NYHET, SYSTEM_NYHET, "\n\n".join(tekster[n] for n in bit), 4000)
+            except RuntimeError as e:                 # nettfeil: prøv igjen i neste runde
+                print(f"    ({e})")
+                continue
+            for k, v in (ny.items() if isinstance(ny, dict) else ()):
+                n = str(k).split("(")[0].strip().upper()   # godta også «MRK (USA, Helse)» og «mrk»
+                if n in bit and isinstance(v, dict):
+                    svar[n] = v
+    return svar
+
+
 def nyhetsboten(univers):
     resultat, alle_o = {}, {}
     bok = td.notatbok()
     liste = list(univers)
     for i in range(0, len(liste), AKSJER_PER_NYHETSKALL):
         bit = liste[i:i + AKSJER_PER_NYHETSKALL]
-        tekst, har_nyheter = [], []
+        tekst, har_nyheter = {}, []
         for t in bit:
             o = overskrifter(t)
             alle_o[t] = o
@@ -248,7 +275,7 @@ def nyhetsboten(univers):
                 har_nyheter.append(navn)
                 notater = td.aktive_notater(navn, bok)
                 nb = ("\n  Notatboka: " + "; ".join(f"id {n['id']} [{n['dato']}] {n['tekst']}" for n in notater)) if notater else ""
-                tekst.append(f"{navn} ({mb.AKSJER[t][1]}, {mb.AKSJER[t][2]}):\n- " + "\n- ".join(o) + nb)
+                tekst[navn] = (f"{navn} ({mb.AKSJER[t][1]}, {mb.AKSJER[t][2]}):\n- " + "\n- ".join(o) + nb)
             else:
                 resultat[t] = {"score": 0, "kort": "ingen nyheter siste uke"}
             time.sleep(0.2)
@@ -258,7 +285,7 @@ def nyhetsboten(univers):
             svar = {n: {"score": 1, "kort": "kvartalsrapport på vei (falsk test)",
                         "nytt_notat": "falsk test: ny produkttest ventes", "folg_opp": "2027-01-20"} for n in har_nyheter}
         else:
-            svar = spor_ai(MODELL_NYHET, SYSTEM_NYHET, "\n\n".join(tekst), 1500)
+            svar = spor_nyheter(tekst)
         for t in bit:
             n = mb.AKSJER[t][0]
             if n in svar:
@@ -419,12 +446,17 @@ def advokaten(analyse, eier, data, nyheter):
     return ut
 
 
-def forvalteren(analyse, eier, marked=None, advokat=None):
+def forvalteren(analyse, eier, marked=None, advokat=None, naa_andel=None):
+    """naa_andel: {ticker: andel av porteføljen nå}, så forvalteren ser hvor mye vi har i hver aksje og i kontanter."""
     advokat = advokat or {}
+    andel_navn = {mb.AKSJER[t][0]: a for t, a in (naa_andel or {}).items()}
+    eier_tekst = ", ".join(f"{n} ({andel_navn[n]:.1%})" if n in andel_navn else n for n in eier)
+    if andel_navn:
+        eier_tekst += f". Kontanter: {1 - sum(andel_navn.values()):.1%}"
     kjop = {k: v for k, v in analyse.items() if v.get("anbefaling") in ("KJØP", "HOLD")}
     start = ("" if len(eier) >= 5 else f"VI EIER BARE {len(eier)} AKSJER: Regelen om maks 3 kjøp per dag gjelder IKKE i dag. "
              "Bygg opp porteføljen nå, med opptil 10 aksjer.\n")
-    tekst = (start + f"Vi eier nå: {', '.join(eier) or 'ingenting (bare kontanter)'}\n\n"
+    tekst = (start + f"Vi eier nå: {eier_tekst or 'ingenting (bare kontanter)'}\n\n"
              "Analytikerens KJØP/HOLD-liste:\n" +
              "\n".join(f"{k}: {v['anbefaling']} (sikkerhet {v.get('sikkerhet', '?')}) – "
                        f"{[x for x in mb.AKSJER.values() if x[0] == k][0][1:]} – {v.get('begrunnelse', '')}"
@@ -557,7 +589,8 @@ def rentefond(p, kurs, idag, behov=None):
     return renter
 
 
-def bytt(p, maal, kurs, navn, dato, grunner, logg):
+def bytt(p, maal, kurs, navn, dato, grunner, logg, hold=()):
+    """hold: aksjer vi eier der analytikeren sa HOLD. De kan selges ned, men aldri kjøpes mer av."""
     total = verdi(p, kurs) * 0.99  # 1 % buffer til kurtasje
     def handle(t, belop):
         kost = mb.handelskostnad(mb.AKSJER[t][1], belop)
@@ -590,6 +623,8 @@ def bytt(p, maal, kurs, navn, dato, grunner, logg):
             logg.append([dato, navn, mb.AKSJER[t][0], "KJØP" if belop > 0 else "VENTER", f"{andel:.0%}", grunner.get(t, "") + merk])
             if belop > 0:
                 handle(t, belop)
+        elif t in hold and diff > 0:
+            continue                                  # HOLD = behold det vi har, ikke kjøp mer
         elif abs(diff) > 0.25 * total * andel:
             belop, merk = kan_kjope(t, diff)
             if belop != 0:
@@ -654,6 +689,12 @@ def lagre_kvittering(dato, for_, etter, kurs, grunner):
     HANDLER.write_text(json.dumps(data[-90:], ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def hold_aksjer(ordre, team, antall):
+    """Aksjer teamet eier og som analytikeren sa HOLD på (står først i begrunnelsen, f.eks. «HOLD: Eier den …»)."""
+    grunner = ordre.get("grunner_" + team) or {}
+    return {t for t, g in grunner.items() if t in antall and str(g).startswith("HOLD:")}
+
+
 def fyll_ordre(st, datoer, apning_nok, logg):
     """Utfører ventende ordre til ÅPNINGSKURSEN første børsdag etter kursene møtet brukte.
     Returnerer datoen de ble utført, eller None hvis den børsdagen ikke har kommet ennå."""
@@ -673,7 +714,8 @@ def fyll_ordre(st, datoer, apning_nok, logg):
         if o.get(team) is not None:
             grunner = {t: g + " (utført til åpningskurs)" for t, g in (o.get("grunner_" + team) or {}).items()}
             for_ = dict(st[team]["antall"])
-            bytt(st[team], o[team], kurs_a, navn, datoer[k], grunner, logg)
+            hold = hold_aksjer(o, team, for_)
+            bytt(st[team], o[team], kurs_a, navn, datoer[k], grunner, logg, hold)
             if team == "ai":
                 try:
                     lagre_kvittering(datoer[k], for_, st[team]["antall"], kurs_a, grunner)
@@ -681,7 +723,7 @@ def fyll_ordre(st, datoer, apning_nok, logg):
                     print(f"(fikk ikke lagret dagens handler: {e})")
             v_t = verdi(st[team], kurs_a)
             st[team]["reservert"] = sum(max(0, a * v_t - st[team]["antall"].get(t, 0) * kurs_a.get(t, 0))
-                                        for t, a in o[team].items() if kurs_a.get(t)
+                                        for t, a in o[team].items() if kurs_a.get(t) and t not in hold
                                         and a * v_t - st[team]["antall"].get(t, 0) * kurs_a[t] > 0.25 * a * v_t)
     for t in st["ai"]["antall"]:                       # nye aksjer regnes fra kjøpskursen
         st.setdefault("forrige_kurs_ai", {}).setdefault(t, kurs_a.get(t))
@@ -786,10 +828,10 @@ def main():
             except Exception as e:
                 advokat = {}
                 referat.append(f"(djevelens advokat feilet: {e})")
-            plan = forvalteren(analyse, eier, marked, advokat)
-            fall = verdi(st["ai"], kurs) / st["ai"]["topp"] - 1
             v_naa = verdi(st["ai"], kurs)
             naa_andel = {t: n * kurs[t] / v_naa for t, n in st["ai"]["antall"].items() if kurs.get(t)}
+            plan = forvalteren(analyse, eier, marked, advokat, naa_andel)
+            fall = verdi(st["ai"], kurs) / st["ai"]["topp"] - 1
             godkjent, notater = risikosjefen(plan.get("portefolje", {}), univers, verden_over, fall, naa_andel)
             navn_til_t = {mb.AKSJER[t][0]: t for t in mb.AKSJER}
             grunner = {}
@@ -861,7 +903,9 @@ def main():
         for team in ("regel", "ai"):
             maal_t = ordre.get(team) or {}
             v_t = verdi(st[team], kurs)
-            behov = sum(max(0, a * v_t - st[team]["antall"].get(t, 0) * kurs.get(t, 0)) for t, a in maal_t.items())
+            hold = hold_aksjer(ordre, team, st[team]["antall"])
+            behov = sum(max(0, a * v_t - st[team]["antall"].get(t, 0) * kurs.get(t, 0))
+                        for t, a in maal_t.items() if t not in hold)
             rentefond(st[team], kurs, idag, behov)
         MOTEREFERAT.mkdir(exist_ok=True)
         (MOTEREFERAT / f"mote_{idag}.txt").write_text("\n".join(referat))
