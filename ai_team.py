@@ -61,6 +61,7 @@ PRIS_PER_MTOK = {               # dollar per million tokens (inn, ut) – satt l
 }
 MAKS_BYTTER_PER_DAG = 3         # risikosjefen: maks 3 salg og 3 nye kjøp per dag (stopper unødvendig handel)
 NODBREMS_FALL = -0.15
+HVILE_DAGER = 5                 # en aksje vi nettopp har handlet, får stå i ro i 5 børsdager
 KJOP_MARGIN = 0.15              # «kjøp under»-kurs: minst 15 % oppside til analytikernes snitt-kursmål
 ANBEFALING = {"strong_buy": "Sterkt kjøp", "buy": "Kjøp", "hold": "Hold", "underperform": "Svakere enn markedet",
               "sell": "Selg", "none": "–"}
@@ -446,13 +447,16 @@ def advokaten(analyse, eier, data, nyheter):
     return ut
 
 
-def forvalteren(analyse, eier, marked=None, advokat=None, naa_andel=None):
+def forvalteren(analyse, eier, marked=None, advokat=None, naa_andel=None, hvile=()):
     """naa_andel: {ticker: andel av porteføljen nå}, så forvalteren ser hvor mye vi har i hver aksje og i kontanter."""
     advokat = advokat or {}
     andel_navn = {mb.AKSJER[t][0]: a for t, a in (naa_andel or {}).items()}
     eier_tekst = ", ".join(f"{n} ({andel_navn[n]:.1%})" if n in andel_navn else n for n in eier)
     if andel_navn:
         eier_tekst += f". Kontanter: {1 - sum(andel_navn.values()):.1%}"
+    if hvile:
+        eier_tekst += (f"\n\nSTÅR I RO (handlet for under {HVILE_DAGER} børsdager siden, kan ikke kjøpes eller selges nå, "
+                       f"unntatt hvis analytikeren sier SELG): {', '.join(hvile)}")
     kjop = {k: v for k, v in analyse.items() if v.get("anbefaling") in ("KJØP", "HOLD")}
     start = ("" if len(eier) >= 5 else f"VI EIER BARE {len(eier)} AKSJER: Regelen om maks 3 kjøp per dag gjelder IKKE i dag. "
              "Bygg opp porteføljen nå, med opptil 10 aksjer.\n")
@@ -469,6 +473,35 @@ def forvalteren(analyse, eier, marked=None, advokat=None, naa_andel=None):
         beste = [k for k, v in kjop.items() if v["anbefaling"] == "KJØP"][:10]
         return {"portefolje": {k: 0.1 for k in beste}, "kontanter": 1 - 0.1 * len(beste), "kommentar": "falsk test"}
     return spor_ai(MODELL_SMART, SYSTEM_FORVALTER, tekst, 1500)
+
+
+def hvilende(datoer):
+    """{aksje: siste handelsdato} for aksjer AI-teamet har handlet de siste HVILE_DAGER børsdagene."""
+    sist = {}
+    if LOGG.exists():
+        with open(LOGG, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["team"] == "AI-teamet" and r["handling"] in ("KJØP", "SELG", "JUSTER"):
+                    sist[r["aksje"]] = max(r["dato"], sist.get(r["aksje"], ""))
+    # dagens børsdag er ikke med i datoer ennå, derfor + 1
+    return {n: d for n, d in sist.items() if sum(x > d for x in datoer) + 1 < HVILE_DAGER}
+
+
+def hold_ro(forslag, naa_andel, analyse, univers, hvile):
+    """Stopper for hyppig handel: aksjer i hvile beholdes med dagens andel, og kjøpes ikke tilbake.
+    Unntak: sier analytikeren SELG, eller har filteret kastet ut aksjen, kan den selges med en gang."""
+    ut, notater = dict(forslag), []
+    eier = {mb.AKSJER[t][0]: t for t in naa_andel}
+    for navn in hvile:
+        if navn in eier:
+            if eier[navn] not in univers or analyse.get(navn, {}).get("anbefaling") == "SELG":
+                continue
+            if not ut.get(navn):
+                notater.append(f"venter med å selge {navn}: handlet for under {HVILE_DAGER} børsdager siden")
+            ut[navn] = naa_andel[eier[navn]]
+        elif ut.pop(navn, None):
+            notater.append(f"venter med å kjøpe {navn} tilbake: handlet for under {HVILE_DAGER} børsdager siden")
+    return ut, notater
 
 
 def risikosjefen(forslag, univers, verden_over_snitt, fall_fra_topp, naa_andel=None):
@@ -596,7 +629,7 @@ def rentefond(p, kurs, idag, behov=None):
     return renter
 
 
-def bytt(p, maal, kurs, navn, dato, grunner, logg, hold=()):
+def bytt(p, maal, kurs, navn, dato, grunner, logg, hold=(), brems=False):
     """hold: aksjer vi eier der analytikeren sa HOLD. De kan selges ned, men aldri kjøpes mer av."""
     total = verdi(p, kurs) * 0.99  # 1 % buffer til kurtasje
     def handle(t, belop):
@@ -632,7 +665,7 @@ def bytt(p, maal, kurs, navn, dato, grunner, logg, hold=()):
                 handle(t, belop)
         elif t in hold and diff > 0:
             continue                                  # HOLD = behold det vi har, ikke kjøp mer
-        elif abs(diff) > 0.25 * total * andel:
+        elif mb.skal_justeres(diff, total * andel, total, brems):
             belop, merk = kan_kjope(t, diff)
             if belop != 0:
                 logg.append([dato, navn, mb.AKSJER[t][0], "JUSTER", f"{andel:.0%}", "andelen hadde endret seg mye" + merk])
@@ -722,7 +755,8 @@ def fyll_ordre(st, datoer, apning_nok, logg):
             grunner = {t: g + " (utført til åpningskurs)" for t, g in (o.get("grunner_" + team) or {}).items()}
             for_ = dict(st[team]["antall"])
             hold = hold_aksjer(o, team, for_)
-            bytt(st[team], o[team], kurs_a, navn, datoer[k], grunner, logg, hold)
+            bytt(st[team], o[team], kurs_a, navn, datoer[k], grunner, logg, hold,
+                 (o.get("brems") or {}).get(team, False))
             if team == "ai":
                 try:
                     lagre_kvittering(datoer[k], for_, st[team]["antall"], kurs_a, grunner)
@@ -731,7 +765,7 @@ def fyll_ordre(st, datoer, apning_nok, logg):
             v_t = verdi(st[team], kurs_a)
             st[team]["reservert"] = sum(max(0, a * v_t - st[team]["antall"].get(t, 0) * kurs_a.get(t, 0))
                                         for t, a in o[team].items() if kurs_a.get(t) and t not in hold
-                                        and a * v_t - st[team]["antall"].get(t, 0) * kurs_a[t] > 0.25 * a * v_t)
+                                        and mb.skal_justeres(a * v_t - st[team]["antall"].get(t, 0) * kurs_a[t], a * v_t, v_t))
     for t in st["ai"]["antall"]:                       # nye aksjer regnes fra kjøpskursen
         st.setdefault("forrige_kurs_ai", {}).setdefault(t, kurs_a.get(t))
     st["ordre"] = None
@@ -813,7 +847,7 @@ def main():
         ordre = {"besluttet": idag, "basert_paa": dato,
                  "regel": r_vekt,
                  "grunner_regel": {t: f"regel-score {r_analyse[t][0]:+.1f}" for t in r_valgt},
-                 "ai": None, "grunner_ai": {}}
+                 "ai": None, "grunner_ai": {}, "brems": {"regel": r_andel < 1, "ai": False}}
 
         # --- AI-teamet
         try:
@@ -837,9 +871,13 @@ def main():
                 referat.append(f"(djevelens advokat feilet: {e})")
             v_naa = verdi(st["ai"], kurs)
             naa_andel = {t: n * kurs[t] / v_naa for t, n in st["ai"]["antall"].items() if kurs.get(t)}
-            plan = forvalteren(analyse, eier, marked, advokat, naa_andel)
+            hvile = hvilende(datoer)
+            plan = forvalteren(analyse, eier, marked, advokat, naa_andel, hvile)
             fall = verdi(st["ai"], kurs) / st["ai"]["topp"] - 1
-            godkjent, notater = risikosjefen(plan.get("portefolje", {}), univers, verden_over, fall, naa_andel)
+            forslag, ro_notater = hold_ro(plan.get("portefolje") or {}, naa_andel, analyse, univers, hvile)
+            godkjent, notater = risikosjefen(forslag, univers, verden_over, fall, naa_andel)
+            notater = ro_notater + notater
+            ordre["brems"]["ai"] = not verden_over or fall <= NODBREMS_FALL
             navn_til_t = {mb.AKSJER[t][0]: t for t in mb.AKSJER}
             grunner = {}
             for t in godkjent:
@@ -1086,12 +1124,13 @@ def main():
                              "belop": b, "grunn": kort_grunn(g_ai.get(t, ""))})
         # justeringer av aksjer vi beholder (samme regler som i bytt)
         hold = hold_aksjer(st["ordre"], "ai", st["ai"]["antall"])
+        brems = (st["ordre"].get("brems") or {}).get("ai", False)
         for t, n in st["ai"]["antall"].items():
             if t not in o_ai or not kurs.get(t):
                 continue
             maal_b = o_ai[t] * v_ai * 0.99
             diff = maal_b - n * kurs[t]
-            if (t in hold and diff > 0) or abs(diff) <= 0.25 * maal_b:
+            if (t in hold and diff > 0) or not mb.skal_justeres(diff, maal_b, v_ai * 0.99, brems):
                 continue
             h = {"aksje": mb.AKSJER[t][0], "handling": "KJØP" if diff > 0 else "SELG", "type": "juster",
                  "antall": abs(diff) / kurs[t], "kurs": kurs[t], "belop": abs(diff),

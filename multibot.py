@@ -77,6 +77,17 @@ def rente_aar(dato_iso):
 
 # Volatilitetsvekting: aksjer som svinger mye får mindre andel
 MAKS_ANDEL, MIN_ANDEL = 0.10, 0.04
+MIN_JUSTER = 0.03                       # juster aldri en aksje vi eier for mindre enn 3 % av porteføljen (sparer kurtasje)
+
+
+def skal_justeres(diff, maal_belop, total, brems=False):
+    """Er forskjellen mellom ønsket og nåværende beløp stor nok til å handle?
+    Når bremsen er på (maks 50 % i aksjer), selges det uansett beløp, så risikoen faktisk går ned."""
+    minst = 0.25 * maal_belop
+    if not (brems and diff < 0):
+        minst = max(minst, MIN_JUSTER * total)
+    return abs(diff) > minst
+
 
 
 def vol_vekter(valgt, univers, maks=MAKS_ANDEL):

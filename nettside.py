@@ -27,8 +27,7 @@ INDEKSER = {   # punktene på jordkloden: nøkkel -> (kort navn, sted, lengdegra
     "europa": ("Europa 600", "Europa", 8.7, 50.1),
     "sp500": ("S&P 500", "USA", -74.0, 40.7),
     "nasdaq": ("Nasdaq 100", "USA, teknologi", -122.0, 37.4),
-    "acwi": ("MSCI ACWI", "Hele verden", None, None),
-    "klp": ("KLP AksjeGlobal", "Hele verden, fond", None, None),
+    "klp": ("KLP AksjeGlobal", "Hele verden", None, None),
 }
 
 
@@ -49,6 +48,16 @@ def _pen_risiko(notat):
     return "Risikosjefen sa stopp: " + grunn + "."
 
 
+def lag_uten_ai(ai, regel):
+    """Hjelper AI-en? Samme aksjer og faste regler, men ingen AI som velger."""
+    if not ai or not regel:
+        return ""
+    d = ai["verdi"] - regel["verdi"]
+    return (f"<p>AI-teamet er <b class={'opp' if d >= 0 else 'ned'}>{kr(abs(d))} kr {'foran' if d >= 0 else 'bak'}</b> et team som "
+            f"bare følger faste regler. Det viser om AI-en faktisk hjelper.</p>"
+            f"<p class=dim>AI-teamet: {_p(ai['total'])} · Uten AI: {_p(regel['total'])}</p>")
+
+
 def _enkel_handel(h, dag, saker, moter):
     """Én handel slik siden viser den: hva, hvor mye og hvorfor – kort og på vanlig norsk."""
     navn, sak, mote = h["aksje"], saker.get(h["aksje"], {}), moter.get(dag, {})
@@ -61,7 +70,11 @@ def _enkel_handel(h, dag, saker, moter):
         hvorfor = next((_pen_risiko(n) for n in mote.get("risikosjef") or [] if n.startswith(f"stoppet {navn}:")), "")
     if not hvorfor and sak.get("handling") == h["handling"]:
         hvorfor = (sak.get("hvorfor") or [""])[0]
-    return {"aksje": navn, "selskap": sak.get("selskap") or navn, "handling": h["handling"],
+    kost = h.get("kurtasje")
+    if kost is None and h.get("belop"):
+        marked = next((v[1] for v in mb.AKSJER.values() if v[0] == navn), None)
+        kost = mb.handelskostnad(marked, h["belop"]) if marked else None
+    return {"kostnad": kost, "aksje": navn, "selskap": sak.get("selskap") or navn, "handling": h["handling"],
             "alt": h["handling"] == "SELG" and h.get("type") != "juster",
             "antall": h.get("antall"), "belop": h.get("belop"), "hvorfor": hvorfor or h.get("grunn") or _kort(h.get("begrunnelse", ""))}
 
@@ -92,7 +105,7 @@ def lag(beholdning, kontanter, ai_kost_mnd, ai_kost_maks, handelskost, start, si
             return None
         return {"verdi": rad[-1], "total": rad[-1] / startkap - 1, "dag": rad[-1] / (rad[-2] if len(rad) > 1 else startkap) - 1}
     serier = []
-    for k, navn, sted, lon, lat in [("ai", "AI-teamet", "", None, None), ("regel", "Uten AI", "Samme regler, ingen AI", None, None)] + \
+    for k, navn, sted, lon, lat in [("ai", "AI-teamet", "", None, None)] + \
             [(k, *v) for k, v in INDEKSER.items()]:
         t = tall(k)
         if t:
@@ -113,6 +126,9 @@ def lag(beholdning, kontanter, ai_kost_mnd, ai_kost_maks, handelskost, start, si
                        "naa": naa, "maal": km.get("snitt"), "hjemmeside": info.get("hjemmeside"),
                        "datoer": d.get("datoer") or [], "kurs": d.get("kurs") or []})
 
+    idag = date.today().isoformat()
+    snart = sorted((a["rapport"], a["selskap"]) for a in aksjer if a["rapport"] and str(a["rapport"]) >= idag)[:4]
+
     # --- handlene: planen for i dag, og det som er gjort
     historikk = td._les(MAPPE / "ai_handler.json", [])
     gjort = {x["dato"]: x["handler"] for x in historikk}
@@ -122,7 +138,7 @@ def lag(beholdning, kontanter, ai_kost_mnd, ai_kost_maks, handelskost, start, si
     data = {
         "oppdatert": f"{datetime.now():%d.%m.%Y kl. %H.%M}", "start": _dato_lang(start), "startkapital": startkap,
         "sisteDag": _dato_lang(verdi[-1]["dato"]) if verdi else "", "datoer": [r["dato"] for r in verdi], "serier": serier,
-        "aksjer": aksjer, "kontanter": kontanter + sum((rente or {}).get(k, 0) or 0 for k in ("fond", "paa_vei")),
+        "aksjer": aksjer, "snart": [{"dato": d, "selskap": n} for d, n in snart], "kurtasje": handelskost, "kontanter": kontanter + sum((rente or {}).get(k, 0) or 0 for k in ("fond", "paa_vei")),
         "plan": [_enkel_handel(h, besluttet, saker, moter) for h in plan or []], "planDag": _dato_lang(besluttet) if besluttet else "",
         "gjort": [{"dag": _dato_lang(d), "handler": [_enkel_handel(h, d, saker, moter) for h in gjort[d]]}
                   for d in sorted(gjort, reverse=True) if gjort[d]][:25],
@@ -132,12 +148,12 @@ def lag(beholdning, kontanter, ai_kost_mnd, ai_kost_maks, handelskost, start, si
     kost = (f"<div class=boks><p>Kurtasje og valuta så langt: <b>{kr(handelskost)} kr</b></p>"
             f"<p>AI-kostnad denne måneden: <b>{ai_kost_mnd:.0f} av maks {ai_kost_maks:.0f} kr</b></p></div>")
     mer = "".join(f"<details class=fold><summary>{t}</summary><div class=foldinn>{h}</div></details>" for t, h in [
+        ("AI mot uten AI", lag_uten_ai(tall("ai"), tall("regel"))),
         ("Hvorfor gikk vi opp eller ned?", lag_laering(hvorfor, sjekk or [])),
         ("Møtene", lag_moter(moter_json, moter_txt)),
         ("Analytikernes kursmål", lag_kursmaal(kursmaal or [], kjop_margin)),
         ("Markedet nå", lag_marked(marked or {})),
         ("Notatbok og kalender", lag_notater(kalender or {})),
-        ("Test på gamle kurser", lag_backtest()),
         ("Kostnader", kost)] if h)
 
     def js(x):
@@ -211,31 +227,6 @@ def lag_laering(hvorfor, sjekk):
 For et salg er + bra: aksjen gikk dårligere enn indeksen etter at vi solgte. {treff}</p>
 <table><tr class=dim><td>Dato</td><td>Handel</td><td class=num>1 uke</td><td class=num>1 mnd</td><td>Grunnen da</td></tr>{tabell or "<tr><td colspan=5 class=dim>Ingen handler ennå.</td></tr>"}</table></details>
 </div>"""
-
-
-def lag_backtest():
-    import backtest
-    d = td._les(backtest.FIL, {})
-    if not d.get("rader"):
-        return ""
-    rader = "".join(
-        f"<tr><td><b>{_e(r['navn'])}</b></td><td class='num {'opp' if r['totalt'] >= 0 else 'ned'}'>{_p(r['totalt'])}</td>"
-        f"<td class=num>{_p(r['per_aar_snitt'])}</td><td class='num ned'>{_p(r['verste_fall'])}</td>"
-        + "".join(f"<td class='num {'opp' if v >= 0 else 'ned'}'>{_p(v)}</td>" for v in r["aar"].values()) + "</tr>"
-        for r in sorted(d["rader"], key=lambda r: -r["slutt"]))
-    aar = "".join(f"<td class=num>{a}</td>" for a in d["rader"][0]["aar"])
-    farger = ["#1f4fd8", "#9b59b6", "#e67e22", "#7f8c8d"]
-    sett = ",".join(f"{{label:{json.dumps(n, ensure_ascii=False)},data:{json.dumps(v)},borderColor:'{farger[k % 4]}',borderWidth:{2 if k < 2 else 1.3},pointRadius:0}}"
-                    for k, (n, v) in enumerate(d["graf"]["serier"].items()))
-    return f"""<h2>Test på gamle kurser</h2><p class=dim style='margin-top:-4px'>Regel-teamet (uten AI) kjørt med dagens regler fra {_e(d['fra'])} til {_e(d['til'])}, med kurtasje.
-Viser om strategien hadde holdt også i dårlige år som 2022, og om det hjelper å ha mindre i aksjer som svinger mye. AI-teamet kan ikke testes slik, fordi AI-en allerede vet hva som skjedde.</p>
-<div class=boks><div style="position:relative;height:260px"><canvas id="graf_bt"></canvas></div>
-<table style="margin-top:12px"><tr class=dim><td></td><td class=num>Totalt</td><td class=num>Per år</td><td class=num>Verste fall</td>{aar}</tr>{rader}</table>
-<p class=dim>Obs: aksjelista er laget i dag, så selskaper som gikk konkurs før er ikke med. Det gjør testen litt for snill. At noe gikk bra før, er ingen garanti.</p></div>
-<script>window.addEventListener('load',()=>{{if(!window.Chart)return;const f=getComputedStyle(document.body).color;
-new Chart(document.getElementById('graf_bt'),{{type:'line',data:{{labels:{json.dumps(d['graf']['datoer'])},datasets:[{sett}]}},
-options:{{maintainAspectRatio:false,interaction:{{mode:'index',intersect:false}},plugins:{{legend:{{labels:{{color:f}}}}}},
-scales:{{x:{{ticks:{{color:f,maxTicksLimit:6,maxRotation:0}}}},y:{{ticks:{{color:f}}}}}}}}}});}});</script>"""
 
 
 def lag_marked(m):

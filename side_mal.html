@@ -19,7 +19,7 @@ nav button{border:0;background:none;padding:9px 14px;border-radius:10px;font-wei
 nav button[aria-current=page]{background:var(--tekst);color:var(--bg)}
 nav .prikk{display:inline-block;min-width:19px;padding:0 5px;margin-left:6px;border-radius:10px;background:var(--gul);color:#10242b;font-size:12.5px;line-height:19px;text-align:center}
 @media(max-width:640px){nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--kort);border-top:1px solid var(--linje);padding:8px 10px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}
-nav button{flex:1;padding:11px 4px}}
+nav button{flex:1;padding:11px 4px;white-space:nowrap}nav .prikk{position:absolute;top:1px;right:4px;margin:0}}
 section[hidden]{display:none}
 .boks{background:var(--kort);border:1px solid var(--linje);border-radius:16px;padding:16px}
 /* Verden */
@@ -70,13 +70,13 @@ footer{margin-top:28px}
 <header><h1>Helland AI-team</h1><nav aria-label="Sider"></nav></header>
 
 <section id="verden">
-  <div class="topp"><div><div class="stor" id="sum"></div><p id="sumtekst"></p></div>
+  <div class="topp"><div><div class="stor" id="sum"></div><p id="sumtekst"></p><p id="mot"></p></div>
   <div class="velger" role="group" aria-label="Periode"><button data-p="total">Siden start</button><button data-p="dag">Siste dag</button></div></div>
   <div class="verden"><canvas id="globus" role="img" aria-label="Jordklode med indeksene. Tallene står også i lista."></canvas><div class="liste" id="liste"></div></div>
   <div class="boks"><div style="position:relative;height:250px"><canvas id="graf" role="img" aria-label="Graf over utviklingen i prosent"></canvas></div></div>
 </section>
 
-<section id="aksjer" hidden><h2>Aksjene teamet eier</h2><div class="fordeling" id="fordeling"></div><p class="dim" id="kontanter"></p><div class="rutenett" id="kortene"></div></section>
+<section id="aksjer" hidden><h2>Aksjene teamet eier</h2><div class="fordeling" id="fordeling"></div><p class="dim" id="kontanter"></p><div id="snart"></div><div class="rutenett" id="kortene"></div></section>
 <section id="handler" hidden><div id="plan"></div><div id="gjort"></div></section>
 <section id="mer" hidden><h2>Mer</h2><!--MER--></section>
 <footer class="dim">Lekepenger, ingen ekte handler. <span id="oppd"></span></footer>
@@ -110,11 +110,13 @@ function tegnListe(){
 }
 if(ai){$('#sum').textContent=kr(ai.verdi);
   $('#sumtekst').innerHTML=`<b class=${farge(ai.total)}>${pst(ai.total)}</b> siden start · <b class=${farge(ai.dag)}>${pst(ai.dag)}</b> ${esc(D.sisteDag)}`}
+const mot=['osebx','klp'].map(i=>D.serier.find(x=>x.id===i)).filter(Boolean);
+if(ai&&mot.length)$('#mot').innerHTML=mot.map(x=>{const d=ai.verdi-x.verdi;return `<b class="num ${farge(d)}">${kr(Math.abs(d))} ${d>=0?'foran':'bak'}</b> ${x.id==='klp'?'KLP':esc(x.navn)}`}).join(' · ');
 $('.velger').onclick=e=>{const b=e.target.closest('button');if(b){periode=b.dataset.p;tegnListe();tegn()}};
 $('#liste').onclick=e=>{const b=e.target.closest('button');if(b)velg(b.dataset.i)};
 function velg(id){valgt=valgt===id?null:id;const x=D.serier.find(s=>s.id===valgt);
   if(x&&x.lon!=null){maalLon=x.lon;maalLat=Math.min(x.lat,45);pause=performance.now()+6000}
-  if(x&&x.lon==null&&['acwi','klp'].includes(x.id)){ring=performance.now();pause=ring+2500}
+  if(x&&x.lon==null&&x.id==='klp'){ring=performance.now();pause=ring+2500}
   if(rolig&&maalLon!=null){lon=maalLon;lat=maalLat;maalLon=null}
   tegnListe();tegn()}
 
@@ -133,7 +135,7 @@ function tegn(){
   for(let i=0;i<LAND.length;i+=2){const [x,y,z]=proj(LAND[i],LAND[i+1],R,c);if(z>0){g.globalAlpha=.25+.7*z;const s=R*.0125*(.45+.55*z);g.beginPath();g.arc(x,y,s,0,7);g.fill()}}
   g.globalAlpha=1;
   const t=(performance.now()-ring)/1000;
-  if(t<1.6||['acwi','klp'].includes(valgt)){g.strokeStyle=css('--gul');g.lineWidth=3;g.beginPath();g.arc(c,c,R+6,-Math.PI/2,-Math.PI/2+Math.PI*2*(rolig?1:Math.min(1,t/1.2)));g.stroke()}
+  if(t<1.6||valgt==='klp'){g.strokeStyle=css('--gul');g.lineWidth=3;g.beginPath();g.arc(c,c,R+6,-Math.PI/2,-Math.PI/2+Math.PI*2*(rolig?1:Math.min(1,t/1.2)));g.stroke()}
   treff=[];const fs=Math.max(12.5,Math.min(14.5,W*.036)),bokser=[];
   for(const x of D.serier){if(x.lon==null)continue;const [px,py,z]=proj(x.lon,x.lat,R,c);if(z<.04)continue;
     const v=x[periode],f=v>=0?'#6fe3b6':'#ff9a8c';
@@ -179,6 +181,7 @@ const forste=s=>(s.match(/^.*?[a-zæøå0-9)]\.(?=\s|$)/)||[s])[0];
 const sum=D.aksjer.reduce((s,a)=>s+a.verdi,0)+D.kontanter;
 $('#fordeling').innerHTML=D.aksjer.map(a=>`<i style="flex:${a.verdi}" title="${esc(a.selskap)}"></i>`).join('')+`<i class=kontant style="flex:${D.kontanter}" title="Kontanter"></i>`;
 $('#kontanter').textContent=`${D.aksjer.length} aksjer for ${kr(sum-D.kontanter)}. ${kr(D.kontanter)} (${Math.round(D.kontanter/sum*100)} %) står som kontanter.`;
+if(D.snart.length)$('#snart').innerHTML=`<div class="boks" style="margin-top:14px"><b>Kommer snart</b>${D.snart.map(s=>`<div class=enlinje><span>${esc(s.selskap)} legger fram tall</span><b class=num>${kortDato(s.dato)}</b></div>`).join('')}<p class=dim style="margin-top:8px">Kursen kan hoppe mye disse dagene.</p></div>`;
 $('#kortene').innerHTML=D.aksjer.map(a=>`<button class="boks aksje" data-a="${esc(a.navn)}"><h3>${esc(a.selskap)}</h3><p>${esc(forste(a.om))}</p>${strek(a)}
   <div class="linje bunn"><span class=num><b>${kr(a.verdi)}</b> <span class=dim>${Math.round(a.andel*100)} %</span></span>${a.tjent==null?'':`<b class="num ${farge(a.tjent)}">${fkr(a.tjent)}</b>`}</div></button>`).join('')||'<p>Bare kontanter akkurat nå.</p>';
 $('#kortene').onclick=e=>{const b=e.target.closest('[data-a]');if(b)vis(b.dataset.a)};
@@ -197,10 +200,11 @@ P.onclick=e=>{if(e.target===P||e.target.closest('.lukk'))P.close()};
 /* ---------- handler ---------- */
 const mye=(h,ca)=>{const b=h.belop?(ca?'ca. ':'')+kr(h.belop):'',s=stk(h.antall);return (h.alt?'Alt':'')+(h.alt&&b?': ':'')+b+(s?` <span class=dim>(${s})</span>`:'')};
 const ordre=(h,ca)=>`<div class="boks ordre"><span class="verb ${h.handling==='SELG'?'selg':''}">${h.handling==='SELG'?'Selg':'Kjøp'}</span><h3>${esc(h.selskap)}</h3><div class="mye num">${mye(h,ca)}</div><p class=hv>${esc(h.hvorfor)}</p></div>`;
-$('#plan').innerHTML=D.plan.length?`<h2>Dette skal gjøres i dag</h2><p class=dim>Bestemt i møtet ${esc(D.planDag)}. Skjer til åpningskurs.</p>${D.plan.map(h=>ordre(h,true)).join('')}`
+const kost=(hs,ca)=>{const k=hs.reduce((s,h)=>s+(h.kostnad||0),0);return k?`<p class=dim style="margin-top:10px">${ca?'Koster ca.':'Kostet'} <b>${kr(k)}</b> i kurtasje og valuta. ${kr(D.kurtasje)} siden start.</p>`:''};
+$('#plan').innerHTML=D.plan.length?`<h2>Dette skal gjøres i dag</h2><p class=dim>Bestemt i møtet ${esc(D.planDag)}. Skjer til åpningskurs.</p>${D.plan.map(h=>ordre(h,true)).join('')}${kost(D.plan,true)}`
   :`<h2>Dette skal gjøres nå</h2><div class="boks ingen"><b>Ingenting.</b><p class=dim>Teamet møtes hver ukedag rundt 06.20. Da kommer nye kjøp og salg her.</p></div>`;
 const [sist,...eldre]=D.gjort;
-$('#gjort').innerHTML=(sist?`<h2 class=under>Sist gjort</h2><p class=dim>${esc(sist.dag)}</p>${sist.handler.map(h=>ordre(h)).join('')}`:'')+
+$('#gjort').innerHTML=(sist?`<h2 class=under>Sist gjort</h2><p class=dim>${esc(sist.dag)}</p>${sist.handler.map(h=>ordre(h)).join('')}${kost(sist.handler)}`:'')+
   (eldre.length?`<details class=fold style="margin-top:16px"><summary>Tidligere handler</summary><div class=foldinn>${eldre.map(d=>`<div class=dag><h3>${esc(d.dag)}</h3>${d.handler.map(h=>`<div class=enlinje><span>${h.handling==='SELG'?'Solgte':'Kjøpte'} <b>${esc(h.selskap)}</b></span><span class=num>${mye(h)}</span></div>`).join('')}</div>`).join('')}</div></details>`:'');
 
 $('#oppd').textContent='Oppdatert '+D.oppdatert+'.';

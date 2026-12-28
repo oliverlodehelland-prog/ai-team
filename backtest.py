@@ -42,7 +42,7 @@ class Port:
         if abs(self.antall[t] * pris) < 1:
             del self.antall[t]
 
-    def bytt(self, i, maal, kurs):
+    def bytt(self, i, maal, kurs, brems=False):
         # pengene på rentekontoen kan brukes samme dag
         self.kontanter += self.rentefond
         self.rentefond = 0.0
@@ -55,7 +55,7 @@ class Port:
                 continue
             naa = self.antall.get(t, 0) * kurs[t][i]
             diff = total * andel - naa
-            if t not in self.antall or abs(diff) > 0.25 * total * andel:
+            if t not in self.antall or mb.skal_justeres(diff, total * andel, total, brems):
                 self.handle(t, diff, kurs[t][i])
 
     def rente(self, i, kurs, dato, dager):
@@ -117,7 +117,7 @@ def kjor(datoer, serier, kurs_nok, oms_nok, osebx, verden_nok, verden_usd, apnin
             if set(vekt) != set(p.antall) or any(abs(p.antall.get(t, 0) * (apning_nok[t][i] or 0) -
                                                    vekt[t] * p.verdi(i, apning_nok)) > 0.25 * vekt[t] * p.verdi(i, apning_nok)
                                                for t in vekt):
-                p.bytt(i, vekt, apning_nok)
+                p.bytt(i, vekt, apning_nok, andel < 1)
             p.rente(i, kurs_nok, datoer[i], dager)
             p.verdier.append(p.verdi(i, kurs_nok))
     d = datoer[s_i:]
