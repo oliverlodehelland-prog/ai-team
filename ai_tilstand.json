@@ -4,20 +4,21 @@
  "klp_start": 1921.7761537020415,
  "siste_mote": "2026-12-28",
  "ai": {
-  "kontanter": 140533.6007638892,
+  "kontanter": 121465.97214543953,
   "antall": {
-   "MRK": 14.928940251005466,
    "SUBC.OL": 51.07411655336962,
    "HAUTO.OL": 122.72020429158613,
    "DNB.OL": 59.78939327387539,
    "ABBV": 7.805180981550747,
    "XOM": 13.08947039700468,
    "WAWI.OL": 118.88048778292494,
-   "KO": 20.17129689007011
+   "KO": 20.17129689007011,
+   "JNJ": 9.392391479894407,
+   "TXN": 5.16083240558887
   },
-  "topp": 304110.67637112644,
-  "kostnader": 1551.213109317985,
-  "handler": 13,
+  "topp": 305111.4621686572,
+  "kostnader": 2015.3323075180733,
+  "handler": 16,
   "rentefond": 0.0,
   "rentefond_ut": [],
   "rente_dato": "2026-12-16",
@@ -25,89 +26,40 @@
   "reservert": 0
  },
  "regel": {
-  "kontanter": 150374.58000000007,
+  "kontanter": 3629.778151939665,
   "antall": {
-   "SUBC.OL": 39.32732987278874,
-   "DOFG.OL": 106.22317364687125,
-   "HAUTO.OL": 92.4082158183416,
-   "WAWI.OL": 89.94548425812435,
-   "MRK": 10.682840763964254,
-   "KO": 15.813878241577854,
-   "STB.OL": 74.84879262520552,
-   "DNB.OL": 46.62480376766091,
-   "JNJ": 5.680952726845661,
-   "V": 3.4397070314664777
+   "SUBC.OL": 74.40820816956368,
+   "DOFG.OL": 200.0776016809649,
+   "HAUTO.OL": 169.5360633004702,
+   "WAWI.OL": 175.27266282103466,
+   "MRK": 21.783043256423603,
+   "KO": 31.97941089977679,
+   "STB.OL": 144.09435260767754,
+   "DNB.OL": 93.6906092974024,
+   "JNJ": 11.686095840884313,
+   "V": 6.753006764826392
   },
-  "topp": 302859.13672555564,
-  "kostnader": 1125.4199999999998,
-  "handler": 10,
+  "topp": 304137.8309343163,
+  "kostnader": 2249.994913105281,
+  "handler": 20,
   "rentefond": 0.0,
   "rentefond_ut": [],
   "rente_dato": "2026-12-16",
   "renter": 0.0,
   "reservert": 0
  },
- "ordre": {
-  "besluttet": "2026-12-28",
-  "basert_paa": "2026-12-24",
-  "regel": {
-   "DOFG.OL": 0.1,
-   "KO": 0.1,
-   "WAWI.OL": 0.1,
-   "SUBC.OL": 0.1,
-   "HAUTO.OL": 0.09423816312247259,
-   "JNJ": 0.1,
-   "DNB.OL": 0.1,
-   "MRK": 0.1,
-   "STB.OL": 0.1,
-   "V": 0.1
-  },
-  "grunner_regel": {
-   "DOFG.OL": "regel-score +3.8",
-   "KO": "regel-score +3.6",
-   "WAWI.OL": "regel-score +3.6",
-   "SUBC.OL": "regel-score +3.5",
-   "HAUTO.OL": "regel-score +3.3",
-   "JNJ": "regel-score +3.0",
-   "DNB.OL": "regel-score +2.5",
-   "MRK": "regel-score +2.5",
-   "STB.OL": "regel-score +2.0",
-   "V": "regel-score +1.7"
-  },
-  "ai": {
-   "JNJ": 0.08,
-   "ABBV": 0.075,
-   "XOM": 0.069,
-   "SUBC.OL": 0.068,
-   "HAUTO.OL": 0.067,
-   "WAWI.OL": 0.067,
-   "DNB.OL": 0.063,
-   "KO": 0.062,
-   "TXN": 0.05
-  },
-  "grunner_ai": {
-   "JNJ": "KJ\u00d8P: Momentum +2,8, risiko +3,6, over 200d, ingen innsidesalg og stabil defensiv profil. Neste \u00e5rs P/E 23. | nyheter: Mest utbytte-omtale og generell st\u00f8y. Positivt at dividenden har \u00f8kt 64 \u00e5r p\u00e5 rad, men ingen ny konkret hendelse.",
-   "ABBV": "HOLD: Eier. Momentum +2,3, neste \u00e5rs P/E 18, FDA-avgj\u00f8relse venter og ex-dato om 18 dager. Behold. | nyheter: Aksjen er opp 28 % i 2026, med 24 kj\u00f8p mot 1 salg. FDA-ny innsending kan gi verdistigning.",
-   "XOM": "HOLD: Eier. Momentum +3,1, lav gjeld og P/E 16, men oljen faller (-16% p\u00e5 3 mnd). Behold. | nyheter: Papua LNG-godkjenning er positivt for langsiktig gassvekst. Lav gjeld gir ogs\u00e5 st\u00f8tte.",
-   "SUBC.OL": "HOLD: Eier. Momentum +5, risiko -0,1, P/E 17. Fart\u00f8ysalg uten effekt. Behold. | nyheter: Planlagt salg av Seven Borealis er en vanlig fart\u00f8ysavhending, uten tydelig effekt p\u00e5 resultatet.",
-   "HAUTO.OL": "HOLD: Eier. Momentum +5, P/E 9 og utbytte 9,2%. Ingen nyheter; behold. | nyheter: ingen nyheter siste uke",
-   "WAWI.OL": "HOLD: Eier. Momentum +5, risiko +0,3, utbytte 5,1%, neste \u00e5rs P/E 9. Behold. | nyheter: ingen nyheter siste uke",
-   "DNB.OL": "HOLD: Eier allerede. Momentum +1,4, risiko +5, P/E 12 og utbytte 5,6%. Stabil, behold. | nyheter: ingen nyheter siste uke",
-   "KO": "HOLD: Eier. Momentum +3,3, risiko +4,5, men innsidesalg 6 og P/E 28. Behold. | nyheter: Overskriftene er i hovedsak utbytte- og anbefalingsstoff uten ny konkret hendelse. Utbytteavkastningen er lav, noe som er en valuasjonsfaktor.",
-   "TXN": "KJ\u00d8P: Momentum +4,3, nyheter +3, salg +28%, JPMorgan-favoritt. Risiko -4,5 og P/E 38 trekker ned, men trend sterk. | nyheter: Salget \u00f8kte 28%, og JPMorgan har tatt TXN med som topp halvlederaksje for 2027. Usikkerhet om om inntjeningen er p\u00e5 topp.",
-   "MRK": "HOLD: Eier. Momentum +2,9, utbytteheving og FDA-potensial, men l\u00e6rdom: positive nyheter kan v\u00e6re priset inn. Behold."
-  }
- },
+ "ordre": null,
  "forrige_kurs_ai": {
-  "MRK": 1380.9099576612061,
-  "SUBC.OL": 402.3999938964844,
-  "HAUTO.OL": 166.8000030517578,
-  "DNB.OL": 319.3999938964844,
-  "ABBV": 2909.9946945987176,
-  "XOM": 1592.7303968308843,
-  "WAWI.OL": 171.6999969482422,
-  "KO": 935.4904128243652
+  "SUBC.OL": 405.0,
+  "HAUTO.OL": 171.3000030517578,
+  "DNB.OL": 318.8999938964844,
+  "ABBV": 2913.4985780224088,
+  "XOM": 1603.7606712398701,
+  "WAWI.OL": 175.0,
+  "KO": 942.5820570367796,
+  "JNJ": 2574.860757651506,
+  "TXN": 2933.1730753494194
  },
- "forrige_kostnader_ai": 1551.213109317985,
- "siste_utfort": "2026-12-22"
+ "forrige_kostnader_ai": 2015.3323075180733,
+ "siste_utfort": "2026-12-28"
 }

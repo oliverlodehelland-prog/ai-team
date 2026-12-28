@@ -48,5 +48,40 @@
     "grunn": "økte andelen"
    }
   ]
+ },
+ {
+  "dato": "2026-12-28",
+  "handler": [
+   {
+    "aksje": "JNJ",
+    "handling": "KJØP",
+    "type": "ny",
+    "antall": 9.39,
+    "kurs": 2564.73,
+    "belop": 24089,
+    "kurtasje": 166,
+    "grunn": "Momentum +2,8, risiko +3,6, over 200d, ingen innsidesalg og stabil defensiv profil"
+   },
+   {
+    "aksje": "MRK",
+    "handling": "SELG",
+    "type": "alt",
+    "antall": 14.93,
+    "kurs": 1375.92,
+    "belop": 20541,
+    "kurtasje": 157,
+    "grunn": "HOLD: Eier"
+   },
+   {
+    "aksje": "TXN",
+    "handling": "KJØP",
+    "type": "ny",
+    "antall": 5.16,
+    "kurs": 2917.27,
+    "belop": 15056,
+    "kurtasje": 141,
+    "grunn": "Momentum +4,3, nyheter +3, salg +28%, JPMorgan-favoritt"
+   }
+  ]
  }
 ]

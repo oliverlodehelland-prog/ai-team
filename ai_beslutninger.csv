@@ -33,3 +33,16 @@ dato,team,aksje,handling,andel,begrunnelse
 2026-12-25,AI-teamet,-,RISIKOSJEF,,kuttet HAUTO fra 10% til 9% (svinger mye)
 2026-12-25,AI-teamet,-,RISIKOSJEF,,stoppet DOFG: allerede 2 aksjer i Energi
 2026-12-28,AI-teamet,-,RISIKOSJEF,,stoppet MRK: allerede 2 aksjer i Helse
+2026-12-28,Regel-teamet,DOFG,JUSTER,10%,andelen hadde endret seg mye
+2026-12-28,Regel-teamet,KO,JUSTER,10%,andelen hadde endret seg mye
+2026-12-28,Regel-teamet,WAWI,JUSTER,10%,andelen hadde endret seg mye
+2026-12-28,Regel-teamet,SUBC,JUSTER,10%,andelen hadde endret seg mye
+2026-12-28,Regel-teamet,JNJ,JUSTER,10%,andelen hadde endret seg mye
+2026-12-28,Regel-teamet,DNB,JUSTER,10%,andelen hadde endret seg mye
+2026-12-28,Regel-teamet,MRK,JUSTER,10%,andelen hadde endret seg mye
+2026-12-28,Regel-teamet,STB,JUSTER,10%,andelen hadde endret seg mye
+2026-12-28,Regel-teamet,V,JUSTER,10%,andelen hadde endret seg mye
+2026-12-28,Regel-teamet,HAUTO,JUSTER,9%,andelen hadde endret seg mye
+2026-12-28,AI-teamet,MRK,SELG,,"HOLD: Eier. Momentum +2,9, utbytteheving og FDA-potensial, men lærdom: positive nyheter kan være priset inn. Behold. (utført til åpningskurs)"
+2026-12-28,AI-teamet,JNJ,KJØP,8%,"KJØP: Momentum +2,8, risiko +3,6, over 200d, ingen innsidesalg og stabil defensiv profil. Neste års P/E 23. | nyheter: Mest utbytte-omtale og generell støy. Positivt at dividenden har økt 64 år på rad, men ingen ny konkret hendelse. (utført til åpningskurs)"
+2026-12-28,AI-teamet,TXN,KJØP,5%,"KJØP: Momentum +4,3, nyheter +3, salg +28%, JPMorgan-favoritt. Risiko -4,5 og P/E 38 trekker ned, men trend sterk. | nyheter: Salget økte 28%, og JPMorgan har tatt TXN med som topp halvlederaksje for 2027. Usikkerhet om om inntjeningen er på topp. (utført til åpningskurs)"
