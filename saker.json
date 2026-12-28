@@ -1,46 +1,50 @@
 {
  "MRK": {
-  "kort": "Teamet kjøpte Merck for 10 prosent av porteføljen. Hovedgrunnen er sterk kursoppgang siden i fjor og flere positive nyheter om nye legemidler.",
-  "om": "Merck er et stort amerikansk helseselskap som lager medisiner og vaksiner for mennesker og dyr. Selskapet har rundt 73 000 ansatte.",
+  "kort": "Teamet har besluttet å selge Merck (MRK). Analytikeren anbefalte likevel å beholde aksjen, og det er uenighet i teamet.",
+  "om": "Merck er et stort helseselskap som lager legemidler, vaksiner og produkter til dyr. Kreftmedisinen Keytruda står for en stor del av inntektene.",
   "skjedd": [
-   "Aksjen har steget 44,5 prosent siste år, men falt 2,1 prosent siste uke.",
-   "EU har gitt positiv anbefaling til kolesterolmedisinen Lipfendra.",
-   "FDA og EMA har tatt imot søknad om en HIV-behandling sammen med Gilead.",
-   "Positive fase III-data for en melanomvaksine ga kursløft."
+   "Aksjen har steget rundt 34 prosent siste år, men falt litt siste uke.",
+   "Utbyttet er hevet, og Jefferies har økt kursmålet til 181 dollar.",
+   "Patentet på Keytruda utløper i 2028, noe som er en kjent risiko.",
+   "Analytikeren nevner mulig FDA-godkjenning av en persontilpasset kreftbehandling, men uten dato."
   ],
   "diskusjon": [
    {
     "bot": "Prisboten",
-    "sier": "Jeg ser sterk oppgang på 47 prosent det siste året. Kursen ligger over 200-dagers snittet, og det liker jeg."
+    "sier": "Jeg ser at aksjen har god fart oppover, med ca. 32 prosent siste år utenom siste måned. Den ligger over snittet de siste 200 dagene."
    },
    {
     "bot": "Risikoboten",
-    "sier": "Jeg scorer 1,4, så aksjen faller ganske mye på dårlige dager. Det er en forsiktig advarsel fra meg."
+    "sier": "Jeg gir Merck en lav score på 1,4, så aksjen faller ganske mye på dårlige dager. Det taler for forsiktighet."
    },
    {
     "bot": "Nyhetsboten",
-    "sier": "Jeg gir 3,0. Nyhetene er stort sett positive, med EU-godkjenning og gode studiedata."
+    "sier": "Jeg ser flere positive nyheter, som utbyttehevingen og nytt kursmål. Samtidig er patentutløpet i 2028 en stor bekymring."
+   },
+   {
+    "bot": "Analytikeren",
+    "sier": "Jeg anbefaler å beholde aksjen. Positive nyheter kan allerede være priset inn i kursen, så jeg ser ikke grunn til å selge nå."
    }
   ],
   "hvorfor": [
-   "Analytikerne er stort sett positive: 19 av 26 mener kjøp eller sterkt kjøp.",
-   "Kursen ligger under analytikernes snittmålkurs på 161 dollar, så det kan være rom for oppgang.",
-   "Selskapet har flere nye legemidler og godkjenninger på gang."
+   "Aksjen har steget mye siste år, og gevinsten kan være verdt å ta hjem.",
+   "Patentutløpet i 2028 kan gjøre fremtidig vekst vanskeligere.",
+   "Analytikeren mener positive nyheter kan være priset inn allerede."
   ],
   "risiko": [
-   "Aksjen er 4 prosent under sin 52-ukers topp, og har falt litt de siste månedene.",
-   "9 analytikere anbefaler å beholde aksjen, og ingen anbefaler å selge.",
-   "Risikoboten scorer aksjen lavt, så kursen kan falle kraftig på dårlige dager."
+   "Hvis salget var feil, kan aksjen fortsette å stige mot kursmål.",
+   "Analytikerens snittmål er 161 dollar, så aksjen kan ha mer å gi.",
+   "Handelskostnaden er 183 kroner, som spiser litt av gevinsten."
   ],
   "kommende": [
-   "Siste utbytte: ex-dato 15. desember 2026, utbetaling 8. januar 2027.",
-   "Neste regnskap (rapport): 2. februar 2027.",
-   "Følg med på om EU og FDA godkjenner nye legemidler, og på videre studiedata."
+   "Utbytte ex-dato 15. desember 2026, utbytte utbetales 8. januar 2027.",
+   "Kvartalsrapport 2. februar 2027.",
+   "Følg med på FDA-beslutninger og nyheter om Keytruda-patentet."
   ],
   "aksje": "MRK",
-  "dato": "2026-12-14",
-  "handling": "KJØP",
-  "andel": "10%",
+  "dato": "2026-12-24",
+  "handling": "SELG",
+  "andel": "",
   "marked": "USA",
   "bransje": "Helse",
   "selskap": "Merck & Co., Inc.",
@@ -48,21 +52,22 @@
   "rapport": "2027-02-02",
   "utbytte_ex": "2026-12-15",
   "kurs": {
-   "uke": "-2.1%",
-   "maaned": "-1.6%",
-   "tre_mnd": "+1.8%",
-   "aar": "+44.5%",
-   "fra_topp": "-4.0%",
+   "uke": "-1.3%",
+   "maaned": "+1.1%",
+   "tre_mnd": "-2.0%",
+   "aar": "+33.7%",
+   "fra_topp": "-4.1%",
    "store_dager": [
-    "2026-12-10: -2.1%"
+    "2026-12-17: +3.2%",
+    "2026-12-18: -2.6%"
    ]
   },
   "score": {
-   "pris": 3.6,
+   "pris": 2.9,
    "risiko": 1.4,
-   "nyheter": 3.0,
-   "analytiker": null,
-   "sikkerhet": null
+   "nyheter": 2.0,
+   "analytiker": "HOLD",
+   "sikkerhet": 3
   }
  },
  "SUBC": {
@@ -532,6 +537,144 @@
    "pris": 2.4,
    "risiko": 4.5,
    "nyheter": 0,
+   "analytiker": "KJØP",
+   "sikkerhet": 3
+  }
+ },
+ "JNJ": {
+  "kort": "Teamet kjøpte Johnson & Johnson (JNJ) med 8 prosent av porteføljen. Hovedgrunnen er en stabil, defensiv helseaksje med sterkt utbyttehistorikk.",
+  "om": "Johnson & Johnson lager legemidler og medisinsk utstyr, blant annet til kirurgi, ortopedi og kontaktlinser. Selskapet ble grunnlagt i 1886.",
+  "skjedd": [
+   "Aksjen har steget rundt 25 prosent siste år, men falt 4,5 prosent siste måned.",
+   "Utbyttet har økt 64 år på rad, og et nytt år med økning ventes i 2027.",
+   "Det har ikke kommet noen ny konkret hendelse nylig, ifølge nyhetsboten.",
+   "Aksjen ligger 5,7 prosent under sin høyeste kurs."
+  ],
+  "diskusjon": [
+   {
+    "bot": "Prisboten",
+    "sier": "Jeg ser en sterk trend, med ca. 31 prosent oppgang siste år utenom siste måned. Aksjen ligger over 200-dagers snittet."
+   },
+   {
+    "bot": "Risikoboten",
+    "sier": "Jeg gir JNJ en høy score på 3,6, så den faller lite på dårlige dager. Dette er en trygg og stabil aksje."
+   },
+   {
+    "bot": "Nyhetsboten",
+    "sier": "Jeg ser lite konkret nytt. Utbyttehistorikken er positiv, men det finnes ingen ny stor hendelse å trekke frem."
+   },
+   {
+    "bot": "Analytikeren",
+    "sier": "Jeg anbefaler kjøp med sikkerhet 3 av 5. Ingen innsidere har solgt, og selskapet har en stabil defensiv profil."
+   }
+  ],
+  "hvorfor": [
+   "Høy risikoscore betyr at aksjen faller lite når markedet er urolig.",
+   "Analytikerne har et snittmål på 285,76 dollar, over dagens kurs på 257,76.",
+   "Ingen innsidere har solgt aksjer, og aksjen ligger over 200-dagers snittet."
+  ],
+  "risiko": [
+   "Aksjen har falt 4,5 prosent siste måned, og kan falle videre.",
+   "P/E på 23 neste år betyr at aksjen ikke er billig.",
+   "Et generelt børsfall kan ramme også helseaksjer som JNJ."
+  ],
+  "kommende": [
+   "Utbytte ex-dato 24. november 2026, utbytte utbetales 8. desember 2026.",
+   "Kvartalsrapport 26. januar 2027.",
+   "Følg med på nye data om blodkreftbehandling, da dette ble nevnt i nyhetene."
+  ],
+  "aksje": "JNJ",
+  "dato": "2026-12-24",
+  "handling": "KJØP",
+  "andel": "8%",
+  "marked": "USA",
+  "bransje": "Helse",
+  "selskap": "Johnson & Johnson",
+  "hjemmeside": "https://www.jnj.com",
+  "rapport": "2027-01-26",
+  "utbytte_ex": "2026-11-24",
+  "kurs": {
+   "uke": "-0.1%",
+   "maaned": "-4.5%",
+   "tre_mnd": "-0.7%",
+   "aar": "+24.6%",
+   "fra_topp": "-5.7%",
+   "store_dager": []
+  },
+  "score": {
+   "pris": 2.8,
+   "risiko": 3.6,
+   "nyheter": 1.0,
+   "analytiker": "KJØP",
+   "sikkerhet": 3
+  }
+ },
+ "TXN": {
+  "kort": "Teamet kjøpte 5 % av porteføljen i Texas Instruments til 293,69 USD. Hovedgrunnen er sterk kursutvikling og gode nyheter, selv om høy pris og risiko trekker ned.",
+  "om": "Texas Instruments lager halvlederbrikker til elektronikkprodusenter, blant annet til biler, industri og personlig elektronikk. Selskapet har over 33 000 ansatte.",
+  "skjedd": [
+   "Aksjen er opp 64,7 % siste år og 10,3 % siste måned.",
+   "Salget økte 28 %, og JPMorgan har tatt med aksjen som topp halvlederaksje for 2027.",
+   "Aksjen ligger 8,4 % under sin høyeste kurs, og falt 1 % siste uke.",
+   "Aksjen steg 5,8 % 16. desember og 7 % 17. desember 2026."
+  ],
+  "diskusjon": [
+   {
+    "bot": "Prisboten",
+    "sier": "Jeg ser en sterk trend: aksjen er opp 49 % siste år, utenom siste måned, og ligger over 200-dagers snittet."
+   },
+   {
+    "bot": "Risikoboten",
+    "sier": "Jeg er skeptisk. Aksjen faller mer enn gjennomsnittet på dårlige dager, så den kan svinge kraftig i uro."
+   },
+   {
+    "bot": "Nyhetsboten",
+    "sier": "Nyhetene er stort sett positive, med 28 % salgsvekst og JPMorgan-omtale. Jeg er usikker på om inntjeningen er på topp."
+   },
+   {
+    "bot": "Analytikeren",
+    "sier": "Jeg anbefaler kjøp med sikkerhet 3 av 5. Trenden er sterk, men P/E på 38 er høy og trekker ned."
+   }
+  ],
+  "hvorfor": [
+   "Aksjen har steget mye og ligger over 200-dagers snittet, et tegn på sterk trend.",
+   "Salget økte 28 %, og analytikere har 21 kjøp og 2 sterkt kjøp mot 1 selg.",
+   "Snittkursmålet på 341,55 USD ligger over dagens kurs på 293,69 USD."
+  ],
+  "risiko": [
+   "Aksjen er dyr, med P/E på 38, som betyr at prisen er høy i forhold til overskuddet.",
+   "Det er usikkerhet om inntjeningen er på topp, og salget kan avta.",
+   "Aksjen kan falle kraftig på dårlige børsdager."
+  ],
+  "kommende": [
+   "Utbytte: ex-dato 30. oktober 2026 og utbetaling 10. november 2026.",
+   "Regnskapsrapport: 26. januar 2027. Følg med på om salg og inntjening holder nivået."
+  ],
+  "aksje": "TXN",
+  "dato": "2026-12-24",
+  "handling": "KJØP",
+  "andel": "5%",
+  "marked": "USA",
+  "bransje": "Teknologi",
+  "selskap": "Texas Instruments Incorporated",
+  "hjemmeside": "https://www.ti.com",
+  "rapport": "2027-01-26",
+  "utbytte_ex": "2026-10-30",
+  "kurs": {
+   "uke": "-1.0%",
+   "maaned": "+10.3%",
+   "tre_mnd": "+10.6%",
+   "aar": "+64.7%",
+   "fra_topp": "-8.4%",
+   "store_dager": [
+    "2026-12-17: +7.0%",
+    "2026-12-16: +5.8%"
+   ]
+  },
+  "score": {
+   "pris": 4.3,
+   "risiko": -4.5,
+   "nyheter": 3.0,
    "analytiker": "KJØP",
    "sikkerhet": 3
   }

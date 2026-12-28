@@ -25,5 +25,50 @@
    "folg_opp": null,
    "aktiv": true
   }
+ ],
+ "NVDA": [
+  {
+   "id": 1,
+   "dato": "2026-12-28",
+   "tekst": "Singapore har siktet Megaspeed for økonomisk kriminalitet; saken har frist i februar og kan gjelde Nvidia-relaterte forhold.",
+   "folg_opp": "2027-02-28",
+   "aktiv": true
+  }
+ ],
+ "MSFT": [
+  {
+   "id": 1,
+   "dato": "2026-12-28",
+   "tekst": "Januarirapporten må vise at kapitalutgiftene til AI lønner seg, ellers kan aksjen fortsette å falle.",
+   "folg_opp": null,
+   "aktiv": true
+  }
+ ],
+ "BRK-B": [
+  {
+   "id": 1,
+   "dato": "2026-12-28",
+   "tekst": "Abel kjøpte for ca. 14 mrd USD av Berkshire nær 500 USD; ledelseskjøp, vurder ved kursfall.",
+   "folg_opp": null,
+   "aktiv": true
+  }
+ ],
+ "ABBV": [
+  {
+   "id": 1,
+   "dato": "2026-12-28",
+   "tekst": "FDA-ny innsending for AbbVie kan gi en viktig godkjenningsbeslutning. Følg opp når FDA har avgjort.",
+   "folg_opp": null,
+   "aktiv": true
+  }
+ ],
+ "MRK": [
+  {
+   "id": 1,
+   "dato": "2026-12-28",
+   "tekst": "Mulig tidlig FDA-godkjenning av personlig mRNA-kreftterapi (Merck/Moderna) er omtalt. Tidspunkt er uklart; følg med på FDA-beslutning.",
+   "folg_opp": null,
+   "aktiv": true
+  }
  ]
 }

@@ -2,7 +2,7 @@
  "start": "2026-12-14",
  "osebx_start": 2091.300048828125,
  "klp_start": 1921.7761537020415,
- "siste_mote": "2026-12-25",
+ "siste_mote": "2026-12-28",
  "ai": {
   "kontanter": 140533.6007638892,
   "antall": {
@@ -48,14 +48,14 @@
   "reservert": 0
  },
  "ordre": {
-  "besluttet": "2026-12-25",
+  "besluttet": "2026-12-28",
   "basert_paa": "2026-12-24",
   "regel": {
    "DOFG.OL": 0.1,
    "KO": 0.1,
    "WAWI.OL": 0.1,
    "SUBC.OL": 0.1,
-   "HAUTO.OL": 0.09423816257494891,
+   "HAUTO.OL": 0.09423816312247259,
    "JNJ": 0.1,
    "DNB.OL": 0.1,
    "MRK": 0.1,
@@ -75,24 +75,27 @@
    "V": "regel-score +1.7"
   },
   "ai": {
-   "MRK": 0.1,
-   "SUBC.OL": 0.1,
-   "HAUTO.OL": 0.09423816257494891,
-   "DNB.OL": 0.1,
-   "ABBV": 0.1,
-   "XOM": 0.1,
-   "WAWI.OL": 0.1,
-   "KO": 0.1
+   "JNJ": 0.08,
+   "ABBV": 0.075,
+   "XOM": 0.069,
+   "SUBC.OL": 0.068,
+   "HAUTO.OL": 0.067,
+   "WAWI.OL": 0.067,
+   "DNB.OL": 0.063,
+   "KO": 0.062,
+   "TXN": 0.05
   },
   "grunner_ai": {
-   "MRK": "HOLD: Eier den. Momentum +2.9, men P/E 139 og ROE 5 %. Falt nylig etter positive nyheter. Beholder uten \u00e5 kj\u00f8pe mer. | nyheter: nyhetsboten svarte ikke",
-   "SUBC.OL": "HOLD: Eier den. Momentum +5.0, risiko -0.1, P/E 17. Salget av Seven Borealis har ingen klar effekt. Beholder. | nyheter: Planlagt salg av Seven Borealis er portef\u00f8ljejustering, ingen klar effekt p\u00e5 verdien.",
-   "HAUTO.OL": "HOLD: Eier den. Momentum +5.0, P/E 9 og 9,2 % utbytte. Beholder. | nyheter: ingen nyheter siste uke",
-   "DNB.OL": "HOLD: Eier den. Momentum +1.4, risiko +5.0, P/E 12 og 5,6 % utbytte. Stabil, ingen grunn til \u00e5 endre. | nyheter: ingen nyheter siste uke",
-   "ABBV": "HOLD: Eier den. Momentum +2.3, neste \u00e5rs P/E 18 og ex-utbytte om 21 dager. Beholder. | nyheter: nyhetsboten svarte ikke",
-   "XOM": "HOLD: Eier den. Momentum +3.1, vekst +33 %, men Iraq-avtalen er forel\u00f8pig og oljeprisen faller. Beholder. | nyheter: nyhetsboten svarte ikke",
-   "WAWI.OL": "HOLD: Eier den. Momentum +5.0, P/E 12 og 5,1 % utbytte. Beholder. | nyheter: ingen nyheter siste uke",
-   "KO": "HOLD: Eier den. Momentum +3.3 og risiko +4.5, men seks innsidesalg. Beholder. | nyheter: nyhetsboten svarte ikke"
+   "JNJ": "KJ\u00d8P: Momentum +2,8, risiko +3,6, over 200d, ingen innsidesalg og stabil defensiv profil. Neste \u00e5rs P/E 23. | nyheter: Mest utbytte-omtale og generell st\u00f8y. Positivt at dividenden har \u00f8kt 64 \u00e5r p\u00e5 rad, men ingen ny konkret hendelse.",
+   "ABBV": "HOLD: Eier. Momentum +2,3, neste \u00e5rs P/E 18, FDA-avgj\u00f8relse venter og ex-dato om 18 dager. Behold. | nyheter: Aksjen er opp 28 % i 2026, med 24 kj\u00f8p mot 1 salg. FDA-ny innsending kan gi verdistigning.",
+   "XOM": "HOLD: Eier. Momentum +3,1, lav gjeld og P/E 16, men oljen faller (-16% p\u00e5 3 mnd). Behold. | nyheter: Papua LNG-godkjenning er positivt for langsiktig gassvekst. Lav gjeld gir ogs\u00e5 st\u00f8tte.",
+   "SUBC.OL": "HOLD: Eier. Momentum +5, risiko -0,1, P/E 17. Fart\u00f8ysalg uten effekt. Behold. | nyheter: Planlagt salg av Seven Borealis er en vanlig fart\u00f8ysavhending, uten tydelig effekt p\u00e5 resultatet.",
+   "HAUTO.OL": "HOLD: Eier. Momentum +5, P/E 9 og utbytte 9,2%. Ingen nyheter; behold. | nyheter: ingen nyheter siste uke",
+   "WAWI.OL": "HOLD: Eier. Momentum +5, risiko +0,3, utbytte 5,1%, neste \u00e5rs P/E 9. Behold. | nyheter: ingen nyheter siste uke",
+   "DNB.OL": "HOLD: Eier allerede. Momentum +1,4, risiko +5, P/E 12 og utbytte 5,6%. Stabil, behold. | nyheter: ingen nyheter siste uke",
+   "KO": "HOLD: Eier. Momentum +3,3, risiko +4,5, men innsidesalg 6 og P/E 28. Behold. | nyheter: Overskriftene er i hovedsak utbytte- og anbefalingsstoff uten ny konkret hendelse. Utbytteavkastningen er lav, noe som er en valuasjonsfaktor.",
+   "TXN": "KJ\u00d8P: Momentum +4,3, nyheter +3, salg +28%, JPMorgan-favoritt. Risiko -4,5 og P/E 38 trekker ned, men trend sterk. | nyheter: Salget \u00f8kte 28%, og JPMorgan har tatt TXN med som topp halvlederaksje for 2027. Usikkerhet om om inntjeningen er p\u00e5 topp.",
+   "MRK": "HOLD: Eier. Momentum +2,9, utbytteheving og FDA-potensial, men l\u00e6rdom: positive nyheter kan v\u00e6re priset inn. Behold."
   }
  },
  "forrige_kurs_ai": {

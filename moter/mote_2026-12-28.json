@@ -1,0 +1,494 @@
+{
+ "dato": "2026-12-28",
+ "basert_paa": "2026-12-24",
+ "kommentar": "Beholder alle åtte eksisterende, ingen unødvendige bytter. Kjøper JNJ (risiko 2, defensiv, stabil). TXN gir teknologi-spredning med sterk trend, men er liten post pga. risiko 4. Hopper over LLY (helse er allerede tungt), EQNR og DOFG (energi er allerede tungt).",
+ "risikosjef": [
+  "stoppet MRK: allerede 2 aksjer i Helse"
+ ],
+ "marked": [],
+ "advokat": [
+  {
+   "aksje": "TXN",
+   "risiko": 4,
+   "mot": "Risikoscore -4,5, P/E 38 og tre insidersalg siste 3 mnd er tydelige advarsler. Salgsvekst på 28% kan være toppen i syklusen, og kursmålsoppsiden på 16% er avhengig av det."
+  },
+  {
+   "aksje": "EQNR",
+   "risiko": 4,
+   "mot": "Risikoscore -3,1 og svakere olje trekker i feil retning. Gasskontrakten og tilbakekjøpet er positive, men veksten må holde seg når oljeprisen faller."
+  },
+  {
+   "aksje": "LLY",
+   "risiko": 3,
+   "mot": "Trailing P/E 44 og gjeld/egenkapital 123% gir lite buffer hvis oppkjøpene for 18 mrd. USD ikke leverer. Insidersalg siste 3 mnd, og kursmålsoppsiden er bare 13% etter sterk kursutvikling."
+  },
+  {
+   "aksje": "DOFG",
+   "risiko": 3,
+   "mot": "Utbytte på 9,5% kan signalisere at markedet tviler på bærekraften. Oljefall er en reell risiko for inntjeningen, og gjeld/egenkapital på 77% begrenser handlingsrommet."
+  },
+  {
+   "aksje": "JNJ",
+   "risiko": 2,
+   "mot": "Salgsvekst på 6% er svak, og avkastningen på egenkapital er 20%. Nyhetsbildet er tomt for konkrete katalysatorer, og trailing P/E 39 er ikke billig."
+  }
+ ],
+ "handler": [
+  {
+   "aksje": "MRK",
+   "handling": "SELG",
+   "andel": ""
+  },
+  {
+   "aksje": "JNJ",
+   "handling": "KJØP",
+   "andel": "8%"
+  },
+  {
+   "aksje": "TXN",
+   "handling": "KJØP",
+   "andel": "5%"
+  }
+ ],
+ "saker": {
+  "MRK": {
+   "kort": "Teamet har besluttet å selge Merck (MRK). Analytikeren anbefalte likevel å beholde aksjen, og det er uenighet i teamet.",
+   "om": "Merck er et stort helseselskap som lager legemidler, vaksiner og produkter til dyr. Kreftmedisinen Keytruda står for en stor del av inntektene.",
+   "skjedd": [
+    "Aksjen har steget rundt 34 prosent siste år, men falt litt siste uke.",
+    "Utbyttet er hevet, og Jefferies har økt kursmålet til 181 dollar.",
+    "Patentet på Keytruda utløper i 2028, noe som er en kjent risiko.",
+    "Analytikeren nevner mulig FDA-godkjenning av en persontilpasset kreftbehandling, men uten dato."
+   ],
+   "diskusjon": [
+    {
+     "bot": "Prisboten",
+     "sier": "Jeg ser at aksjen har god fart oppover, med ca. 32 prosent siste år utenom siste måned. Den ligger over snittet de siste 200 dagene."
+    },
+    {
+     "bot": "Risikoboten",
+     "sier": "Jeg gir Merck en lav score på 1,4, så aksjen faller ganske mye på dårlige dager. Det taler for forsiktighet."
+    },
+    {
+     "bot": "Nyhetsboten",
+     "sier": "Jeg ser flere positive nyheter, som utbyttehevingen og nytt kursmål. Samtidig er patentutløpet i 2028 en stor bekymring."
+    },
+    {
+     "bot": "Analytikeren",
+     "sier": "Jeg anbefaler å beholde aksjen. Positive nyheter kan allerede være priset inn i kursen, så jeg ser ikke grunn til å selge nå."
+    }
+   ],
+   "hvorfor": [
+    "Aksjen har steget mye siste år, og gevinsten kan være verdt å ta hjem.",
+    "Patentutløpet i 2028 kan gjøre fremtidig vekst vanskeligere.",
+    "Analytikeren mener positive nyheter kan være priset inn allerede."
+   ],
+   "risiko": [
+    "Hvis salget var feil, kan aksjen fortsette å stige mot kursmål.",
+    "Analytikerens snittmål er 161 dollar, så aksjen kan ha mer å gi.",
+    "Handelskostnaden er 183 kroner, som spiser litt av gevinsten."
+   ],
+   "kommende": [
+    "Utbytte ex-dato 15. desember 2026, utbytte utbetales 8. januar 2027.",
+    "Kvartalsrapport 2. februar 2027.",
+    "Følg med på FDA-beslutninger og nyheter om Keytruda-patentet."
+   ],
+   "aksje": "MRK",
+   "dato": "2026-12-24",
+   "handling": "SELG",
+   "andel": "",
+   "marked": "USA",
+   "bransje": "Helse",
+   "selskap": "Merck & Co., Inc.",
+   "hjemmeside": "https://www.merck.com",
+   "rapport": "2027-02-02",
+   "utbytte_ex": "2026-12-15",
+   "kurs": {
+    "uke": "-1.3%",
+    "maaned": "+1.1%",
+    "tre_mnd": "-2.0%",
+    "aar": "+33.7%",
+    "fra_topp": "-4.1%",
+    "store_dager": [
+     "2026-12-17: +3.2%",
+     "2026-12-18: -2.6%"
+    ]
+   },
+   "score": {
+    "pris": 2.9,
+    "risiko": 1.4,
+    "nyheter": 2.0,
+    "analytiker": "HOLD",
+    "sikkerhet": 3
+   }
+  },
+  "JNJ": {
+   "kort": "Teamet kjøpte Johnson & Johnson (JNJ) med 8 prosent av porteføljen. Hovedgrunnen er en stabil, defensiv helseaksje med sterkt utbyttehistorikk.",
+   "om": "Johnson & Johnson lager legemidler og medisinsk utstyr, blant annet til kirurgi, ortopedi og kontaktlinser. Selskapet ble grunnlagt i 1886.",
+   "skjedd": [
+    "Aksjen har steget rundt 25 prosent siste år, men falt 4,5 prosent siste måned.",
+    "Utbyttet har økt 64 år på rad, og et nytt år med økning ventes i 2027.",
+    "Det har ikke kommet noen ny konkret hendelse nylig, ifølge nyhetsboten.",
+    "Aksjen ligger 5,7 prosent under sin høyeste kurs."
+   ],
+   "diskusjon": [
+    {
+     "bot": "Prisboten",
+     "sier": "Jeg ser en sterk trend, med ca. 31 prosent oppgang siste år utenom siste måned. Aksjen ligger over 200-dagers snittet."
+    },
+    {
+     "bot": "Risikoboten",
+     "sier": "Jeg gir JNJ en høy score på 3,6, så den faller lite på dårlige dager. Dette er en trygg og stabil aksje."
+    },
+    {
+     "bot": "Nyhetsboten",
+     "sier": "Jeg ser lite konkret nytt. Utbyttehistorikken er positiv, men det finnes ingen ny stor hendelse å trekke frem."
+    },
+    {
+     "bot": "Analytikeren",
+     "sier": "Jeg anbefaler kjøp med sikkerhet 3 av 5. Ingen innsidere har solgt, og selskapet har en stabil defensiv profil."
+    }
+   ],
+   "hvorfor": [
+    "Høy risikoscore betyr at aksjen faller lite når markedet er urolig.",
+    "Analytikerne har et snittmål på 285,76 dollar, over dagens kurs på 257,76.",
+    "Ingen innsidere har solgt aksjer, og aksjen ligger over 200-dagers snittet."
+   ],
+   "risiko": [
+    "Aksjen har falt 4,5 prosent siste måned, og kan falle videre.",
+    "P/E på 23 neste år betyr at aksjen ikke er billig.",
+    "Et generelt børsfall kan ramme også helseaksjer som JNJ."
+   ],
+   "kommende": [
+    "Utbytte ex-dato 24. november 2026, utbytte utbetales 8. desember 2026.",
+    "Kvartalsrapport 26. januar 2027.",
+    "Følg med på nye data om blodkreftbehandling, da dette ble nevnt i nyhetene."
+   ],
+   "aksje": "JNJ",
+   "dato": "2026-12-24",
+   "handling": "KJØP",
+   "andel": "8%",
+   "marked": "USA",
+   "bransje": "Helse",
+   "selskap": "Johnson & Johnson",
+   "hjemmeside": "https://www.jnj.com",
+   "rapport": "2027-01-26",
+   "utbytte_ex": "2026-11-24",
+   "kurs": {
+    "uke": "-0.1%",
+    "maaned": "-4.5%",
+    "tre_mnd": "-0.7%",
+    "aar": "+24.6%",
+    "fra_topp": "-5.7%",
+    "store_dager": []
+   },
+   "score": {
+    "pris": 2.8,
+    "risiko": 3.6,
+    "nyheter": 1.0,
+    "analytiker": "KJØP",
+    "sikkerhet": 3
+   }
+  },
+  "TXN": {
+   "kort": "Teamet kjøpte 5 % av porteføljen i Texas Instruments til 293,69 USD. Hovedgrunnen er sterk kursutvikling og gode nyheter, selv om høy pris og risiko trekker ned.",
+   "om": "Texas Instruments lager halvlederbrikker til elektronikkprodusenter, blant annet til biler, industri og personlig elektronikk. Selskapet har over 33 000 ansatte.",
+   "skjedd": [
+    "Aksjen er opp 64,7 % siste år og 10,3 % siste måned.",
+    "Salget økte 28 %, og JPMorgan har tatt med aksjen som topp halvlederaksje for 2027.",
+    "Aksjen ligger 8,4 % under sin høyeste kurs, og falt 1 % siste uke.",
+    "Aksjen steg 5,8 % 16. desember og 7 % 17. desember 2026."
+   ],
+   "diskusjon": [
+    {
+     "bot": "Prisboten",
+     "sier": "Jeg ser en sterk trend: aksjen er opp 49 % siste år, utenom siste måned, og ligger over 200-dagers snittet."
+    },
+    {
+     "bot": "Risikoboten",
+     "sier": "Jeg er skeptisk. Aksjen faller mer enn gjennomsnittet på dårlige dager, så den kan svinge kraftig i uro."
+    },
+    {
+     "bot": "Nyhetsboten",
+     "sier": "Nyhetene er stort sett positive, med 28 % salgsvekst og JPMorgan-omtale. Jeg er usikker på om inntjeningen er på topp."
+    },
+    {
+     "bot": "Analytikeren",
+     "sier": "Jeg anbefaler kjøp med sikkerhet 3 av 5. Trenden er sterk, men P/E på 38 er høy og trekker ned."
+    }
+   ],
+   "hvorfor": [
+    "Aksjen har steget mye og ligger over 200-dagers snittet, et tegn på sterk trend.",
+    "Salget økte 28 %, og analytikere har 21 kjøp og 2 sterkt kjøp mot 1 selg.",
+    "Snittkursmålet på 341,55 USD ligger over dagens kurs på 293,69 USD."
+   ],
+   "risiko": [
+    "Aksjen er dyr, med P/E på 38, som betyr at prisen er høy i forhold til overskuddet.",
+    "Det er usikkerhet om inntjeningen er på topp, og salget kan avta.",
+    "Aksjen kan falle kraftig på dårlige børsdager."
+   ],
+   "kommende": [
+    "Utbytte: ex-dato 30. oktober 2026 og utbetaling 10. november 2026.",
+    "Regnskapsrapport: 26. januar 2027. Følg med på om salg og inntjening holder nivået."
+   ],
+   "aksje": "TXN",
+   "dato": "2026-12-24",
+   "handling": "KJØP",
+   "andel": "5%",
+   "marked": "USA",
+   "bransje": "Teknologi",
+   "selskap": "Texas Instruments Incorporated",
+   "hjemmeside": "https://www.ti.com",
+   "rapport": "2027-01-26",
+   "utbytte_ex": "2026-10-30",
+   "kurs": {
+    "uke": "-1.0%",
+    "maaned": "+10.3%",
+    "tre_mnd": "+10.6%",
+    "aar": "+64.7%",
+    "fra_topp": "-8.4%",
+    "store_dager": [
+     "2026-12-17: +7.0%",
+     "2026-12-16: +5.8%"
+    ]
+   },
+   "score": {
+    "pris": 4.3,
+    "risiko": -4.5,
+    "nyheter": 3.0,
+    "analytiker": "KJØP",
+    "sikkerhet": 3
+   }
+  }
+ },
+ "nyheter": [
+  {
+   "aksje": "NORBT",
+   "score": 3.0,
+   "kort": "Ny ordre på 180 mill. NOK for GNSS-enheter er en konkret og vesentlig kontrakt."
+  },
+  {
+   "aksje": "TXN",
+   "score": 3.0,
+   "kort": "Salget økte 28%, og JPMorgan har tatt TXN med som topp halvlederaksje for 2027. Usikkerhet om om inntjeningen er på topp."
+  },
+  {
+   "aksje": "NFLX",
+   "score": -2.0,
+   "kort": "Burry advarer mot dyr avtale, aksjen ned 33% i 2026 og kritikk for paywall rundt VM-avtalen."
+  },
+  {
+   "aksje": "CRM",
+   "score": -2.0,
+   "kort": "Svakeste desember noensinne og fall på 15% siden november, kombinert med AI-frykt og at investorer snur."
+  },
+  {
+   "aksje": "GS",
+   "score": 2.0,
+   "kort": "Oppgradering fra Oppenheimer og ledelse i 2026 M&A-boom er positivt. Advarsel om avtagende handelsaktivitet."
+  },
+  {
+   "aksje": "META",
+   "score": 2.0,
+   "kort": "Positive analytikersignaler, Muse-hype og lisensavtale, men Amazon-avgift og forbud mot smartbriller trekker ned."
+  },
+  {
+   "aksje": "JPM",
+   "score": -2.0,
+   "kort": "Trumps 10-prosent renteak og Dimons advarsel om kansellerte kort er negativt; Kinexys-utvidelsen er en liten positiv."
+  },
+  {
+   "aksje": "MA",
+   "score": 2.0,
+   "kort": "Kvartalsutbytte hevet til 1 USD og rekordkurs; solid nyhet for selskapet."
+  },
+  {
+   "aksje": "BRK-B",
+   "score": 2.0,
+   "kort": "Greg Abel kjøpte aksjer for ca. 14 mrd USD; ledelseskjøp er et positivt signal."
+  },
+  {
+   "aksje": "CSCO",
+   "score": 2.0,
+   "kort": "Sterk aksjeutvikling i 2026 og AI-serverhandel, men flere overskrifter er generelle og lite konkrete."
+  },
+  {
+   "aksje": "LLY",
+   "score": 2.0,
+   "kort": "Store oppkjøp og genetikksatsing på 18 mrd. USD, og UBS løfter selskapet blant topp pharma-valg for 2027."
+  },
+  {
+   "aksje": "ABBV",
+   "score": 2.0,
+   "kort": "Aksjen er opp 28 % i 2026, med 24 kjøp mot 1 salg. FDA-ny innsending kan gi verdistigning."
+  },
+  {
+   "aksje": "MRK",
+   "score": 2.0,
+   "kort": "Utbyttet er hevet og Jefferies har økt kursmålet til 181 dollar. Patentutløp i 2028 er en kjent risiko."
+  },
+  {
+   "aksje": "XOM",
+   "score": 2.0,
+   "kort": "Papua LNG-godkjenning er positivt for langsiktig gassvekst. Lav gjeld gir også støtte."
+  },
+  {
+   "aksje": "CVX",
+   "score": 2.0,
+   "kort": "Iraq-avtalen og EUs forbud mot russisk LNG kan gi CVX fordeler. Iraq-avtalen er fortsatt foreløpig og oljeprisavhengig."
+  },
+  {
+   "aksje": "EQNR",
+   "score": 2.0,
+   "kort": "Ny 10-års gasskontrakt med Eni i Frankrike og fjerde aksjetilbakekjøpstranche i 2026."
+  },
+  {
+   "aksje": "BA",
+   "score": 1.0,
+   "kort": "Aksjen ned 26% i 2026, men nye kontrakter fra UPS og en ny Dreamliner-ordre gir litt støtte."
+  },
+  {
+   "aksje": "NVDA",
+   "score": -1.0,
+   "kort": "Kinesisk brikkelov vedtas trass Trump-kritikk, Nvidia-aksjer svakere. Singapore siktet Megaspeed for økonomisk kriminalitet."
+  },
+  {
+   "aksje": "GOOGL",
+   "score": 1.0,
+   "kort": "Gemini-sikkerhetstiltak og svekket OpenAI-konkurranse er positivt. AI-finansieringsproblemer og Anthropic-kreditt er usikre."
+  },
+  {
+   "aksje": "YAR",
+   "score": 1.0,
+   "kort": "Billig naturgass kan bedre marginene for gjødselprodusenter, men artikkelen er generell og gjelder hovedsakelig andre selskaper."
+  },
+  {
+   "aksje": "GE",
+   "score": 1.0,
+   "kort": "Utvidelse av motorfabrikk i Ohio er positivt, men flere analyser mener aksjen er overvurdert med rundt 15 prosent."
+  },
+  {
+   "aksje": "HD",
+   "score": -1.0,
+   "kort": "Vurderingsartikler og usikker boligrentesutsikt; ingen konkret selskapsnyhet, svakt negativt."
+  },
+  {
+   "aksje": "AMZN",
+   "score": 1.0,
+   "kort": "AWS vokser 39 %, mulig gebyr fra shoppingagenter og robotikk er positivt; svak fri kontantstrøm trekker ned."
+  },
+  {
+   "aksje": "UNH",
+   "score": 1.0,
+   "kort": "Bevisst medlemskutt for å gjenopprette lønnsomhet; Raymond James ser 25 % oppside."
+  },
+  {
+   "aksje": "WMT",
+   "score": -1.0,
+   "kort": "Analytikere mener prisen krever mye høyere marginer; ingen konkret ny selskapshendelse."
+  },
+  {
+   "aksje": "V",
+   "score": 1.0,
+   "kort": "Utvidet gaming-partnerskap i Asia-Stillehavet og rekordkurs; moderat positivt."
+  },
+  {
+   "aksje": "PG",
+   "score": -1.0,
+   "kort": "Salgsveksten har vært treg til tross for prisøkninger. Ellers mest utbyttelister og generelle artikler."
+  },
+  {
+   "aksje": "AAPL",
+   "score": 1.0,
+   "kort": "Aksjen er opp 27,5 % i 2026, men minnebrikkemangel, Taiwan-risiko og AI-tvil trekker i motsatt retning."
+  },
+  {
+   "aksje": "COST",
+   "score": 1.0,
+   "kort": "Tollrefusjon gir ca. 489 mill. USD i gevinst, men Michael Burry er short og en leverandør gikk konkurs."
+  },
+  {
+   "aksje": "JNJ",
+   "score": 1.0,
+   "kort": "Mest utbytte-omtale og generell støy. Positivt at dividenden har økt 64 år på rad, men ingen ny konkret hendelse."
+  },
+  {
+   "aksje": "BWLPG",
+   "score": 1.0,
+   "kort": "Kjøp av Gas Gabriela for 74 mill. USD utvider flåten, salg av BW Breeze er mindre viktig."
+  }
+ ],
+ "kjop_liste": [
+  {
+   "aksje": "LLY",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Momentum +1,6, over 200d, vekst +39%, neste års P/E 27 og UBS topp-valg. Positive nyheter, lite innsidesalg.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Momentum +1,6, over 200d, vekst +39%, neste års P/E 27 og UBS topp-valg. Positive nyheter, lite innsidesalg.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.13454908468599291,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "JNJ",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Momentum +2,8, risiko +3,6, over 200d, ingen innsidesalg og stabil defensiv profil. Neste års P/E 23.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Momentum +2,8, risiko +3,6, over 200d, ingen innsidesalg og stabil defensiv profil. Neste års P/E 23.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.10861402079453764,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "TXN",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Momentum +4,3, nyheter +3, salg +28%, JPMorgan-favoritt. Risiko -4,5 og P/E 38 trekker ned, men trend sterk.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Momentum +4,3, nyheter +3, salg +28%, JPMorgan-favoritt. Risiko -4,5 og P/E 38 trekker ned, men trend sterk.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.1629668357792231,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "DOFG",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Momentum +4,5, risiko +2,1, P/E 8, vekst +24% og utbytte 9,5%. Over 200d. Oljefall er en risiko.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Momentum +4,5, risiko +2,1, P/E 8, vekst +24% og utbytte 9,5%. Over 200d. Oljefall er en risiko.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.07368700866089273,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "EQNR",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Momentum +5, P/E 8, utbytte 4%, ny gasskontrakt med Eni og tilbakekjøp. Svakere olje og risiko -3,1 er minus.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Momentum +5, P/E 8, utbytte 4%, ny gasskontrakt med Eni og tilbakekjøp. Svakere olje og risiko -3,1 er minus.",
+   "analytikernes_syn": "HOLD",
+   "oppside": 0.09815855246029681,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  }
+ ],
+ "mot_analytikerne": []
+}

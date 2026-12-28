@@ -1,5 +1,5 @@
-AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 26.12.2026 02:54
-Startet 2026-12-14 med 300 000 kr per team. Siste team-møte: 2026-12-25
+AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 28.12.2026 06:23
+Startet 2026-12-14 med 300 000 kr per team. Siste team-møte: 2026-12-28
 
   Nasdaq 100 (USA-teknologi)       323 093 kr    +7.7%
   S&P 500 (USA)                    318 554 kr    +6.2%
@@ -20,17 +20,75 @@ SLÅR AI-TEAMET INDEKSENE? (forskjell i kroner)
 
 AI-teamet eier: MRK (7%), SUBC (7%), HAUTO (7%), DNB (6%), ABBV (7%), XOM (7%), WAWI (7%), KO (6%)
 Kontanter: 140 534 kr. Kurtasje så langt: 1 551 kr.
-AI-kostnad denne måneden: 17.58 kr av maks 100 kr.
+AI-kostnad denne måneden: 21.56 kr av maks 100 kr.
 
 HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-21: AI-teamet +3 094 kr (+1.0%). Til sammenligning: OSEBX +1.6%, KLP AksjeGlobal +1.0%, S&P 500 +0.8%. Trakk ned: Kurtasje og valuta -458 kr. Dro opp: SUBC +919 kr, XOM +619 kr, WAWI +440 kr.
 ETTERPÅ-SJEKK: etter 1 uke: 4 av 7 handler slo indeksen
 
+TEAM-MØTE 2026-12-28 (basert på sluttkurser 2026-12-24)  –  60 aksjer i filteret
+
+MARKEDSBOTEN:
+Brent-olje (USD): 88.29 (uke -1.9%, måned -6.7%, 3 mnd -16.1%)
+USA 10-års rente (%): 5.03 (uke +1.1%, måned +2.5%, 3 mnd -3.0%)
+Dollar (NOK per USD): 9.96 (uke -0.5%, måned +1.9%, 3 mnd +4.5%)
+Euro (NOK per EUR): 10.65 (uke -1.0%, måned -1.0%, 3 mnd -1.8%)
+Uro i markedet (VIX): 14.82 (uke -27.3%, måned -47.6%, 3 mnd -7.8%)
+
+FORVALTEREN SIER: Beholder alle åtte eksisterende, ingen unødvendige bytter. Kjøper JNJ (risiko 2, defensiv, stabil). TXN gir teknologi-spredning med sterk trend, men er liten post pga. risiko 4. Hopper over LLY (helse er allerede tungt), EQNR og DOFG (energi er allerede tungt).
+
+RISIKOSJEFEN: stoppet MRK: allerede 2 aksjer i Helse
+
+NYHETSBOTEN (aksjer med nyheter):
+  NORBT   +3  Ny ordre på 180 mill. NOK for GNSS-enheter er en konkret og vesentlig kontrakt.
+  TXN     +3  Salget økte 28%, og JPMorgan har tatt TXN med som topp halvlederaksje for 2027. Usikkerhet om om inntjeningen er på topp.
+  NFLX    -2  Burry advarer mot dyr avtale, aksjen ned 33% i 2026 og kritikk for paywall rundt VM-avtalen.
+  CRM     -2  Svakeste desember noensinne og fall på 15% siden november, kombinert med AI-frykt og at investorer snur.
+  GS      +2  Oppgradering fra Oppenheimer og ledelse i 2026 M&A-boom er positivt. Advarsel om avtagende handelsaktivitet.
+  META    +2  Positive analytikersignaler, Muse-hype og lisensavtale, men Amazon-avgift og forbud mot smartbriller trekker ned.
+  JPM     -2  Trumps 10-prosent renteak og Dimons advarsel om kansellerte kort er negativt; Kinexys-utvidelsen er en liten positiv.
+  MA      +2  Kvartalsutbytte hevet til 1 USD og rekordkurs; solid nyhet for selskapet.
+  BRK-B   +2  Greg Abel kjøpte aksjer for ca. 14 mrd USD; ledelseskjøp er et positivt signal.
+  CSCO    +2  Sterk aksjeutvikling i 2026 og AI-serverhandel, men flere overskrifter er generelle og lite konkrete.
+  LLY     +2  Store oppkjøp og genetikksatsing på 18 mrd. USD, og UBS løfter selskapet blant topp pharma-valg for 2027.
+  ABBV    +2  Aksjen er opp 28 % i 2026, med 24 kjøp mot 1 salg. FDA-ny innsending kan gi verdistigning.
+  MRK     +2  Utbyttet er hevet og Jefferies har økt kursmålet til 181 dollar. Patentutløp i 2028 er en kjent risiko.
+  XOM     +2  Papua LNG-godkjenning er positivt for langsiktig gassvekst. Lav gjeld gir også støtte.
+  CVX     +2  Iraq-avtalen og EUs forbud mot russisk LNG kan gi CVX fordeler. Iraq-avtalen er fortsatt foreløpig og oljeprisavhengig.
+  EQNR    +2  Ny 10-års gasskontrakt med Eni i Frankrike og fjerde aksjetilbakekjøpstranche i 2026.
+  BA      +1  Aksjen ned 26% i 2026, men nye kontrakter fra UPS og en ny Dreamliner-ordre gir litt støtte.
+  NVDA    -1  Kinesisk brikkelov vedtas trass Trump-kritikk, Nvidia-aksjer svakere. Singapore siktet Megaspeed for økonomisk kriminalitet.
+  GOOGL   +1  Gemini-sikkerhetstiltak og svekket OpenAI-konkurranse er positivt. AI-finansieringsproblemer og Anthropic-kreditt er usikre.
+  YAR     +1  Billig naturgass kan bedre marginene for gjødselprodusenter, men artikkelen er generell og gjelder hovedsakelig andre selskaper.
+  GE      +1  Utvidelse av motorfabrikk i Ohio er positivt, men flere analyser mener aksjen er overvurdert med rundt 15 prosent.
+  HD      -1  Vurderingsartikler og usikker boligrentesutsikt; ingen konkret selskapsnyhet, svakt negativt.
+  AMZN    +1  AWS vokser 39 %, mulig gebyr fra shoppingagenter og robotikk er positivt; svak fri kontantstrøm trekker ned.
+  UNH     +1  Bevisst medlemskutt for å gjenopprette lønnsomhet; Raymond James ser 25 % oppside.
+  WMT     -1  Analytikere mener prisen krever mye høyere marginer; ingen konkret ny selskapshendelse.
+  V       +1  Utvidet gaming-partnerskap i Asia-Stillehavet og rekordkurs; moderat positivt.
+  PG      -1  Salgsveksten har vært treg til tross for prisøkninger. Ellers mest utbyttelister og generelle artikler.
+  AAPL    +1  Aksjen er opp 27,5 % i 2026, men minnebrikkemangel, Taiwan-risiko og AI-tvil trekker i motsatt retning.
+  COST    +1  Tollrefusjon gir ca. 489 mill. USD i gevinst, men Michael Burry er short og en leverandør gikk konkurs.
+  JNJ     +1  Mest utbytte-omtale og generell støy. Positivt at dividenden har økt 64 år på rad, men ingen ny konkret hendelse.
+  BWLPG   +1  Kjøp av Gas Gabriela for 74 mill. USD utvider flåten, salg av BW Breeze er mindre viktig.
+
+TEAMET MOT ANALYTIKERNE (egen research først, så sammenlignet):
+  enig med analytikerne om alt
+
+ANALYTIKEREN (KJØP):
+  LLY     sikkerhet 3  Momentum +1,6, over 200d, vekst +39%, neste års P/E 27 og UBS topp-valg. Positive nyheter, lite innsidesalg.
+  JNJ     sikkerhet 3  Momentum +2,8, risiko +3,6, over 200d, ingen innsidesalg og stabil defensiv profil. Neste års P/E 23.
+  TXN     sikkerhet 3  Momentum +4,3, nyheter +3, salg +28%, JPMorgan-favoritt. Risiko -4,5 og P/E 38 trekker ned, men trend sterk.
+  DOFG    sikkerhet 3  Momentum +4,5, risiko +2,1, P/E 8, vekst +24% og utbytte 9,5%. Over 200d. Oljefall er en risiko.
+  EQNR    sikkerhet 3  Momentum +5, P/E 8, utbytte 4%, ny gasskontrakt med Eni og tilbakekjøp. Svakere olje og risiko -3,1 er minus.
+
 ANALYTIKERNES KURSMÅL (fra Yahoo Finance) – «kjøp under» = minst 15% oppside til snittet
   MRK     EIER       kurs     138.9  kursmål     161.4 USD (+16%)  kjøp under ca. 140.3  [Kjøp]
-  SUBC    EIER       kurs     402.4  kursmål     391.3 NOK (-3%)  kjøp under ca. 340.3  [Kjøp]
-  HAUTO   EIER       kurs     166.8  kursmål     198.6 NOK (+19%)  kjøp under ca. 172.7  [Kjøp]
+  SUBC    EIER       kurs     402.4  kursmål     392.0 NOK (-3%)  kjøp under ca. 340.9  [–]
+  HAUTO   EIER       kurs     166.8  kursmål     199.0 NOK (+19%)  kjøp under ca. 173.1  [–]
   DNB     EIER       kurs     319.4  kursmål     335.6 NOK (+5%)  kjøp under ca. 291.9  [Hold]
   ABBV    EIER       kurs     292.6  kursmål     318.6 USD (+9%)  kjøp under ca. 277.1  [Kjøp]
   XOM     EIER       kurs     160.2  kursmål     183.6 USD (+15%)  kjøp under ca. 159.6  [Kjøp]
-  WAWI    EIER       kurs     171.7  kursmål     210.1 NOK (+22%)  kjøp under ca. 182.7  [Kjøp]
+  WAWI    EIER       kurs     171.7  kursmål     210.5 NOK (+23%)  kjøp under ca. 183.0  [Kjøp]
   KO      EIER       kurs      94.1  kursmål     101.0 USD (+7%)  kjøp under ca. 87.9  [Kjøp]
+  JNJ     SKAL KJØPE kurs     257.8  kursmål     285.8 USD (+11%)  kjøp under ca. 248.5  [Kjøp]
+  TXN     SKAL KJØPE kurs     293.7  kursmål     341.6 USD (+16%)  kjøp under ca. 297.0  [Kjøp]
