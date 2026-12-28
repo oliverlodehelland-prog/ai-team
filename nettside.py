@@ -22,162 +22,133 @@ def kr(x):
     return f"{x:,.0f}".replace(",", " ")
 
 
+INDEKSER = {   # punktene på jordkloden: nøkkel -> (kort navn, sted, lengdegrad, breddegrad). None = hele verden
+    "osebx": ("OSEBX", "Oslo Børs", 10.7, 59.9),
+    "europa": ("Europa 600", "Europa", 8.7, 50.1),
+    "sp500": ("S&P 500", "USA", -74.0, 40.7),
+    "nasdaq": ("Nasdaq 100", "USA, teknologi", -122.0, 37.4),
+    "acwi": ("MSCI ACWI", "Hele verden", None, None),
+    "klp": ("KLP AksjeGlobal", "Hele verden, fond", None, None),
+}
+
+
+def _flyt(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def _pen_risiko(notat):
+    """«stoppet MRK: allerede 2 aksjer i Helse» -> vanlig norsk."""
+    grunn = notat.split(":", 1)[-1].strip()
+    if grunn.startswith("allerede") and " aksjer i " in grunn:
+        return f"Risikosjefen sa stopp: teamet kan ha maks {mb.MAKS_PER_BRANSJE} aksjer i {grunn.split(' aksjer i ')[1].lower()}."
+    if grunn.startswith("allerede"):
+        return f"Risikosjefen sa stopp: teamet kan ha maks {mb.MAKS_AKSJER} aksjer."
+    return "Risikosjefen sa stopp: " + grunn + "."
+
+
+def _enkel_handel(h, dag, saker, moter):
+    """Én handel slik siden viser den: hva, hvor mye og hvorfor – kort og på vanlig norsk."""
+    navn, sak, mote = h["aksje"], saker.get(h["aksje"], {}), moter.get(dag, {})
+    if mote.get("saker", {}).get(navn):
+        sak = {**sak, **mote["saker"][navn]}
+    hvorfor = ""
+    if h.get("type") == "juster":
+        hvorfor = "Andelen var blitt for stor." if h["handling"] == "SELG" else "Andelen var blitt for liten."
+    elif h["handling"] == "SELG":
+        hvorfor = next((_pen_risiko(n) for n in mote.get("risikosjef") or [] if n.startswith(f"stoppet {navn}:")), "")
+    if not hvorfor and sak.get("handling") == h["handling"]:
+        hvorfor = (sak.get("hvorfor") or [""])[0]
+    return {"aksje": navn, "selskap": sak.get("selskap") or navn, "handling": h["handling"],
+            "alt": h["handling"] == "SELG" and h.get("type") != "juster",
+            "antall": h.get("antall"), "belop": h.get("belop"), "hvorfor": hvorfor or h.get("grunn") or _kort(h.get("begrunnelse", ""))}
+
+
 def lag(beholdning, kontanter, ai_kost_mnd, ai_kost_maks, handelskost, start, siste_mote, detaljer=None,
         ventende=None, besluttet=None, kursmaal=None, kjop_margin=0.15, marked=None, sjekk=None, hvorfor=None,
         kalender=None, rente=None, plan=None):
-    """beholdning: liste med dict(navn, marked, bransje, andel, verdi)"""
+    """Lager siden av malen side_mal.html. beholdning: liste med dict(navn, marked, bransje, andel, verdi)"""
     verdi = _les_csv(MAPPE / "ai_verdi.csv")
     logg = _les_csv(MAPPE / "ai_beslutninger.csv")
     mappe = MAPPE / "moter"
-    moter = sorted(mappe.glob("mote_*.txt"), reverse=True)[:30] if mappe.exists() else []
+    moter_txt = sorted(mappe.glob("mote_*.txt"), reverse=True)[:30] if mappe.exists() else []
     moter_json = []
     for f in sorted(mappe.glob("mote_*.json"), reverse=True)[:30] if mappe.exists() else []:
         try:
             moter_json.append(json.loads(f.read_text(encoding="utf-8")))
         except Exception:
             pass
+    moter = {m.get("dato"): m for m in moter_json}
+    saker = td._les(MAPPE / "saker.json", {})
+    detaljer = detaljer or {}
+    startkap = mb.STARTKAPITAL
 
-    siste_kjop = {}
-    for r in logg:
-        if r["team"] == "AI-teamet" and r["handling"] == "KJØP":
-            siste_kjop[r["aksje"]] = r
-    sf = MAPPE / "saker.json"
-    saker = json.loads(sf.read_text(encoding="utf-8")) if sf.exists() else {}
-    for b in beholdning:
-        k = siste_kjop.get(b["navn"], {})
-        b["kjopt"] = k.get("dato", "")
-        b["hvorfor"] = saker.get(b["navn"], {}).get("kort") or k.get("begrunnelse", "")
-        b["firma"] = saker.get(b["navn"], {}).get("selskap", "")
+    # --- indeksene og teamene: total endring og siste børsdag
+    def tall(k):
+        rad = [v for v in (_flyt(r.get(k)) for r in verdi) if v]
+        if not rad:
+            return None
+        return {"verdi": rad[-1], "total": rad[-1] / startkap - 1, "dag": rad[-1] / (rad[-2] if len(rad) > 1 else startkap) - 1}
+    serier = []
+    for k, navn, sted, lon, lat in [("ai", "AI-teamet", "", None, None), ("regel", "Uten AI", "Samme regler, ingen AI", None, None)] + \
+            [(k, *v) for k, v in INDEKSER.items()]:
+        t = tall(k)
+        if t:
+            serier.append({"id": k, "navn": navn, "sted": sted, "lon": lon, "lat": lat, **t, "serie": [_flyt(r.get(k)) for r in verdi]})
 
-    siste = verdi[-1] if verdi else {}
-    def pst(k):
-        try:
-            return float(siste[k]) / 300000 - 1
-        except (KeyError, ValueError):
-            return 0.0
+    # --- aksjene vi eier
+    bidrag = td.bidrag_oppsummering()
+    aksjer = []
+    for b in sorted(beholdning, key=lambda x: -x["andel"]):
+        d, s = detaljer.get(b["navn"], {}), saker.get(b["navn"], {})
+        info = d.get("info") or {}
+        km = info.get("kursmaal") or {}
+        naa = info.get("kurs_naa")
+        aksjer.append({"navn": b["navn"], "selskap": s.get("selskap") or info.get("navn") or b["navn"], "marked": b["marked"],
+                       "bransje": b["bransje"], "andel": b["andel"], "verdi": b["verdi"], "tjent": bidrag.get(b["navn"]),
+                       "om": s.get("om") or "", "hvorfor": (s.get("hvorfor") or [])[:2], "risiko": (s.get("risiko") or [])[:1],
+                       "rapport": info.get("rapport") or s.get("rapport"), "kjopt": d.get("kjopt"), "valuta": info.get("valuta") or "",
+                       "naa": naa, "maal": km.get("snitt"), "hjemmeside": info.get("hjemmeside"),
+                       "datoer": d.get("datoer") or [], "kurs": d.get("kurs") or []})
 
-    kort = [("AI-teamet", "ai"), ("Uten AI", "regel"), ("OSEBX", "osebx"), ("KLP AksjeGlobal", "klp")]
-    kort += [(navn, k) for k, (navn, _, _) in mb.EKSTRA_INDEKSER.items() if siste.get(k)]
-    kort_html = "".join(
-        f'<div class="kort{" hoved" if k == "ai" else ""}"><div class="lbl">{n}</div>'
-        f'<div class="tall">{float(siste.get(k, 300000)):,.0f} kr</div>'
-        f'<div class="{"opp" if pst(k) >= 0 else "ned"}">{pst(k):+.1%}</div></div>'.replace(",", " ")
-        for n, k in kort)
+    # --- handlene: planen for i dag, og det som er gjort
+    historikk = td._les(MAPPE / "ai_handler.json", [])
+    gjort = {x["dato"]: x["handler"] for x in historikk}
+    for r in logg:   # dager før prisene ble lagret: bruk loggen (uten pris)
+        if r["team"] == "AI-teamet" and r["handling"] in ("KJØP", "SELG") and r["dato"] not in {x["dato"] for x in historikk}:
+            gjort.setdefault(r["dato"], []).append(r)
+    data = {
+        "oppdatert": f"{datetime.now():%d.%m.%Y kl. %H.%M}", "start": _dato_lang(start), "startkapital": startkap,
+        "sisteDag": _dato_lang(verdi[-1]["dato"]) if verdi else "", "datoer": [r["dato"] for r in verdi], "serier": serier,
+        "aksjer": aksjer, "kontanter": kontanter + sum((rente or {}).get(k, 0) or 0 for k in ("fond", "paa_vei")),
+        "plan": [_enkel_handel(h, besluttet, saker, moter) for h in plan or []], "planDag": _dato_lang(besluttet) if besluttet else "",
+        "gjort": [{"dag": _dato_lang(d), "handler": [_enkel_handel(h, d, saker, moter) for h in gjort[d]]}
+                  for d in sorted(gjort, reverse=True) if gjort[d]][:25],
+    }
 
-    rader = "".join(
-        f"<tr class=klikk onclick=\"vis('{html.escape(b['navn'])}')\"><td><b>{html.escape(b['navn'])}</b> <span class=pil>›</span>"
-        f"<br><span class=dim>{html.escape(b.get('firma') or '')}</span>"
-        f"<br><span class=dim>{b['marked']} · {html.escape(b['bransje'])}</span></td>"
-        f"<td class=num>{b['andel']:.0%}<br><span class=dim>{b['verdi']:,.0f} kr</span></td>"
-        f"<td class='dim kjopt'>{html.escape(b['kjopt'])}</td><td class=hvorfor>{html.escape(b['hvorfor'])}</td></tr>".replace(",", " ")
-        for b in sorted(beholdning, key=lambda x: -x["andel"])) or "<tr><td colspan=4>Bare kontanter</td></tr>"
+    # --- «Mer»: alt det grundige, sammenbrettet
+    kost = (f"<div class=boks><p>Kurtasje og valuta så langt: <b>{kr(handelskost)} kr</b></p>"
+            f"<p>AI-kostnad denne måneden: <b>{ai_kost_mnd:.0f} av maks {ai_kost_maks:.0f} kr</b></p></div>")
+    mer = "".join(f"<details class=fold><summary>{t}</summary><div class=foldinn>{h}</div></details>" for t, h in [
+        ("Hvorfor gikk vi opp eller ned?", lag_laering(hvorfor, sjekk or [])),
+        ("Møtene", lag_moter(moter_json, moter_txt)),
+        ("Analytikernes kursmål", lag_kursmaal(kursmaal or [], kjop_margin)),
+        ("Markedet nå", lag_marked(marked or {})),
+        ("Notatbok og kalender", lag_notater(kalender or {})),
+        ("Test på gamle kurser", lag_backtest()),
+        ("Kostnader", kost)] if h)
 
-    handler = "".join(
-        f"<tr><td class=dim>{r['dato']}</td><td><span class='tag {r['handling'].lower()}'>{r['handling']}</span></td>"
-        f"<td><b>{html.escape(r['aksje'])}</b></td><td class=hvorfor>{html.escape(r['begrunnelse'])}</td></tr>"
-        for r in reversed([r for r in logg if r["team"] == "AI-teamet"][-60:]))
-
-    mote_html = lag_moter(moter_json, moter)
-    serie = {k: [float(r[k]) if r.get(k) else None for r in verdi] for k in ("ai", "regel", "osebx", "klp")}
-    for k in mb.EKSTRA_INDEKSER:
-        if any(r.get(k) for r in verdi):
-            serie[k] = [float(r[k]) if r.get(k) else None for r in verdi]
-    ekstra_navn = {k: n for k, (n, _, _) in mb.EKSTRA_INDEKSER.items() if k in serie}
-    kursmaal_html = lag_kursmaal(kursmaal or [], kjop_margin)
-    laering_html = lag_laering(hvorfor, sjekk or [])
-    marked_html = lag_marked(marked or {})
-    notat_html = lag_notater(kalender or {})
-    backtest_html = lag_backtest()
-    rente = rente or {}
-    rente_tekst = (f" · På rentekonto: {kr(rente.get('fond', 0))} kr" + (f" (+ {kr(rente['paa_vei'])} kr på vei til kontoen)" if rente.get("paa_vei") else "")
-                   + f" · Renter så langt: {kr(rente.get('renter', 0))} kr") if rente else ""
-    datoer = [r["dato"] for r in verdi]
-
+    def js(x):
+        return json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
     cj = MAPPE / "chart.umd.min.js"   # grafbiblioteket legges inn i siden, så den virker uten internett
     chartjs = (f"<script>{cj.read_text(encoding='utf-8')}</script>" if cj.exists() else
                '<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>')
-    ordre_html = lag_dagens_kort(verdi, logg, plan or [], besluttet)
-    detalj_json = json.dumps(detaljer or {}, ensure_ascii=False).replace("</", "<\\/")
-    side = f"""<!DOCTYPE html>
-<html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Helland AI-team</title>
-{chartjs}
-<style>
-:root{{--bg:#f6f7f9;--kort:#fff;--tekst:#14171f;--dim:#6b7280;--linje:#e5e7eb;--opp:#0a7d4f;--ned:#c0392b;--aksent:#1f4fd8}}
-@media(prefers-color-scheme:dark){{:root{{--bg:#0f1115;--kort:#181b22;--tekst:#e8eaed;--dim:#9aa0aa;--linje:#2a2e37;--opp:#3ecf8e;--ned:#ff6b6b;--aksent:#7aa2ff}}}}
-*{{box-sizing:border-box}}body{{margin:0;font:15px/1.45 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--tekst)}}
-main{{max-width:1000px;margin:auto;padding:20px 16px 60px}}h1{{font-size:22px;margin:0}}h2{{font-size:16px;margin:28px 0 10px}}
-.dim{{color:var(--dim);font-size:13px}}.rad{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}}
-.kort{{background:var(--kort);border:1px solid var(--linje);border-radius:12px;padding:12px 14px}}.kort.hoved{{border-color:var(--aksent)}}
-.lbl{{color:var(--dim);font-size:13px}}.tall{{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}}
-.opp{{color:var(--opp);font-weight:600}}.ned{{color:var(--ned);font-weight:600}}
-.boks{{background:var(--kort);border:1px solid var(--linje);border-radius:12px;padding:14px;overflow-x:auto}}
-table{{width:100%;border-collapse:collapse}}td{{padding:8px 6px;border-top:1px solid var(--linje);vertical-align:top}}
-.num{{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}}.hvorfor{{font-size:13px;min-width:220px}}
-.tag{{font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--linje)}}.tag.kjøp{{background:#d1f5e4;color:#075e3b}}
-.tag.selg{{background:#fde2e0;color:#8f2219}}
-.dk{{border-color:var(--aksent)}}.dk .dag{{font-size:18px;font-weight:600}}.dk .linje1{{margin:2px 0 4px}}
-.dk h5{{margin:14px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}}
-.hrad{{display:grid;grid-template-columns:58px 1fr auto;gap:4px 10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--linje)}}
-.hrad .pris{{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}}.hrad .grunn{{grid-column:2/4;font-size:13px;color:var(--dim)}}
-.ingen{{padding:8px 0;border-top:1px solid var(--linje)}}details{{border-top:1px solid var(--linje);padding:8px 0}}summary{{cursor:pointer;font-weight:600}}
-@media(max-width:620px){{.kjopt{{display:none}}.hvorfor{{min-width:0}}td{{padding:7px 4px}}#handler td:first-child{{display:none}}}}
-.mote{{margin-bottom:22px}}.motehode{{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}}
-.motehode h3{{margin:0;font-size:17px}}.forvalter{{background:var(--kort);border:1px solid var(--linje);border-left:4px solid var(--aksent);border-radius:10px;padding:10px 14px;margin:10px 0}}
-.sak{{background:var(--kort);border:1px solid var(--linje);border-radius:14px;padding:16px;margin:12px 0}}
-.sak h4{{margin:0;font-size:18px}}.sak .under{{color:var(--dim);font-size:13px;margin-top:2px}}
-.sak .kort{{font-size:15.5px;margin:12px 0 6px;font-weight:500}}.sak h5{{margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}}
-.sak ul{{margin:0;padding-left:20px}}.sak li{{margin:3px 0}}
-.tall-rad{{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}}.chip{{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--linje);white-space:nowrap}}
-.chip.p{{color:var(--opp)}}.chip.n{{color:var(--ned)}}
-.prat{{display:grid;gap:8px}}.replikk{{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start}}
-.hvem{{font-size:12.5px;font-weight:600;padding:5px 8px;border-radius:8px;text-align:center;background:var(--bg);border:1px solid var(--linje)}}
-.boble{{background:var(--bg);border-radius:10px;padding:7px 11px;font-size:14px}}
-.to{{display:grid;grid-template-columns:1fr 1fr;gap:14px}}.kal{{background:var(--bg);border-radius:10px;padding:9px 12px}}
-@media(max-width:620px){{.to{{grid-template-columns:1fr}}.replikk{{grid-template-columns:1fr}}.hvem{{justify-self:start}}}}
-tr.klikk,td.klikk{{cursor:pointer}}tr.klikk:hover td{{background:var(--bg)}}.pil{{color:var(--dim)}}
-#panel{{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:9;overflow-y:auto;padding:24px 12px}}
-#panel .inn{{max-width:760px;margin:auto;background:var(--kort);border-radius:16px;padding:20px;border:1px solid var(--linje)}}
-#panel .lukk{{float:right;border:0;background:var(--bg);color:var(--tekst);border-radius:999px;width:34px;height:34px;font-size:18px;cursor:pointer}}
-.maal{{position:relative;height:38px;margin:26px 6px 8px}}.maal .linje{{position:absolute;top:16px;left:0;right:0;height:6px;border-radius:3px;background:var(--linje)}}
-.maal .pkt{{position:absolute;top:8px;width:3px;height:22px;border-radius:2px}}.maal .lbl2{{position:absolute;top:-18px;font-size:11.5px;transform:translateX(-50%);white-space:nowrap}}
-.rad2{{display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid var(--linje);font-size:14px}}
-.bidrag{{display:grid;grid-template-columns:90px 1fr 90px;gap:8px;align-items:center;font-size:14px;padding:3px 0}}.strek{{height:8px;background:var(--bg);border-radius:4px;overflow:hidden}}.strek i{{display:block;height:100%;border-radius:4px}}h5.ov{{margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}}
-pre{{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;margin:8px 0 0}}
-</style></head><body><main>
-<h1>Helland AI-team</h1>
-<div class="dim">Paper trading med lekepenger · startet {start} med 300 000 kr per strategi · siste møte {siste_mote} ·
-oppdatert {datetime.now():%d.%m.%Y kl. %H:%M}</div>
-<div class="rad">{kort_html}</div>
-{ordre_html}
-<h2>Utvikling</h2><div class="boks"><div style="position:relative;height:300px"><canvas id="graf"></canvas></div></div>
-{laering_html}{marked_html}{kursmaal_html}{notat_html}<h2>Dette eier AI-teamet nå</h2><p class="dim" style="margin-top:-4px">Trykk på en aksje for graf, selskap, eiere og kursmål.</p><div class="boks"><table>{rader}</table>
-<p class="dim">Kontanter på konto: {kr(kontanter)} kr{rente_tekst} · Handelskostnader så langt: {kr(handelskost)} kr ·
-AI-kostnad denne måneden: {ai_kost_mnd:.2f} av maks {ai_kost_maks:.0f} kr</p></div>
-{f'<p class=dim>Penger som ikke står i aksjer, står på en rentekonto med ca. {str(round(rente.get("sats", 0) * 100, 1)).replace(".", ",")} % rente (anslag), og kan tas ut samme dag – slik familieselskapet gjør. Da er pengene alltid i arbeid, og teamet kan kjøpe med en gang, også når børsen har falt mye. Bare {rente.get("buffer", 0):.0%} står som vanlige kontanter.</p>' if rente else ""}
-<h2>Møtene</h2>{mote_html}
-{backtest_html}
-<h2>Alle handler</h2><div class="boks"><table id="handler">{handler or '<tr><td class=dim>Ingen handler ennå.</td></tr>'}</table></div>
-<p class="dim">Dette er en simulering. Ingen ekte penger er brukt, og resultater fra en test er ingen garanti for fremtiden.</p>
-</main>
-<script>
-const d={json.dumps(datoer)},s={json.dumps(serie)},EN={json.dumps(ekstra_navn, ensure_ascii=False)};
-const EF={{sp500:'#c0392b',nasdaq:'#16a085',acwi:'#2c3e50',europa:'#d4ac0d'}};
-if(window.Chart&&d.length>1){{const f=getComputedStyle(document.body).color;
-new Chart(document.getElementById('graf'),{{type:'line',data:{{labels:d,datasets:[
-{{label:'AI-teamet',data:s.ai,borderColor:'#1f4fd8',borderWidth:2.5,pointRadius:0}},
-{{label:'Uten AI',data:s.regel,borderColor:'#9b59b6',borderWidth:1.5,pointRadius:0}},
-{{label:'OSEBX',data:s.osebx,borderColor:'#e67e22',borderWidth:1.5,pointRadius:0}},
-{{label:'KLP AksjeGlobal',data:s.klp,borderColor:'#7f8c8d',borderWidth:1.5,pointRadius:0}},
-...Object.keys(EN).map(k=>({{label:EN[k],data:s[k],borderColor:EF[k]||'#999',borderWidth:1.2,borderDash:[5,4],pointRadius:0,spanGaps:true}}))]}},
-options:{{maintainAspectRatio:false,interaction:{{mode:'index',intersect:false}},plugins:{{legend:{{labels:{{color:f}}}}}},
-scales:{{x:{{ticks:{{color:f,maxTicksLimit:6,maxRotation:0}}}},y:{{ticks:{{color:f}}}}}}}}}});}}
-else{{document.getElementById('graf').outerHTML='<p class=dim>Grafen kommer når det er minst to dager med tall.</p>'}}
-</script>
-<div id="panel" onclick="if(event.target.id=='panel')lukk()"><div class="inn" id="panelinn"></div></div>
-<script>const DET={detalj_json};</script>
-<script>{detalj_js}</script>
-</body></html>"""
+    side = (MAPPE / "side_mal.html").read_text(encoding="utf-8")
+    for merke, innhold in (("<!--CHARTJS-->", chartjs), ("<!--MER-->", mer), ("/*DATA*/null", js(data)),
+                           ("/*LAND*/[]", json.dumps(td._les(MAPPE / "globus.json", [])))):
+        side = side.replace(merke, innhold)
     (MAPPE / "nettside.html").write_text(side, encoding="utf-8")
     return MAPPE / "nettside.html"
 
@@ -192,72 +163,6 @@ def _dato_lang(d):
         return f"{UKEDAG[dd.weekday()]} {dd.day}. {MND[dd.month - 1]}"
     except Exception:
         return d or ""
-
-
-def _antall(x):
-    return f"{x:.0f}" if abs(x - round(x)) < 0.05 or x >= 10 else f"{x:.1f}".replace(".", ",")
-
-
-def _handel_rad(h, ca=False):
-    """Én linje: KJØP  DNB  78 stk à 316 kr = 24 700 kr  (+ kort grunn)."""
-    tilde = "ca. " if ca else ""
-    ekstra = {"alt": " (alt)", "juster": " (justert)"}.get(h.get("type"), "")
-    pris = (f"{tilde}{_antall(h['antall'])} stk à {kr(h['kurs'])} kr<br><b>{'≈ ' if ca else ''}{kr(h['belop'])} kr</b>"
-            if h.get("kurs") else "<span class=dim>pris ikke lagret</span>")
-    return (f"<div class=hrad><span><span class='tag {h['handling'].lower()}'>{_e(h['handling'])}</span></span>"
-            f"<span><a href=\"#\" onclick=\"vis('{_e(h['aksje'])}');return false\" style='color:inherit'><b>{_e(h['aksje'])}</b></a>{ekstra}</span>"
-            f"<span class=pris>{pris}</span>"
-            + (f"<span class=grunn>{_e(h['grunn'])}</span>" if h.get("grunn") else "") + "</div>")
-
-
-def lag_dagens_kort(verdi, logg, plan, besluttet):
-    """Kort og enkelt: hva skjer i dag – planlagte kjøp/salg, utførte handler med pris, og hvordan det gikk."""
-    try:
-        historikk = json.loads((MAPPE / "ai_handler.json").read_text(encoding="utf-8") or "[]")
-    except Exception:
-        historikk = []
-    utfort = {x["dato"]: x["handler"] for x in historikk}
-    # dager før prisene ble lagret: bruk loggen (uten pris)
-    for r in logg:
-        if r["team"] == "AI-teamet" and r["handling"] in ("KJØP", "SELG") and r["dato"] not in {x["dato"] for x in historikk}:
-            utfort.setdefault(r["dato"], []).append({"aksje": r["aksje"], "handling": r["handling"],
-                                                    "grunn": _kort(r.get("begrunnelse", ""))})
-    # porteføljen
-    if len(verdi) >= 1:
-        siste = verdi[-1]
-        v = float(siste["ai"])
-        forrige = float(verdi[-2]["ai"]) if len(verdi) >= 2 else 300000
-        dag = v - forrige
-        port = (f"<div class=linje1>AI-teamet: <b>{kr(v)} kr</b> · {_dato_lang(siste['dato'])}: "
-                f"<span class={'opp' if dag >= 0 else 'ned'}>{'+' if dag >= 0 else '−'}{kr(abs(dag))} kr ({_p(dag / forrige)})</span>"
-                f" · siden start: <span class={'opp' if v >= 300000 else 'ned'}>{_p(v / 300000 - 1)}</span></div>")
-    else:
-        port = ""
-    deler = []
-    if plan:
-        deler.append(f"<h5>Plan for i dag (bestemt i morgenmøtet {_e(_dato_lang(besluttet))})</h5>"
-                     + "".join(_handel_rad(h, ca=True) for h in plan)
-                     + "<p class=dim style='margin:6px 0 0'>Prisen er gårsdagens sluttkurs. Den ekte prisen blir åpningskursen, "
-                       "og handelen vises under «utført» etter kveldskjøringen.</p>")
-    if utfort:
-        d = max(utfort)
-        hs = utfort[d]
-        kurt = sum(h.get("kurtasje", 0) for h in hs)
-        deler.append(f"<h5>Siste handler · utført {_e(_dato_lang(d))} til åpningskurs</h5>"
-                     + ("".join(_handel_rad(h) for h in hs) if hs else "<div class=ingen>Ingen kjøp eller salg.</div>")
-                     + (f"<p class=dim style='margin:6px 0 0'>Kurtasje og valuta for disse: {kr(kurt)} kr.</p>" if kurt else ""))
-        eldre = sorted((x for x in utfort if x != d), reverse=True)[:20]
-        if eldre:
-            deler.append("<details><summary>Tidligere dager</summary>" + "".join(
-                f"<h5>{_e(_dato_lang(x))}</h5>" + ("".join(_handel_rad(h) for h in utfort[x]) or "<div class=ingen>Ingen kjøp eller salg.</div>")
-                for x in eldre) + "</details>")
-    idag = date.today()
-    if not plan and not (utfort and max(utfort) == idag.isoformat()):
-        tekst = ("Børsen er stengt i dag. Neste morgenmøte er mandag før børsen åpner." if idag.weekday() >= 5
-                 else "Ingen nye kjøp eller salg i dag – teamet beholder porteføljen.")
-        deler.insert(0, f"<h5>I dag</h5><div class=ingen>{tekst}</div>")
-    return (f"<h2>Dagens kort</h2><div class='boks dk'><div class=dag>{_e(_dato_lang(date.today().isoformat())).capitalize()}</div>"
-            f"{port}{''.join(deler)}<p class=dim style='margin:8px 0 0'>Priser i norske kroner (USA-aksjer er regnet om). Lekepenger – ikke et råd om å kjøpe eller selge.</p></div>")
 
 
 def _kort(g):
@@ -491,63 +396,3 @@ def lag_moter(moter_json, moter_txt):
         ut += [f"<details class=boks><summary>{m.stem}</summary><pre>{html.escape(m.read_text(encoding='utf-8'))}</pre></details>"
                for m in moter_txt]
     return "".join(ut)
-
-
-detalj_js = r"""
-let pgraf=null;
-const pct=v=>v==null?'–':(v*100).toFixed(1).replace('.',',')+' %';
-const tall=(v,d=0)=>v==null?'–':Number(v).toLocaleString('nb-NO',{maximumFractionDigits:d});
-const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ANB={strong_buy:'Sterkt kjøp',buy:'Kjøp',hold:'Hold',underperform:'Svakere enn markedet',sell:'Selg',none:'–'};
-function lukk(){document.getElementById('panel').style.display='none';if(pgraf){pgraf.destroy();pgraf=null}}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')lukk()});
-function vis(navn){
-  const d=DET[navn]; if(!d) return;
-  const i=d.info||{}, km=i.kursmaal||{}, v=i.valuta||'';
-  const naa=i.kurs_naa ?? d.kurs.filter(x=>x!=null).slice(-1)[0];
-  const gyl=d.kurs.filter(x=>x!=null), forste=gyl[0], sist=gyl[gyl.length-1], endr=(forste&&sist)?sist/forste-1:null;
-  let maal='<p class=dim>Yahoo har ingen kursmål for denne aksjen.</p>';
-  if(km.snitt&&km.lav&&km.hoy&&naa){
-    const lo=Math.min(km.lav,naa)*0.97, hi=Math.max(km.hoy,naa)*1.03, x=p=>((p-lo)/(hi-lo)*100).toFixed(1)+'%';
-    const opp=km.snitt/naa-1;
-    maal=`<div class=maal><div class=linje></div>
-      <div class=pkt style="left:${x(km.lav)};background:var(--dim)"></div><div class=lbl2 style="left:${x(km.lav)}">lav ${tall(km.lav,1)}</div>
-      <div class=pkt style="left:${x(km.hoy)};background:var(--dim)"></div><div class=lbl2 style="left:${x(km.hoy)}">høy ${tall(km.hoy,1)}</div>
-      <div class=pkt style="left:${x(km.snitt)};background:var(--opp)"></div><div class=lbl2 style="left:${x(km.snitt)};top:32px;color:var(--opp)">snitt ${tall(km.snitt,1)}</div>
-      <div class=pkt style="left:${x(naa)};background:var(--aksent);width:4px"></div><div class=lbl2 style="left:${x(naa)};top:32px;color:var(--aksent)">nå ${tall(naa,1)}</div></div>
-      <p style="margin-top:28px">${tall(km.antall)} analytikere har et snitt-kursmål på <b>${tall(km.snitt,1)} ${esc(v)}</b>,
-      altså <b class="${opp>=0?'opp':'ned'}">${opp>=0?'+':''}${pct(opp)}</b> fra kursen nå. Samlet anbefaling: <b>${esc(ANB[km.anbefaling]||km.anbefaling||'–')}</b>.</p>`;
-  }
-  const a=i.anbefalinger||{}, sumA=['strongBuy','buy','hold','sell','strongSell'].reduce((s,k)=>s+(a[k]||0),0);
-  const fordeling=sumA?`<p class=dim>Fordeling: ${a.strongBuy||0} sterkt kjøp · ${a.buy||0} kjøp · ${a.hold||0} hold · ${a.sell||0} selg · ${a.strongSell||0} sterkt selg</p>`:'';
-  const eiere=(i.eiere||[]).length?(i.eiere.map(e=>`<div class=rad2><span>${esc(e.navn)}</span><span>${pct(e.andel)}</span></div>`).join('')):'<p class=dim>Yahoo har ikke liste over største eiere for denne aksjen.</p>';
-  const andeler=(i.innsidere_andel!=null||i.institusjoner_andel!=null)?`<p class=dim>Innsidere (ledelse/styre/storeiere) eier ${pct(i.innsidere_andel)}, fond og institusjoner ${pct(i.institusjoner_andel)}.</p>`:'';
-  const sak=document.getElementById('sak-'+navn);
-  document.getElementById('panelinn').innerHTML=`
-    <button class=lukk onclick="lukk()">×</button>
-    <h2 style="margin:0">${esc(i.navn||navn)}</h2>
-    <div class=dim>${esc(navn)} · ${esc(d.marked)} · ${esc(d.bransje)}${i.hjemmeside?` · <a href="${esc(i.hjemmeside)}" target=_blank rel=noopener>nettside</a>`:''}</div>
-    <div class=rad style="margin-top:12px">
-      <div class=kort><div class=lbl>Kurs nå</div><div class=tall>${tall(naa,2)} ${esc(v)}</div><div class="${endr>=0?'opp':'ned'}">${endr==null?'':(endr>=0?'+':'')+pct(endr)} siste år</div></div>
-      <div class=kort><div class=lbl>Kjøpt av teamet</div><div class=tall style="font-size:16px">${esc(d.kjopt||'–')}</div></div>
-      <div class=kort><div class=lbl>Markedsverdi</div><div class=tall style="font-size:16px">${i.markedsverdi?tall(i.markedsverdi/1e9,1)+' mrd '+esc(v):'–'}</div></div>
-      <div class=kort><div class=lbl>Neste rapport</div><div class=tall style="font-size:16px">${esc(i.rapport||'–')}</div></div>
-    </div>
-    <h2>Kursen siste år</h2><div style="position:relative;height:240px"><canvas id=pgraf></canvas></div>
-    <h2>Om selskapet</h2><p>${esc(i.full_om||i.om||'Yahoo har ingen beskrivelse.')}</p>
-    ${i.ansatte?`<p class=dim>Ansatte: ${tall(i.ansatte)}</p>`:''}
-    <h2>Analytikernes kursmål</h2>${maal}${fordeling}
-    <h2>Største eiere</h2>${andeler}${eiere}
-    ${sak?`<p style="margin-top:18px"><a href="#sak-${esc(navn)}" onclick="lukk()">Les hvorfor teamet kjøpte ›</a></p>`:''}
-    <p class=dim style="margin-top:14px">Kilde: Yahoo Finance. Kursmål er analytikernes meninger, ikke en garanti.</p>`;
-  document.getElementById('panel').style.display='block';
-  if(window.Chart){
-    const f=getComputedStyle(document.body).color, ki=d.datoer.indexOf(d.kjopt);
-    pgraf=new Chart(document.getElementById('pgraf'),{type:'line',data:{labels:d.datoer,datasets:[
-      {label:navn,data:d.kurs,borderColor:'#1f4fd8',borderWidth:2,pointRadius:d.datoer.map((_,k)=>k===ki?6:0),pointBackgroundColor:'#0a7d4f',spanGaps:true},
-      ...(km.snitt?[{label:'Kursmål snitt',data:d.datoer.map(()=>km.snitt),borderColor:'#0a7d4f',borderDash:[6,4],borderWidth:1.2,pointRadius:0}]:[])]},
-      options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{color:f}}},
-      scales:{x:{ticks:{color:f,maxTicksLimit:6,maxRotation:0}},y:{ticks:{color:f}}}}});
-  }
-}
-"""

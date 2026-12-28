@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Helland AI-team</title>
+<!--CHARTJS-->
+<style>
+:root{--bg:#edf2f2;--kort:#fff;--tekst:#10242b;--dim:#5a6e75;--linje:#d5dfe0;--opp:#0b7a55;--ned:#bf3a2b;--aksent:#0f5c73;--gul:#e39b00;
+--hav1:#1c6476;--hav2:#0c3340;--land:#a9dccf}
+@media(prefers-color-scheme:dark){:root{--bg:#0a171c;--kort:#12252c;--tekst:#e6eff0;--dim:#93a8ae;--linje:#23393f;--opp:#4fd3a0;--ned:#ff8272;--aksent:#7cc6da;--gul:#f5b52e;
+--hav1:#1a5a6b;--hav2:#0b2c37;--land:#8fcbbd}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tekst);-webkit-text-size-adjust:100%}
+main{max-width:920px;margin:auto;padding:18px 16px calc(96px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--gul);outline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font-size:17px;font-weight:650}h2{font-size:21px;font-weight:680;letter-spacing:-.01em}
+.dim{color:var(--dim);font-size:14px}.opp{color:var(--opp)}.ned{color:var(--ned)}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+nav{display:flex;gap:4px}
+nav button{border:0;background:none;padding:9px 14px;border-radius:10px;font-weight:600;color:var(--dim);cursor:pointer;position:relative}
+nav button[aria-current=page]{background:var(--tekst);color:var(--bg)}
+nav .prikk{display:inline-block;min-width:19px;padding:0 5px;margin-left:6px;border-radius:10px;background:var(--gul);color:#10242b;font-size:12.5px;line-height:19px;text-align:center}
+@media(max-width:640px){nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--kort);border-top:1px solid var(--linje);padding:8px 10px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}
+nav button{flex:1;padding:11px 4px}}
+section[hidden]{display:none}
+.boks{background:var(--kort);border:1px solid var(--linje);border-radius:16px;padding:16px}
+/* Verden */
+.topp{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stor{font-size:40px;font-weight:720;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.velger{display:inline-flex;background:var(--linje);border-radius:11px;padding:3px}
+.velger button{border:0;background:none;border-radius:8px;padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer;color:var(--dim)}
+.velger button[aria-pressed=true]{background:var(--kort);color:var(--tekst)}
+.verden{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:center;margin:10px 0 18px}
+@media(max-width:760px){.verden{grid-template-columns:minmax(0,1fr);gap:6px}}
+#globus{display:block;width:100%;aspect-ratio:1;max-width:470px;margin:auto;touch-action:pan-y;cursor:grab}#globus:active{cursor:grabbing}
+.liste button{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;text-align:left;border:0;background:none;padding:9px 10px 10px;border-radius:12px;cursor:pointer;gap:0 10px;align-items:baseline}
+.liste button+button{margin-top:1px}.liste button.valgt{background:var(--kort);box-shadow:inset 0 0 0 1px var(--linje)}
+.liste b{font-weight:640}.liste .ai span>b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gul);margin-right:7px}
+.stolpe{grid-column:1/3;height:5px;margin-top:6px;border-radius:3px;background:var(--linje);overflow:hidden}.stolpe i{display:block;height:100%;border-radius:3px;background:currentColor}
+/* Aksjer */
+.rutenett{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:12px;margin-top:14px}
+.aksje{text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px}.aksje:hover{border-color:var(--aksent)}
+.aksje h3{font-size:17px;font-weight:660;line-height:1.25}.linje{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.aksje p{font-size:14.5px;color:var(--dim)}.aksje svg{width:100%;height:42px;display:block}.aksje .bunn{margin-top:auto}
+.fordeling{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px;margin:12px 0 6px}.fordeling i{background:var(--aksent)}.fordeling i.kontant{background:var(--linje)}
+/* Handler */
+.ordre{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;padding:16px;margin-top:10px}
+.verb{grid-row:1/4;align-self:start;min-width:66px;text-align:center;padding:8px 10px;border-radius:10px;font-weight:700;color:#fff;background:#0b7a55}.verb.selg{background:#b03526}
+.ordre h3{font-size:18px;font-weight:660}.ordre .mye{font-weight:600}.ordre .hv{margin-top:4px;color:var(--dim);font-size:15px}
+.ingen{padding:22px 18px;margin-top:12px}.under{margin:28px 0 0}
+.dag{margin-top:16px}.dag h3{font-size:14px;color:var(--dim);font-weight:600}
+.enlinje{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--linje);font-size:15px}
+/* Panel */
+dialog{border:0;border-radius:20px;padding:20px;width:min(560px,calc(100vw - 24px));max-height:88vh;background:var(--kort);color:var(--tekst)}dialog::backdrop{background:rgba(6,20,26,.6)}
+dialog .lukk{border:0;background:var(--bg);width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer;flex:none}
+dialog h4{margin:16px 0 4px;font-size:15px}dialog ul{margin:0;padding-left:19px}.fakta{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:14px}
+/* Mer (de grundige sidene) */
+.fold{background:var(--kort);border:1px solid var(--linje);border-radius:14px;margin-top:10px}.fold>summary{padding:15px 16px;font-weight:640;cursor:pointer}
+.foldinn{padding:0 16px 16px;overflow-x:auto;font-size:15px}.foldinn>h2{display:none}.foldinn .boks{border:0;padding:0;background:none}
+.foldinn p{margin:8px 0}.foldinn table{width:100%;border-collapse:collapse}.foldinn td{padding:8px 6px;border-top:1px solid var(--linje);vertical-align:top}
+.foldinn details{border-top:1px solid var(--linje);padding:10px 0}.foldinn summary{cursor:pointer;font-weight:600}.foldinn td.num{text-align:right}
+.hvorfor{font-size:14px;min-width:200px}.tag{font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--linje)}
+.to{display:grid;grid-template-columns:1fr 1fr;gap:16px}h5{margin:14px 0 6px;font-size:14px;color:var(--dim)}
+.bidrag{display:grid;grid-template-columns:84px 1fr 84px;gap:8px;align-items:center;font-size:14px;padding:3px 0}.bidrag .num{text-align:right}.strek{height:8px;background:var(--bg);border-radius:4px;overflow:hidden}.strek i{display:block;height:100%}
+.motehode{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}.motehode h3{font-size:16px}
+.forvalter,.sak{background:var(--bg);border-radius:12px;padding:12px 14px;margin:10px 0}.sak h4{margin:0;font-size:16px}.sak ul{margin:0;padding-left:20px}
+.chip{display:inline-block;font-size:12.5px;padding:2px 8px;border-radius:9px;border:1px solid var(--linje);margin:2px 0}.chip.p{color:var(--opp)}.chip.n{color:var(--ned)}.tall-rad{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.replikk{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:5px 0}.hvem{font-size:13px;font-weight:600}.boble{font-size:14px}.pil{display:none}pre{white-space:pre-wrap}
+@media(max-width:620px){.to,.replikk{grid-template-columns:1fr;gap:2px 0}}
+footer{margin-top:28px}
+</style></head><body><main>
+<header><h1>Helland AI-team</h1><nav aria-label="Sider"></nav></header>
+
+<section id="verden">
+  <div class="topp"><div><div class="stor" id="sum"></div><p id="sumtekst"></p></div>
+  <div class="velger" role="group" aria-label="Periode"><button data-p="total">Siden start</button><button data-p="dag">Siste dag</button></div></div>
+  <div class="verden"><canvas id="globus" role="img" aria-label="Jordklode med indeksene. Tallene står også i lista."></canvas><div class="liste" id="liste"></div></div>
+  <div class="boks"><div style="position:relative;height:250px"><canvas id="graf" role="img" aria-label="Graf over utviklingen i prosent"></canvas></div></div>
+</section>
+
+<section id="aksjer" hidden><h2>Aksjene teamet eier</h2><div class="fordeling" id="fordeling"></div><p class="dim" id="kontanter"></p><div class="rutenett" id="kortene"></div></section>
+<section id="handler" hidden><div id="plan"></div><div id="gjort"></div></section>
+<section id="mer" hidden><h2>Mer</h2><!--MER--></section>
+<footer class="dim">Lekepenger, ingen ekte handler. <span id="oppd"></span></footer>
+</main>
+<dialog id="panel"></dialog>
+<script>
+const D=/*DATA*/null, LAND=/*LAND*/[];
+const $=s=>document.querySelector(s), css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kr=v=>Math.round(v).toLocaleString('nb-NO')+' kr', fkr=v=>(v>=0?'+':'−')+kr(Math.abs(v));
+const pst=v=>{const t=(Math.abs(v)*100).toFixed(1).replace('.',',');return (t==='0,0'?'':v>0?'+':'−')+t+' %'};
+const farge=v=>v>=0?'opp':'ned', stk=v=>v==null?'':(v>=10?Math.round(v):v.toFixed(1).replace('.',','))+' stk';
+const rolig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let periode='total', valgt=null;
+
+/* ---------- sider ---------- */
+const SIDER=[['verden','Verden'],['aksjer','Aksjer'],['handler','Handler'],['mer','Mer']];
+$('nav').innerHTML=SIDER.map(([i,n])=>`<button data-s="${i}">${n}${i==='handler'&&D.plan.length?`<span class=prikk>${D.plan.length}</span>`:''}</button>`).join('');
+function gaa(s){if(!SIDER.some(x=>x[0]===s))s='verden';
+  SIDER.forEach(([i])=>{$('#'+i).hidden=i!==s;const b=$(`nav [data-s=${i}]`);i===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});scrollTo(0,0);tegn()}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.s};
+addEventListener('hashchange',()=>gaa(location.hash.slice(1)));
+
+/* ---------- verden ---------- */
+const ai=D.serier.find(x=>x.id==='ai');
+function tegnListe(){
+  const v=x=>x[periode], r=[...D.serier].sort((a,b)=>v(b)-v(a)), m=Math.max(...r.map(x=>Math.abs(v(x))),.001);
+  $('#liste').innerHTML=r.map(x=>`<button data-i="${x.id}" class="${x.id===valgt?'valgt':''} ${x.id==='ai'?'ai':''}"><span><b>${esc(x.navn)}</b> <span class=dim>${esc(x.sted)}</span></span>
+    <b class="num ${farge(v(x))}">${pst(v(x))}</b><span class="stolpe ${farge(v(x))}"><i style="width:${Math.abs(v(x))/m*100}%"></i></span></button>`).join('');
+  document.querySelectorAll('.velger button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===periode));
+}
+if(ai){$('#sum').textContent=kr(ai.verdi);
+  $('#sumtekst').innerHTML=`<b class=${farge(ai.total)}>${pst(ai.total)}</b> siden start · <b class=${farge(ai.dag)}>${pst(ai.dag)}</b> ${esc(D.sisteDag)}`}
+$('.velger').onclick=e=>{const b=e.target.closest('button');if(b){periode=b.dataset.p;tegnListe();tegn()}};
+$('#liste').onclick=e=>{const b=e.target.closest('button');if(b)velg(b.dataset.i)};
+function velg(id){valgt=valgt===id?null:id;const x=D.serier.find(s=>s.id===valgt);
+  if(x&&x.lon!=null){maalLon=x.lon;maalLat=Math.min(x.lat,45);pause=performance.now()+6000}
+  if(x&&x.lon==null&&['acwi','klp'].includes(x.id)){ring=performance.now();pause=ring+2500}
+  if(rolig&&maalLon!=null){lon=maalLon;lat=maalLat;maalLon=null}
+  tegnListe();tegn()}
+
+/* jordkloden: prikker på land, dra for å snu */
+const G=$('#globus'), g=G.getContext('2d'), RAD=Math.PI/180, HVILE=-46;
+let lon=HVILE,lat=30,maalLon=null,maalLat=null,pause=0,ring=-1e9,drar=null,treff=[];
+function proj(lo,la,R,c){const a=(lo-lon)*RAD,f=la*RAD,f0=lat*RAD;
+  return [c+R*Math.cos(f)*Math.sin(a), c-R*(Math.cos(f0)*Math.sin(f)-Math.sin(f0)*Math.cos(f)*Math.cos(a)), Math.sin(f0)*Math.sin(f)+Math.cos(f0)*Math.cos(f)*Math.cos(a)]}
+function tegn(){
+  const W=G.clientWidth;if(!W)return;const dpr=Math.min(devicePixelRatio||1,2);
+  if(G.width!==Math.round(W*dpr)){G.width=G.height=Math.round(W*dpr)}
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,W);
+  const c=W/2,R=W*.43,h=g.createRadialGradient(c-R*.4,c-R*.45,R*.1,c,c,R);h.addColorStop(0,css('--hav1'));h.addColorStop(1,css('--hav2'));
+  g.fillStyle=h;g.beginPath();g.arc(c,c,R,0,7);g.fill();
+  g.fillStyle=css('--land');
+  for(let i=0;i<LAND.length;i+=2){const [x,y,z]=proj(LAND[i],LAND[i+1],R,c);if(z>0){g.globalAlpha=.25+.7*z;const s=R*.0125*(.45+.55*z);g.beginPath();g.arc(x,y,s,0,7);g.fill()}}
+  g.globalAlpha=1;
+  const t=(performance.now()-ring)/1000;
+  if(t<1.6||['acwi','klp'].includes(valgt)){g.strokeStyle=css('--gul');g.lineWidth=3;g.beginPath();g.arc(c,c,R+6,-Math.PI/2,-Math.PI/2+Math.PI*2*(rolig?1:Math.min(1,t/1.2)));g.stroke()}
+  treff=[];const fs=Math.max(12.5,Math.min(14.5,W*.036)),bokser=[];
+  for(const x of D.serier){if(x.lon==null)continue;const [px,py,z]=proj(x.lon,x.lat,R,c);if(z<.04)continue;
+    const v=x[periode],f=v>=0?'#6fe3b6':'#ff9a8c';
+    g.fillStyle=f;g.beginPath();g.arc(px,py,x.id===valgt?7.5:5.5,0,7);g.fill();g.strokeStyle='#0c3340';g.lineWidth=2;g.stroke();
+    const p=pst(v);g.font=`650 ${fs}px system-ui,sans-serif`;const w1=g.measureText(x.navn+' ').width,w=w1+g.measureText(p).width+16,H=fs+12;
+    let bx=Math.max(2,Math.min(W-w-2,px-w/2)),by=x.id==='osebx'||x.id==='nasdaq'?py-H-10:py+11;
+    for(const b of bokser)if(bx<b[0]+b[2]&&bx+w>b[0]&&by<b[1]+H+3&&by+H+3>b[1])by=b[1]+H+4;
+    bokser.push([bx,by,w]);
+    g.fillStyle='#06222be8';g.beginPath();g.roundRect(bx,by,w,H,8);g.fill();
+    if(x.id===valgt){g.strokeStyle=css('--gul');g.lineWidth=2;g.stroke()}
+    g.textBaseline='middle';g.fillStyle='#fff';g.fillText(x.navn,bx+8,by+H/2+.5);g.fillStyle=f;g.fillText(p,bx+8+w1,by+H/2+.5);
+    treff.push([bx,by,w,H,x.id],[px-14,py-14,28,28,x.id])}
+}
+let t0=performance.now();
+function loop(n){const dt=Math.min(50,n-t0);t0=n;
+  if(!$('#verden').hidden&&!document.hidden&&!drar){
+    if(maalLon!=null){let d=((maalLon-lon+540)%360)-180;lon+=d*Math.min(1,dt/220);lat+=(maalLat-lat)*Math.min(1,dt/220);if(Math.abs(d)<.3)maalLon=null}
+    else if(n>pause&&!valgt){const m=HVILE+13*Math.sin(n/5200),d=((m-lon+540)%360)-180;lon+=d*Math.min(1,dt/900);lat+=(30-lat)*Math.min(1,dt/900)}
+    tegn()}
+  requestAnimationFrame(loop)}
+G.onpointerdown=e=>{drar={x:e.clientX,y:e.clientY,lon,lat,flytt:0};maalLon=null;G.setPointerCapture(e.pointerId)};
+G.onpointermove=e=>{if(!drar)return;const k=100/G.clientWidth*1.3,dx=e.clientX-drar.x,dy=e.clientY-drar.y;drar.flytt=Math.max(drar.flytt,Math.abs(dx)+Math.abs(dy));
+  lon=drar.lon-dx*k;lat=Math.max(-60,Math.min(75,drar.lat+dy*k));tegn()};
+G.onpointercancel=()=>{drar=null};
+G.onpointerup=e=>{const d=drar;drar=null;pause=performance.now()+6000;if(d&&d.flytt<6){const b=G.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,
+  t=treff.find(t=>x>=t[0]&&x<=t[0]+t[2]&&y>=t[1]&&y<=t[1]+t[3]);if(t)velg(t[4])}};
+addEventListener('resize',tegn);
+
+/* graf i prosent */
+const F={ai:css('--gul'),osebx:css('--aksent'),klp:'#8a7bc8'};
+const kortDato=d=>{const [,m,dd]=d.split('-');return +dd+'. '+['jan','feb','mar','apr','mai','jun','jul','aug','sep','okt','nov','des'][m-1]};
+if(window.Chart&&D.datoer.length>1){const f=css('--dim'),l=css('--linje');Chart.defaults.font.family='system-ui,sans-serif';
+  new Chart($('#graf'),{type:'line',data:{labels:D.datoer.map(kortDato),datasets:['ai','osebx','klp','sp500'].map(i=>D.serier.find(x=>x.id===i)).filter(Boolean).map(x=>({
+    label:x.navn,data:x.serie.map(v=>v?(v/D.startkapital-1)*100:null),borderColor:F[x.id]||'#c26a4a',backgroundColor:F[x.id]||'#c26a4a',borderWidth:x.id==='ai'?3.5:1.8,pointRadius:0,tension:.2,spanGaps:true}))},
+    options:{animation:false,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{color:f,boxWidth:12,boxHeight:3}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${pst(c.parsed.y/100)}`}}},
+    scales:{x:{grid:{display:false},ticks:{color:f,maxTicksLimit:5,maxRotation:0}},y:{grid:{color:l},border:{display:false},ticks:{color:f,maxTicksLimit:5,callback:v=>v+' %'}}}}})}
+else $('#graf').parentNode.innerHTML='<p class=dim>Grafen kommer når det er minst to dager med tall.</p>';
+
+/* ---------- aksjer ---------- */
+function strek(a){const k=a.kurs.filter(x=>x!=null).slice(-64);if(k.length<2)return'';const lo=Math.min(...k),hi=Math.max(...k)||1,y=v=>38-(v-lo)/((hi-lo)||1)*34;
+  return `<svg viewBox="0 0 200 42" preserveAspectRatio="none" aria-hidden=true style="color:var(--aksent)"><polyline fill=none stroke=currentColor stroke-width=2 vector-effect=non-scaling-stroke points="${k.map((v,i)=>(i/(k.length-1)*200).toFixed(1)+','+y(v).toFixed(1)).join(' ')}"/></svg>`}
+const forste=s=>(s.match(/^.*?[a-zæøå0-9)]\.(?=\s|$)/)||[s])[0];
+const sum=D.aksjer.reduce((s,a)=>s+a.verdi,0)+D.kontanter;
+$('#fordeling').innerHTML=D.aksjer.map(a=>`<i style="flex:${a.verdi}" title="${esc(a.selskap)}"></i>`).join('')+`<i class=kontant style="flex:${D.kontanter}" title="Kontanter"></i>`;
+$('#kontanter').textContent=`${D.aksjer.length} aksjer for ${kr(sum-D.kontanter)}. ${kr(D.kontanter)} (${Math.round(D.kontanter/sum*100)} %) står som kontanter.`;
+$('#kortene').innerHTML=D.aksjer.map(a=>`<button class="boks aksje" data-a="${esc(a.navn)}"><h3>${esc(a.selskap)}</h3><p>${esc(forste(a.om))}</p>${strek(a)}
+  <div class="linje bunn"><span class=num><b>${kr(a.verdi)}</b> <span class=dim>${Math.round(a.andel*100)} %</span></span>${a.tjent==null?'':`<b class="num ${farge(a.tjent)}">${fkr(a.tjent)}</b>`}</div></button>`).join('')||'<p>Bare kontanter akkurat nå.</p>';
+$('#kortene').onclick=e=>{const b=e.target.closest('[data-a]');if(b)vis(b.dataset.a)};
+const P=$('#panel');let pg=null;
+function vis(n){const a=D.aksjer.find(x=>x.navn===n);if(!a)return;const l=x=>x.length?'<ul>'+x.map(y=>`<li>${esc(y)}</li>`).join('')+'</ul>':'<p>–</p>',opp=a.maal&&a.naa?a.maal/a.naa-1:null;
+  P.innerHTML=`<div class=linje style="align-items:center"><h2>${esc(a.selskap)}</h2><button class=lukk aria-label="Lukk">×</button></div><p class=dim>${esc(a.navn)} · ${esc(a.marked)} · ${esc(a.bransje)}</p>
+  <div style="position:relative;height:180px;margin-top:12px"><canvas id=pgraf></canvas></div>
+  <div class=fakta><div><div class=dim>Teamet har</div><b>${kr(a.verdi)}</b></div>${a.tjent==null?'':`<div><div class=dim>Tjent på den så langt</div><b class=${farge(a.tjent)}>${fkr(a.tjent)}</b></div>`}
+  ${opp==null?'':`<div><div class=dim>Analytikernes kursmål</div><b class=${farge(opp)}>${pst(opp)}</b></div>`}${a.rapport?`<div><div class=dim>Neste rapport</div><b>${kortDato(a.rapport)}</b></div>`:''}</div>
+  <h4>Hva de gjør</h4><p>${esc(a.om)||'–'}</p><h4>Hvorfor teamet kjøpte</h4>${l(a.hvorfor)}<h4>Største risiko</h4>${l(a.risiko)}`;
+  P.showModal();P.scrollTop=0;if(pg)pg.destroy();
+  if(window.Chart&&a.kurs.length){const f=css('--dim');pg=new Chart($('#pgraf'),{type:'line',data:{labels:a.datoer.map(kortDato),datasets:[{label:'Kurs'+(a.valuta?' ('+a.valuta+')':''),data:a.kurs,borderColor:css('--aksent'),borderWidth:2,pointRadius:a.datoer.map(d=>d===a.kjopt?6:0),pointBackgroundColor:css('--gul'),spanGaps:true}]},
+    options:{animation:false,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:f,maxTicksLimit:4,maxRotation:0}},y:{grid:{color:css('--linje')},border:{display:false},ticks:{color:f,maxTicksLimit:4}}}}})}}
+P.onclick=e=>{if(e.target===P||e.target.closest('.lukk'))P.close()};
+
+/* ---------- handler ---------- */
+const mye=(h,ca)=>{const b=h.belop?(ca?'ca. ':'')+kr(h.belop):'',s=stk(h.antall);return (h.alt?'Alt':'')+(h.alt&&b?': ':'')+b+(s?` <span class=dim>(${s})</span>`:'')};
+const ordre=(h,ca)=>`<div class="boks ordre"><span class="verb ${h.handling==='SELG'?'selg':''}">${h.handling==='SELG'?'Selg':'Kjøp'}</span><h3>${esc(h.selskap)}</h3><div class="mye num">${mye(h,ca)}</div><p class=hv>${esc(h.hvorfor)}</p></div>`;
+$('#plan').innerHTML=D.plan.length?`<h2>Dette skal gjøres i dag</h2><p class=dim>Bestemt i møtet ${esc(D.planDag)}. Skjer til åpningskurs.</p>${D.plan.map(h=>ordre(h,true)).join('')}`
+  :`<h2>Dette skal gjøres nå</h2><div class="boks ingen"><b>Ingenting.</b><p class=dim>Teamet møtes hver ukedag rundt 06.20. Da kommer nye kjøp og salg her.</p></div>`;
+const [sist,...eldre]=D.gjort;
+$('#gjort').innerHTML=(sist?`<h2 class=under>Sist gjort</h2><p class=dim>${esc(sist.dag)}</p>${sist.handler.map(h=>ordre(h)).join('')}`:'')+
+  (eldre.length?`<details class=fold style="margin-top:16px"><summary>Tidligere handler</summary><div class=foldinn>${eldre.map(d=>`<div class=dag><h3>${esc(d.dag)}</h3>${d.handler.map(h=>`<div class=enlinje><span>${h.handling==='SELG'?'Solgte':'Kjøpte'} <b>${esc(h.selskap)}</b></span><span class=num>${mye(h)}</span></div>`).join('')}</div>`).join('')}</div></details>`:'');
+
+$('#oppd').textContent='Oppdatert '+D.oppdatert+'.';
+tegnListe();gaa(location.hash.slice(1));tegn();if(!rolig)requestAnimationFrame(loop);
+</script></body></html>

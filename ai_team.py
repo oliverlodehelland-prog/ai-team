@@ -485,7 +485,14 @@ def risikosjefen(forslag, univers, verden_over_snitt, fall_fra_topp, naa_andel=N
     if fall_fra_topp <= NODBREMS_FALL:
         maks_aksjer = 0.5
         notater.append(f"nødbrems: porteføljen har falt {fall_fra_topp:.0%} fra toppen → maks 50 % i aksjer")
-    for navn, andel in sorted(forslag.items(), key=lambda x: -float(x[1] or 0)):
+    # aksjer vi allerede eier går foran nye kjøp, så et nytt kjøp aldri dytter ut en aksje forvalteren vil beholde
+    def rekkefolge(x):
+        try:
+            a = float(x[1] or 0)
+        except (TypeError, ValueError):
+            a = 0.0
+        return navn_til_t.get(x[0]) not in naa_andel, -a
+    for navn, andel in sorted(forslag.items(), key=rekkefolge):
         t = navn_til_t.get(navn)
         try:
             andel = float(andel)
@@ -1077,6 +1084,20 @@ def main():
                 b = o_ai[t] * v_ai * 0.99
                 plan.append({"aksje": mb.AKSJER[t][0], "handling": "KJØP", "antall": b / kurs[t], "kurs": kurs[t],
                              "belop": b, "grunn": kort_grunn(g_ai.get(t, ""))})
+        # justeringer av aksjer vi beholder (samme regler som i bytt)
+        hold = hold_aksjer(st["ordre"], "ai", st["ai"]["antall"])
+        for t, n in st["ai"]["antall"].items():
+            if t not in o_ai or not kurs.get(t):
+                continue
+            maal_b = o_ai[t] * v_ai * 0.99
+            diff = maal_b - n * kurs[t]
+            if (t in hold and diff > 0) or abs(diff) <= 0.25 * maal_b:
+                continue
+            h = {"aksje": mb.AKSJER[t][0], "handling": "KJØP" if diff > 0 else "SELG", "type": "juster",
+                 "antall": abs(diff) / kurs[t], "kurs": kurs[t], "belop": abs(diff),
+                 "grunn": "andelen har blitt for liten" if diff > 0 else "andelen har blitt for stor"}
+            plan.append(h)
+            ventende.append({"handling": h["handling"], "aksje": h["aksje"], "andel": f"{o_ai[t]:.0%}", "grunn": h["grunn"]})
     kursmaal = []   # analytikernes kursmål for aksjene vi eier + de vi skal kjøpe
     for t in list(st["ai"]["antall"]) + skal_kjope:
         navn = mb.AKSJER[t][0]
@@ -1135,7 +1156,7 @@ def main():
             tittel = "Dagens ordre: " + " · ".join(x for x in [f"KJØP {kjop}" if kjop else "", f"SELG {selg}" if selg else ""] if x)
             navn_t = {mb.AKSJER[t][0]: t for t in mb.AKSJER}
             g = (st.get("ordre") or {}).get("grunner_ai") or {}
-            tekst = "\n".join(f"{v['handling']} {v['aksje']}: {g.get(navn_t[v['aksje']], '')[:130]}" for v in ventende)
+            tekst = "\n".join(f"{v['handling']} {v['aksje']}: {v.get('grunn') or g.get(navn_t[v['aksje']], '')[:130]}" for v in ventende)
             tekst += f"\n\nUtføres til åpningskurs i dag. Porteføljen nå: {v_ai:,.0f} kr ({endring})".replace(",", " ")
             varsel.send(tittel, tekst, viktig=True, ssl_ctx=mb.SSL)
         else:
