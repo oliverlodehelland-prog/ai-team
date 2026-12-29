@@ -111,7 +111,7 @@ function tegnListe(){
 if(ai){$('#sum').textContent=kr(ai.verdi);
   $('#sumtekst').innerHTML=`<b class=${farge(ai.total)}>${pst(ai.total)}</b> siden start · <b class=${farge(ai.dag)}>${pst(ai.dag)}</b> ${esc(D.sisteDag)}`}
 const mot=['osebx','klp'].map(i=>D.serier.find(x=>x.id===i)).filter(Boolean);
-if(ai&&mot.length)$('#mot').innerHTML=mot.map(x=>{const d=ai.verdi-x.verdi;return `<b class="num ${farge(d)}">${kr(Math.abs(d))} ${d>=0?'foran':'bak'}</b> ${x.id==='klp'?'KLP':esc(x.navn)}`}).join(' · ');
+if(ai&&mot.length)$('#mot').innerHTML=mot.map(x=>{const d=ai.total-x.total;return `<b class="num ${farge(d)}">${pst(Math.abs(d)).replace('+','')} ${d>=0?'foran':'bak'}</b> ${x.id==='klp'?'KLP':esc(x.navn)}`}).join(' · ');
 $('.velger').onclick=e=>{const b=e.target.closest('button');if(b){periode=b.dataset.p;tegnListe();tegn()}};
 $('#liste').onclick=e=>{const b=e.target.closest('button');if(b)velg(b.dataset.i)};
 function velg(id){valgt=valgt===id?null:id;const x=D.serier.find(s=>s.id===valgt);

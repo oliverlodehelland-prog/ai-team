@@ -52,8 +52,8 @@ def lag_uten_ai(ai, regel):
     """Hjelper AI-en? Samme aksjer og faste regler, men ingen AI som velger."""
     if not ai or not regel:
         return ""
-    d = ai["verdi"] - regel["verdi"]
-    return (f"<p>AI-teamet er <b class={'opp' if d >= 0 else 'ned'}>{kr(abs(d))} kr {'foran' if d >= 0 else 'bak'}</b> et team som "
+    d = ai["total"] - regel["total"]
+    return (f"<p>AI-teamet er <b class={'opp' if d >= 0 else 'ned'}>{_p(abs(d)).lstrip('+').replace('%', ' %')} {'foran' if d >= 0 else 'bak'}</b> et team som "
             f"bare følger faste regler. Det viser om AI-en faktisk hjelper.</p>"
             f"<p class=dim>AI-teamet: {_p(ai['total'])} · Uten AI: {_p(regel['total'])}</p>")
 
