@@ -1,38 +1,38 @@
-AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 29.12.2026 07:10
+AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 29.12.2026 22:20
 Startet 2026-12-14 med 300 000 kr per team. Siste team-møte: 2026-12-29
 
-  Nasdaq 100 (USA-teknologi)       322 036 kr    +7.3%
-  S&P 500 (USA)                    317 896 kr    +6.0%
-  MSCI ACWI (hele verden)          314 405 kr    +4.8%
-  OSEBX (indeksfond)               310 958 kr    +3.7%
-  KLP AksjeGlobal                  309 363 kr    +3.1%
-  STOXX Europe 600                 306 022 kr    +2.0%
-  AI-teamet                        304 100 kr    +1.4%
-  Regel-teamet (uten AI)           302 037 kr    +0.7%
+  Nasdaq 100 (USA-teknologi)       322 021 kr    +7.3%
+  S&P 500 (USA)                    318 713 kr    +6.2%
+  MSCI ACWI (hele verden)          315 508 kr    +5.2%
+  OSEBX (indeksfond)               314 418 kr    +4.8%
+  KLP AksjeGlobal                  310 122 kr    +3.4%
+  Regel-teamet (uten AI)           308 107 kr    +2.7%
+  AI-teamet                        307 637 kr    +2.5%
+  STOXX Europe 600                 305 864 kr    +2.0%
 
 SLÅR AI-TEAMET INDEKSENE? (forskjell i kroner)
-  vs OSEBX (indeksfond)                -6 858 kr  ✗ bak
-  vs KLP AksjeGlobal                   -5 263 kr  ✗ bak
-  vs S&P 500 (USA)                    -13 796 kr  ✗ bak
-  vs Nasdaq 100 (USA-teknologi)       -17 936 kr  ✗ bak
-  vs MSCI ACWI (hele verden)          -10 305 kr  ✗ bak
-  vs STOXX Europe 600                  -1 922 kr  ✗ bak
+  vs OSEBX (indeksfond)                -6 782 kr  ✗ bak
+  vs KLP AksjeGlobal                   -2 485 kr  ✗ bak
+  vs S&P 500 (USA)                    -11 076 kr  ✗ bak
+  vs Nasdaq 100 (USA-teknologi)       -14 384 kr  ✗ bak
+  vs MSCI ACWI (hele verden)           -7 871 kr  ✗ bak
+  vs STOXX Europe 600                  +1 773 kr  ✓ foran
 
-AI-teamet eier: SUBC (7%), HAUTO (7%), DNB (6%), ABBV (7%), XOM (7%), WAWI (7%), KO (6%), JNJ (8%), TXN (5%)
-Kontanter: 121 466 kr. Kurtasje så langt: 2 015 kr.
+AI-teamet eier: SUBC (7%), HAUTO (7%), DNB (6%), ABBV (7%), XOM (7%), WAWI (7%), KO (6%), JNJ (8%), TXN (5%), BRK-B (10%)
+Kontanter: 90 996 kr. Kurtasje så langt: 2 199 kr.
 AI-kostnad denne måneden: 25.53 kr av maks 100 kr.
 
-HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-22: AI-teamet +1 613 kr (+0.5%). Til sammenligning: OSEBX +1.1%, KLP AksjeGlobal +1.4%, S&P 500 +1.3%. Trakk ned: Kurtasje og valuta -667 kr. Dro opp: SUBC +919 kr, XOM +648 kr, WAWI +440 kr.
-ETTERPÅ-SJEKK: etter 1 uke: 3 av 7 handler slo indeksen
+HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-22: AI-teamet +5 150 kr (+1.7%). Til sammenligning: OSEBX +2.2%, KLP AksjeGlobal +1.7%, S&P 500 +1.6%. Trakk ned: Kurtasje og valuta -850 kr. Dro opp: HAUTO +1 632 kr, SUBC +1 440 kr, WAWI +1 427 kr.
+ETTERPÅ-SJEKK: etter 1 uke: 4 av 7 handler slo indeksen
 
 ANALYTIKERNES KURSMÅL (fra Yahoo Finance) – «kjøp under» = minst 15% oppside til snittet
-  SUBC    EIER       kurs     405.0  kursmål     390.9 NOK (-3%)  kjøp under ca. 339.9  [–]
-  HAUTO   EIER       kurs     171.3  kursmål     198.4 NOK (+16%)  kjøp under ca. 172.6  [–]
-  DNB     EIER       kurs     318.9  kursmål     335.6 NOK (+5%)  kjøp under ca. 291.9  [Hold]
-  ABBV    EIER       kurs     293.2  kursmål     318.6 USD (+9%)  kjøp under ca. 277.1  [Kjøp]
-  XOM     EIER       kurs     161.4  kursmål     183.6 USD (+14%)  kjøp under ca. 159.6  [Kjøp]
-  WAWI    EIER       kurs     175.0  kursmål     209.9 NOK (+20%)  kjøp under ca. 182.5  [Kjøp]
-  KO      EIER       kurs      94.9  kursmål     101.0 USD (+7%)  kjøp under ca. 87.9  [Kjøp]
-  JNJ     EIER       kurs     259.1  kursmål     285.8 USD (+10%)  kjøp under ca. 248.5  [Kjøp]
-  TXN     EIER       kurs     295.2  kursmål     341.6 USD (+16%)  kjøp under ca. 297.0  [Kjøp]
-  BRK-B   SKAL KJØPE kurs     589.2  kursmål     564.7 USD (-4%)  kjøp under ca. 491.0  [–]
+  SUBC    EIER       kurs     412.6  kursmål     393.6 NOK (-5%)  kjøp under ca. 342.2  [–]
+  HAUTO   EIER       kurs     176.7  kursmål     199.8 NOK (+13%)  kjøp under ca. 173.7  [–]
+  DNB     EIER       kurs     321.3  kursmål     335.6 NOK (+4%)  kjøp under ca. 291.9  [Hold]
+  ABBV    EIER       kurs     295.0  kursmål     318.6 USD (+8%)  kjøp under ca. 277.1  [Kjøp]
+  XOM     EIER       kurs     162.8  kursmål     183.4 USD (+13%)  kjøp under ca. 159.5  [Kjøp]
+  WAWI    EIER       kurs     180.0  kursmål     211.3 NOK (+17%)  kjøp under ca. 183.7  [Kjøp]
+  KO      EIER       kurs      94.7  kursmål     101.4 USD (+7%)  kjøp under ca. 88.1  [Kjøp]
+  JNJ     EIER       kurs     259.8  kursmål     285.8 USD (+10%)  kjøp under ca. 248.5  [Kjøp]
+  TXN     EIER       kurs     292.0  kursmål     341.6 USD (+17%)  kjøp under ca. 297.0  [Kjøp]
+  BRK-B   EIER       kurs     590.9  kursmål     564.7 USD (-4%)  kjøp under ca. 491.0  [–]

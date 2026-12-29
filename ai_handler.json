@@ -83,5 +83,20 @@
     "grunn": "Momentum +4,3, nyheter +3, salg +28%, JPMorgan-favoritt"
    }
   ]
+ },
+ {
+  "dato": "2026-12-29",
+  "handler": [
+   {
+    "aksje": "BRK-B",
+    "handling": "KJØP",
+    "type": "ny",
+    "antall": 5.14,
+    "kurs": 5895.25,
+    "belop": 30286,
+    "kurtasje": 184,
+    "grunn": "Risiko +4,8, over 200d, +12 % og ledelseskjøp på ca"
+   }
+  ]
  }
 ]

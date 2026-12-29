@@ -4,7 +4,7 @@
  "klp_start": 1921.7761537020415,
  "siste_mote": "2026-12-29",
  "ai": {
-  "kontanter": 121465.97214543953,
+  "kontanter": 90995.85766413127,
   "antall": {
    "SUBC.OL": 51.07411655336962,
    "HAUTO.OL": 122.72020429158613,
@@ -14,11 +14,12 @@
    "WAWI.OL": 118.88048778292494,
    "KO": 20.17129689007011,
    "JNJ": 9.392391479894407,
-   "TXN": 5.16083240558887
+   "TXN": 5.16083240558887,
+   "BRK-B": 5.137411654304367
   },
-  "topp": 305111.4621686572,
-  "kostnader": 2015.3323075180733,
-  "handler": 16,
+  "topp": 307636.6196047035,
+  "kostnader": 2199.133983373342,
+  "handler": 17,
   "rentefond": 0.0,
   "rentefond_ut": [],
   "rente_dato": "2026-12-16",
@@ -39,7 +40,7 @@
    "JNJ": 11.686095840884313,
    "V": 6.753006764826392
   },
-  "topp": 304137.8309343163,
+  "topp": 308107.39742038434,
   "kostnader": 2249.994913105281,
   "handler": 20,
   "rentefond": 0.0,
@@ -48,73 +49,19 @@
   "renter": 0.0,
   "reservert": 0
  },
- "ordre": {
-  "besluttet": "2026-12-29",
-  "basert_paa": "2026-12-28",
-  "regel": {
-   "DOFG.OL": 0.1,
-   "KO": 0.1,
-   "WAWI.OL": 0.1,
-   "SUBC.OL": 0.1,
-   "HAUTO.OL": 0.09423816188347321,
-   "JNJ": 0.1,
-   "DNB.OL": 0.1,
-   "MRK": 0.1,
-   "STB.OL": 0.1,
-   "V": 0.1
-  },
-  "grunner_regel": {
-   "DOFG.OL": "regel-score +3.8",
-   "KO": "regel-score +3.6",
-   "WAWI.OL": "regel-score +3.6",
-   "SUBC.OL": "regel-score +3.5",
-   "HAUTO.OL": "regel-score +3.3",
-   "JNJ": "regel-score +3.0",
-   "DNB.OL": "regel-score +2.5",
-   "MRK": "regel-score +2.5",
-   "STB.OL": "regel-score +2.0",
-   "V": "regel-score +1.7"
-  },
-  "ai": {
-   "JNJ": 0.07955498362911533,
-   "ABBV": 0.075,
-   "XOM": 0.069,
-   "SUBC.OL": 0.068,
-   "HAUTO.OL": 0.067,
-   "WAWI.OL": 0.067,
-   "DNB.OL": 0.0627974815434764,
-   "KO": 0.06254469028153577,
-   "TXN": 0.04979605088811709,
-   "BRK-B": 0.1
-  },
-  "grunner_ai": {
-   "JNJ": "HOLD: Eier allerede. Momentum +2,8, risiko +3,6, fullf\u00f8rt oppkj\u00f8p. Sterk trend og lav volatilitet. Behold. | nyheter: Ollin Biosciences-oppkj\u00f8pet er fullf\u00f8rt og styrker \u00f8yepipelinen; utbyttehistorikken er kjent.",
-   "ABBV": "HOLD: Eier allerede. Momentum +2,3, nyheter +2, FDA-avgj\u00f8relse ventes. Behold og f\u00f8lg FDA og ex-utbytte. | nyheter: Opp 28% i 2026, 24 kj\u00f8p og nye legemiddelavtaler; FDA-avgj\u00f8relse fortsatt ventende.",
-   "XOM": "HOLD: Eier allerede. Momentum +3,1, nyheter +2, P/E 17. Irak-avtalen er forel\u00f8pig og oljen er ned, s\u00e5 ingen utvidelse. | nyheter: Papua LNG-godkjenning styrker langsiktig LNG-vekst; Iraq-avtalen er fortsatt forel\u00f8pig.",
-   "SUBC.OL": "HOLD: Eier allerede. Momentum +5,0, risiko -0,1, normal verdsettelse. Fart\u00f8yssalg har begrenset effekt. Behold. | nyheter: Salg av fart\u00f8yet Seven Borealis kan frigj\u00f8re kapital, men effekten er begrenset.",
-   "HAUTO.OL": "HOLD: Eier allerede. Momentum +5,0, risiko -0,8, P/E 9 og utbytte 9 %. Etter +81 % ikke \u00f8k, men behold. | nyheter: ingen nyheter siste uke",
-   "WAWI.OL": "HOLD: Eier allerede. Momentum +5,0, risiko +0,3, P/E 12 og utbytte 5 %. Ingen nyheter, behold. | nyheter: ingen nyheter siste uke",
-   "DNB.OL": "HOLD: Eier allerede. Momentum +1,4, risiko +5,0, P/E 12 og utbytte 5,6 %. Stabil, ingen grunn til \u00e5 endre. | nyheter: ingen nyheter siste uke",
-   "KO": "HOLD: Eier allerede. Momentum +3,3, risiko +4,5, hevet kursm\u00e5l, men 6 innsidesalg. Behold. | nyheter: PepsiCo nedgraderes mens Coca-Cola f\u00e5r hevet kursm\u00e5l; analytiker demper frykt for vektnedgangsmedisiner.",
-   "TXN": "HOLD: Eier allerede. Momentum +4,3, nyheter +3, men risiko -4,5 og P/E 38. Behold, ikke \u00f8k. | nyheter: Salgsvekst p\u00e5 28 prosent og JPMorgan-anbefaling som topp halvlederaksje for 2027; usikkert om toppinntjening.",
-   "BRK-B": "KJ\u00d8P: Risiko +4,8, over 200d, +12 % og ledelseskj\u00f8p p\u00e5 ca. 14 mrd USD. Defensiv profil. Momentum svakt, s\u00e5 moderat sikkerhet. | nyheter: Aksjen n\u00e6r 52-ukersh\u00f8y og rekordh\u00f8y ved \u00e5rsskiftet; Buffetts barn overtar ansvar. Ingen nye kj\u00f8pssignaler."
-  },
-  "brems": {
-   "regel": false,
-   "ai": false
-  }
- },
+ "ordre": null,
  "forrige_kurs_ai": {
-  "SUBC.OL": 402.3999938964844,
-  "HAUTO.OL": 166.8000030517578,
-  "DNB.OL": 319.3999938964844,
-  "ABBV": 2914.5337565772934,
-  "XOM": 1604.3304942926625,
-  "WAWI.OL": 171.6999969482422,
-  "KO": 942.9169604889466,
-  "JNJ": 2575.7756167347543,
-  "TXN": 2934.2152443376835
+  "SUBC.OL": 412.6000061035156,
+  "HAUTO.OL": 176.6999969482422,
+  "DNB.OL": 321.29998779296875,
+  "ABBV": 2950.4237207038095,
+  "XOM": 1628.4130082699703,
+  "WAWI.OL": 180.0,
+  "KO": 947.0075557706296,
+  "JNJ": 2598.0206901540514,
+  "TXN": 2920.1234901817515,
+  "BRK-B": 5908.847383423243
  },
- "forrige_kostnader_ai": 2015.3323075180733,
- "siste_utfort": "2026-12-28"
+ "forrige_kostnader_ai": 2199.133983373342,
+ "siste_utfort": "2026-12-29"
 }
