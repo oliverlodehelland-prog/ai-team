@@ -1,4 +1,4 @@
-AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 29.12.2026 04:44
+AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 29.12.2026 05:04
 Startet 2026-12-14 med 300 000 kr per team. Siste team-møte: 2026-12-28
 
   Nasdaq 100 (USA-teknologi)       322 036 kr    +7.3%
@@ -26,12 +26,12 @@ HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-22: AI-teamet +1 613 kr (+0.5%)
 ETTERPÅ-SJEKK: etter 1 uke: 3 av 7 handler slo indeksen
 
 ANALYTIKERNES KURSMÅL (fra Yahoo Finance) – «kjøp under» = minst 15% oppside til snittet
-  SUBC    EIER       kurs     405.0  kursmål     391.0 NOK (-3%)  kjøp under ca. 340.0  [–]
-  HAUTO   EIER       kurs     171.3  kursmål     198.5 NOK (+16%)  kjøp under ca. 172.6  [–]
+  SUBC    EIER       kurs     405.0  kursmål     390.9 NOK (-3%)  kjøp under ca. 339.9  [–]
+  HAUTO   EIER       kurs     171.3  kursmål     198.4 NOK (+16%)  kjøp under ca. 172.5  [–]
   DNB     EIER       kurs     318.9  kursmål     335.6 NOK (+5%)  kjøp under ca. 291.9  [Hold]
   ABBV    EIER       kurs     293.2  kursmål     318.6 USD (+9%)  kjøp under ca. 277.1  [Kjøp]
   XOM     EIER       kurs     161.4  kursmål     183.6 USD (+14%)  kjøp under ca. 159.6  [Kjøp]
-  WAWI    EIER       kurs     175.0  kursmål     209.9 NOK (+20%)  kjøp under ca. 182.5  [Kjøp]
+  WAWI    EIER       kurs     175.0  kursmål     209.8 NOK (+20%)  kjøp under ca. 182.5  [Kjøp]
   KO      EIER       kurs      94.9  kursmål     101.0 USD (+7%)  kjøp under ca. 87.9  [Kjøp]
   JNJ     EIER       kurs     259.1  kursmål     285.8 USD (+10%)  kjøp under ca. 248.5  [Kjøp]
   TXN     EIER       kurs     295.2  kursmål     341.6 USD (+16%)  kjøp under ca. 297.0  [Kjøp]
