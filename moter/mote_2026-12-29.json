@@ -1,0 +1,328 @@
+{
+ "dato": "2026-12-29",
+ "basert_paa": "2026-12-28",
+ "kommentar": "Beholder alle nåværende aksjer, ingen unødvendige bytter. Kjøper BRK-B med 10 % som siste ledige plass: defensiv, ny bransje, ledelseskjøp, advokat-risiko bare 3. LLY blir for mye helse, CVX (risiko 4) og DOFG øker energi-eksponeringen.",
+ "risikosjef": [],
+ "marked": [],
+ "advokat": [
+  {
+   "aksje": "CVX",
+   "risiko": 4,
+   "mot": "Oljeprisen faller, og Irak-avtalen er foreløpig og oljeprisavhengig. Fem innsidesalg uten kjøp siste tre måneder. Latin-Amerika-avtalen gir bare potensial for vekst."
+  },
+  {
+   "aksje": "BRK-B",
+   "risiko": 3,
+   "mot": "Kursen er nær rekordhøy og snittmålet ligger 4 % under. Neste års P/E 26 mot 16 i dag tyder på lavere forventet inntjening. Buffetts etterfølgerspørsmål er uavklart. Ledelseskjøpet trekker i motsatt r"
+  },
+  {
+   "aksje": "LLY",
+   "risiko": 3,
+   "mot": "Kraftig oppgang og euforisk sentiment. P/E 44 i dag og gjeld/egenkapital 123 %. Innsidere solgte uten kjøp siste tre måneder. Glemway-lanseringen i januar kan skuffe."
+  },
+  {
+   "aksje": "DOFG",
+   "risiko": 3,
+   "mot": "Neste års P/E 9 over dagens 8 tyder på fallende inntjening. Utbytte på 9,3 % kan være vanskelig å opprettholde ved lavere energipriser. Gjeld/egenkapital 77 %. Snittmål på bare +5 % og ingen nyheter."
+  }
+ ],
+ "handler": [
+  {
+   "aksje": "BRK-B",
+   "handling": "KJØP",
+   "andel": "10%"
+  }
+ ],
+ "saker": {
+  "BRK-B": {
+   "kort": "Teamet kjøpte Berkshire Hathaway B-aksjer for 10 % av porteføljen. Hovedgrunnen er at Analytikeren ser en defensiv aksje med høy stabilitet og kjøp fra ledelsen.",
+   "om": "Berkshire Hathaway er et stort amerikansk investeringsselskap. Det eier forsikringsselskaper, jernbane, strømselskaper og mange ulike industri- og forbrukerselskaper.",
+   "skjedd": [
+    "Aksjen står til ca. 589 USD og er nær sin høyeste kurs det siste året.",
+    "Siste tre måneder er aksjen opp 22,1 %, og siste år opp 15,6 %.",
+    "Selskapet har fått nye ledere, da Warren Buffetts barn overtar ansvaret.",
+    "Ifølge Analytikeren har ledelsen kjøpt aksjer for ca. 14 milliarder USD."
+   ],
+   "diskusjon": [
+    {
+     "bot": "Prisboten",
+     "sier": "Jeg ser en svak oppgangsfart. Aksjen ligger likevel over gjennomsnittet for de siste 200 handelsdagene, og har steget 12 % siste år."
+    },
+    {
+     "bot": "Risikoboten",
+     "sier": "Jeg har en høy score på 4,8. Det betyr at aksjen faller lite på dårlige dager, så den virker stabil."
+    },
+    {
+     "bot": "Nyhetsboten",
+     "sier": "Jeg ser ingen nye kjøpssignaler i nyhetene. Aksjen er nær rekordhøy, og overskriftene er blandede."
+    },
+    {
+     "bot": "Analytikeren",
+     "sier": "Jeg anbefaler kjøp med moderat sikkerhet, 3 av 5. Risikoen er lav, men oppgangen har vært svak den siste tiden."
+    }
+   ],
+   "hvorfor": [
+    "Aksjen har falt lite på dårlige dager, så den kan dempe svingninger i porteføljen.",
+    "Ledelsen har kjøpt aksjer selv for svært store beløp, noe som kan tyde på tro på selskapet.",
+    "Selskapet er bredt og spredt over mange bransjer, så det er mindre avhengig av én type inntekt."
+   ],
+   "risiko": [
+    "Aksjen er nær rekordhøy, så den kan ha begrenset oppside på kort sikt.",
+    "Selskapet får nå en ny ledelse etter Warren Buffett, og det er usikkert hvordan det går.",
+    "Analytikerne er delt: ett kjøp, to hold og ett salg. Gjennomsnittlig kursmål er ca. 565 USD, under dagens kurs."
+   ],
+   "kommende": [
+    "Neste rapport er oppgitt til 1. mars 2027.",
+    "Følg med på hvordan den nye ledelsen styrer selskapet fremover."
+   ],
+   "aksje": "BRK-B",
+   "dato": "2026-12-28",
+   "handling": "KJØP",
+   "andel": "10%",
+   "marked": "USA",
+   "bransje": "Investering",
+   "selskap": "Berkshire Hathaway Inc.",
+   "hjemmeside": "https://www.berkshirehathaway.com",
+   "rapport": "2027-03-01",
+   "utbytte_ex": null,
+   "kurs": {
+    "uke": "+1.9%",
+    "maaned": "+3.2%",
+    "tre_mnd": "+22.1%",
+    "aar": "+15.6%",
+    "fra_topp": "+0.0%",
+    "store_dager": [
+     "2026-12-17: +2.0%"
+    ]
+   },
+   "score": {
+    "pris": 0.2,
+    "risiko": 4.8,
+    "nyheter": 1.0,
+    "analytiker": "KJØP",
+    "sikkerhet": 3
+   }
+  }
+ },
+ "nyheter": [
+  {
+   "aksje": "MSFT",
+   "score": 3.0,
+   "kort": "Bedre enn ventet resultat og Azure-akselerasjon dempet bekymringer for AI-investeringer. Backlog øker."
+  },
+  {
+   "aksje": "TXN",
+   "score": 3.0,
+   "kort": "Salgsvekst på 28 prosent og JPMorgan-anbefaling som topp halvlederaksje for 2027; usikkert om toppinntjening."
+  },
+  {
+   "aksje": "BA",
+   "score": 2.0,
+   "kort": "Nye widebody-bestillinger, blant annet UPS med 20 Boeing 777, og flere kontrakter gir positivt bilde."
+  },
+  {
+   "aksje": "GS",
+   "score": 2.0,
+   "kort": "Prognoser for høy AI-investering og $63 mrd i aksjekjøp, og Oppenheimer oppgraderte aksjen. Flagget én risiko."
+  },
+  {
+   "aksje": "NORBT",
+   "score": 2.0,
+   "kort": "Ny ordre på 180 millioner NOK for GNSS-enheter, en konkret og positiv kontrakt."
+  },
+  {
+   "aksje": "GE",
+   "score": -2.0,
+   "kort": "En bank gir sjeldent 'sell'-anbefaling med 18 % kursfall som mulig scenario. Motvekt fra motorutvidelse."
+  },
+  {
+   "aksje": "MA",
+   "score": 2.0,
+   "kort": "Kvartalsutbyttet økt til 1 USD, og aksjen har nådd rekordhøyder."
+  },
+  {
+   "aksje": "CSCO",
+   "score": 2.0,
+   "kort": "Sterk aksjekurs (+42%) og gylden kors, men mye generell omtale og lite konkret nytt."
+  },
+  {
+   "aksje": "LLY",
+   "score": 2.0,
+   "kort": "Kraftig oppgang, mange kjøpsanbefalinger og positivt sentiment rundt fedmemedisiner."
+  },
+  {
+   "aksje": "COST",
+   "score": 2.0,
+   "kort": "Skattetilbakebetaling på 489 millioner og EPS-vekst gir positivt bidrag; støy fra leverandørkonkurs."
+  },
+  {
+   "aksje": "ABBV",
+   "score": 2.0,
+   "kort": "Opp 28% i 2026, 24 kjøp og nye legemiddelavtaler; FDA-avgjørelse fortsatt ventende."
+  },
+  {
+   "aksje": "XOM",
+   "score": 2.0,
+   "kort": "Papua LNG-godkjenning styrker langsiktig LNG-vekst; Iraq-avtalen er fortsatt foreløpig."
+  },
+  {
+   "aksje": "TGS",
+   "score": 2.0,
+   "kort": "TGS har fått OBN-kontrakt i Vest-Afrika, en positiv ordrenyhet."
+  },
+  {
+   "aksje": "NFLX",
+   "score": -1.0,
+   "kort": "Aksjen har falt 27,9 % i 2026, og Burry-advarsler og konkurranse fra Spotify gir usikkerhet. Mest støy."
+  },
+  {
+   "aksje": "CRM",
+   "score": -1.0,
+   "kort": "Svak utvikling med 40 % ned i år og dårligste desember noensinne, delvis på grunn av frykt for AI-disrupsjon. Enkelte analytikere ser oppside."
+  },
+  {
+   "aksje": "NVDA",
+   "score": -1.0,
+   "kort": "Singapore har siktet Megaspeed for chipsmugling, og det er den konkrete saken fra notatboka. Aksjen er ned over 20 % i 2026."
+  },
+  {
+   "aksje": "GOOGL",
+   "score": 1.0,
+   "kort": "Waymo fikk grønt lys i Pennsylvania, noe som er positivt for selskapets robotaxi-satsing. Ellers mest støy."
+  },
+  {
+   "aksje": "META",
+   "score": 1.0,
+   "kort": "Mest analyser og meninger, ingen konkrete nye fakta. Aksjen er opp ca. 30 % siden 20. november."
+  },
+  {
+   "aksje": "YAR",
+   "score": 1.0,
+   "kort": "Billig naturgass er positivt for gjødselprodusenter som Yara, siden gass er en viktig innsatsfaktor."
+  },
+  {
+   "aksje": "HD",
+   "score": -1.0,
+   "kort": "Flere artikler mener aksjen er fullt priset etter fem års fall; boligmarkedet ventes å bli svakere lenge."
+  },
+  {
+   "aksje": "AMZN",
+   "score": -1.0,
+   "kort": "Usikkerhet om AI-handleagenter, AWS-markedsandel og en uforifisert chipavtale med Nvidia; Starlink henger etter."
+  },
+  {
+   "aksje": "UNH",
+   "score": 1.0,
+   "kort": "Uoppfordret bud på 30 USD per aksje i Surgery Partners; mulig overbud. Fornyet kontrakt med Jefferson Health."
+  },
+  {
+   "aksje": "BRK-B",
+   "score": 1.0,
+   "kort": "Aksjen nær 52-ukershøy og rekordhøy ved årsskiftet; Buffetts barn overtar ansvar. Ingen nye kjøpssignaler."
+  },
+  {
+   "aksje": "WMT",
+   "score": -1.0,
+   "kort": "Høy verdsettelse og fortjenestemarginer som må vokse mye; artikler om prisproblem og svakere kontantstrøm."
+  },
+  {
+   "aksje": "V",
+   "score": 1.0,
+   "kort": "Rekordhøy aksje, økt utbytte-vekst og nytt produkt for telehelsebetalinger; stablecoins gir mulighet."
+  },
+  {
+   "aksje": "PG",
+   "score": -1.0,
+   "kort": "Usikkerhet om margin når råvarekostnadene stiger; ellers mest utbytteomtale."
+  },
+  {
+   "aksje": "JNJ",
+   "score": 1.0,
+   "kort": "Ollin Biosciences-oppkjøpet er fullført og styrker øyepipelinen; utbyttehistorikken er kjent."
+  },
+  {
+   "aksje": "MRK",
+   "score": 1.0,
+   "kort": "Piper Sandler ser potensial for Moderna/Merck-kreftvaksinen utover melanom; utbyttet er hevet, men patentutløp i 2028 veier opp."
+  },
+  {
+   "aksje": "KO",
+   "score": 1.0,
+   "kort": "PepsiCo nedgraderes mens Coca-Cola får hevet kursmål; analytiker demper frykt for vektnedgangsmedisiner."
+  },
+  {
+   "aksje": "CVX",
+   "score": 1.0,
+   "kort": "Chevron-avtale i Latin-Amerika kan gi vekst; Iraq-avtalen er fortsatt foreløpig og oljeprisavhengig."
+  },
+  {
+   "aksje": "SUBC",
+   "score": 1.0,
+   "kort": "Salg av fartøyet Seven Borealis kan frigjøre kapital, men effekten er begrenset."
+  },
+  {
+   "aksje": "EQNR",
+   "score": 1.0,
+   "kort": "Kontraktsgevinster for leverandører og fjerde aksjetilbakekjøpstranche for 2026 gir moderat positiv støy."
+  }
+ ],
+ "kjop_liste": [
+  {
+   "aksje": "BRK-B",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Risiko +4,8, over 200d, +12 % og ledelseskjøp på ca. 14 mrd USD. Defensiv profil. Momentum svakt, så moderat sikkerhet.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Risiko +4,8, over 200d, +12 % og ledelseskjøp på ca. 14 mrd USD. Defensiv profil. Momentum svakt, så moderat sikkerhet.",
+   "analytikernes_syn": "HOLD",
+   "oppside": -0.041622057400838575,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "LLY",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Momentum +1,6, nyheter +2, salgsvekst +39 % og forward P/E 26. Glemway-lansering i januar er en test, så moderat sikkerhet.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Momentum +1,6, nyheter +2, salgsvekst +39 % og forward P/E 26. Glemway-lansering i januar er en test, så moderat sikkerhet.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.13755771630615632,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "CVX",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Momentum +3,5, risiko +2,8, P/E 15 og vekst +35 %, utbytte 3,3 %. Oljefall og foreløpig Irak-avtale demper sikkerheten.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Momentum +3,5, risiko +2,8, P/E 15 og vekst +35 %, utbytte 3,3 %. Oljefall og foreløpig Irak-avtale demper sikkerheten.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.13277988837296562,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "DOFG",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Momentum +4,5, risiko +2,1, P/E 8, vekst +24 % og utbytte 9,3 %. Billig med trend, men energi-eksponering.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Momentum +4,5, risiko +2,1, P/E 8, vekst +24 % og utbytte 9,3 %. Billig med trend, men energi-eksponering.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.05126753926701566,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  }
+ ],
+ "mot_analytikerne": []
+}

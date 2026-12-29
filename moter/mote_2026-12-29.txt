@@ -1,0 +1,55 @@
+TEAM-MØTE 2026-12-29 (basert på sluttkurser 2026-12-28)  –  60 aksjer i filteret
+
+MARKEDSBOTEN:
+Brent-olje (USD): 89.01 (uke -1.8%, måned -6.7%, 3 mnd -13.2%)
+USA 10-års rente (%): 5.04 (uke +1.1%, måned +3.9%, 3 mnd -3.9%)
+Dollar (NOK per USD): 9.93 (uke -0.4%, måned +1.8%, 3 mnd +3.5%)
+Euro (NOK per EUR): 10.59 (uke -0.6%, måned -1.0%, 3 mnd -2.7%)
+Uro i markedet (VIX): 15.43 (uke -11.3%, måned -42.4%, 3 mnd -3.8%)
+
+FORVALTEREN SIER: Beholder alle nåværende aksjer, ingen unødvendige bytter. Kjøper BRK-B med 10 % som siste ledige plass: defensiv, ny bransje, ledelseskjøp, advokat-risiko bare 3. LLY blir for mye helse, CVX (risiko 4) og DOFG øker energi-eksponeringen.
+
+RISIKOSJEFEN: godkjente alt
+
+NYHETSBOTEN (aksjer med nyheter):
+  MSFT    +3  Bedre enn ventet resultat og Azure-akselerasjon dempet bekymringer for AI-investeringer. Backlog øker.
+  TXN     +3  Salgsvekst på 28 prosent og JPMorgan-anbefaling som topp halvlederaksje for 2027; usikkert om toppinntjening.
+  BA      +2  Nye widebody-bestillinger, blant annet UPS med 20 Boeing 777, og flere kontrakter gir positivt bilde.
+  GS      +2  Prognoser for høy AI-investering og $63 mrd i aksjekjøp, og Oppenheimer oppgraderte aksjen. Flagget én risiko.
+  NORBT   +2  Ny ordre på 180 millioner NOK for GNSS-enheter, en konkret og positiv kontrakt.
+  GE      -2  En bank gir sjeldent 'sell'-anbefaling med 18 % kursfall som mulig scenario. Motvekt fra motorutvidelse.
+  MA      +2  Kvartalsutbyttet økt til 1 USD, og aksjen har nådd rekordhøyder.
+  CSCO    +2  Sterk aksjekurs (+42%) og gylden kors, men mye generell omtale og lite konkret nytt.
+  LLY     +2  Kraftig oppgang, mange kjøpsanbefalinger og positivt sentiment rundt fedmemedisiner.
+  COST    +2  Skattetilbakebetaling på 489 millioner og EPS-vekst gir positivt bidrag; støy fra leverandørkonkurs.
+  ABBV    +2  Opp 28% i 2026, 24 kjøp og nye legemiddelavtaler; FDA-avgjørelse fortsatt ventende.
+  XOM     +2  Papua LNG-godkjenning styrker langsiktig LNG-vekst; Iraq-avtalen er fortsatt foreløpig.
+  TGS     +2  TGS har fått OBN-kontrakt i Vest-Afrika, en positiv ordrenyhet.
+  NFLX    -1  Aksjen har falt 27,9 % i 2026, og Burry-advarsler og konkurranse fra Spotify gir usikkerhet. Mest støy.
+  CRM     -1  Svak utvikling med 40 % ned i år og dårligste desember noensinne, delvis på grunn av frykt for AI-disrupsjon. Enkelte analytikere ser oppside.
+  NVDA    -1  Singapore har siktet Megaspeed for chipsmugling, og det er den konkrete saken fra notatboka. Aksjen er ned over 20 % i 2026.
+  GOOGL   +1  Waymo fikk grønt lys i Pennsylvania, noe som er positivt for selskapets robotaxi-satsing. Ellers mest støy.
+  META    +1  Mest analyser og meninger, ingen konkrete nye fakta. Aksjen er opp ca. 30 % siden 20. november.
+  YAR     +1  Billig naturgass er positivt for gjødselprodusenter som Yara, siden gass er en viktig innsatsfaktor.
+  HD      -1  Flere artikler mener aksjen er fullt priset etter fem års fall; boligmarkedet ventes å bli svakere lenge.
+  AMZN    -1  Usikkerhet om AI-handleagenter, AWS-markedsandel og en uforifisert chipavtale med Nvidia; Starlink henger etter.
+  UNH     +1  Uoppfordret bud på 30 USD per aksje i Surgery Partners; mulig overbud. Fornyet kontrakt med Jefferson Health.
+  BRK-B   +1  Aksjen nær 52-ukershøy og rekordhøy ved årsskiftet; Buffetts barn overtar ansvar. Ingen nye kjøpssignaler.
+  WMT     -1  Høy verdsettelse og fortjenestemarginer som må vokse mye; artikler om prisproblem og svakere kontantstrøm.
+  V       +1  Rekordhøy aksje, økt utbytte-vekst og nytt produkt for telehelsebetalinger; stablecoins gir mulighet.
+  PG      -1  Usikkerhet om margin når råvarekostnadene stiger; ellers mest utbytteomtale.
+  JNJ     +1  Ollin Biosciences-oppkjøpet er fullført og styrker øyepipelinen; utbyttehistorikken er kjent.
+  MRK     +1  Piper Sandler ser potensial for Moderna/Merck-kreftvaksinen utover melanom; utbyttet er hevet, men patentutløp i 2028 veier opp.
+  KO      +1  PepsiCo nedgraderes mens Coca-Cola får hevet kursmål; analytiker demper frykt for vektnedgangsmedisiner.
+  CVX     +1  Chevron-avtale i Latin-Amerika kan gi vekst; Iraq-avtalen er fortsatt foreløpig og oljeprisavhengig.
+  SUBC    +1  Salg av fartøyet Seven Borealis kan frigjøre kapital, men effekten er begrenset.
+  EQNR    +1  Kontraktsgevinster for leverandører og fjerde aksjetilbakekjøpstranche for 2026 gir moderat positiv støy.
+
+TEAMET MOT ANALYTIKERNE (egen research først, så sammenlignet):
+  enig med analytikerne om alt
+
+ANALYTIKEREN (KJØP):
+  BRK-B   sikkerhet 3  Risiko +4,8, over 200d, +12 % og ledelseskjøp på ca. 14 mrd USD. Defensiv profil. Momentum svakt, så moderat sikkerhet.
+  LLY     sikkerhet 3  Momentum +1,6, nyheter +2, salgsvekst +39 % og forward P/E 26. Glemway-lansering i januar er en test, så moderat sikkerhet.
+  CVX     sikkerhet 3  Momentum +3,5, risiko +2,8, P/E 15 og vekst +35 %, utbytte 3,3 %. Oljefall og foreløpig Irak-avtale demper sikkerheten.
+  DOFG    sikkerhet 3  Momentum +4,5, risiko +2,1, P/E 8, vekst +24 % og utbytte 9,3 %. Billig med trend, men energi-eksponering.

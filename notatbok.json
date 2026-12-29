@@ -32,7 +32,8 @@
    "dato": "2026-12-28",
    "tekst": "Singapore har siktet Megaspeed for økonomisk kriminalitet; saken har frist i februar og kan gjelde Nvidia-relaterte forhold.",
    "folg_opp": "2027-02-28",
-   "aktiv": true
+   "aktiv": false,
+   "lukket": "2026-12-29"
   }
  ],
  "MSFT": [
@@ -41,7 +42,8 @@
    "dato": "2026-12-28",
    "tekst": "Januarirapporten må vise at kapitalutgiftene til AI lønner seg, ellers kan aksjen fortsette å falle.",
    "folg_opp": null,
-   "aktiv": true
+   "aktiv": false,
+   "lukket": "2026-12-29"
   }
  ],
  "BRK-B": [
@@ -67,6 +69,31 @@
    "id": 1,
    "dato": "2026-12-28",
    "tekst": "Mulig tidlig FDA-godkjenning av personlig mRNA-kreftterapi (Merck/Moderna) er omtalt. Tidspunkt er uklart; følg med på FDA-beslutning.",
+   "folg_opp": null,
+   "aktiv": true
+  },
+  {
+   "id": 2,
+   "dato": "2026-12-29",
+   "tekst": "Moderna har FDA-dato 28. juni 2027 for mRNA-terapi; følg beslutningen for Merck-relatert personlig kreftterapi.",
+   "folg_opp": "2027-06-28",
+   "aktiv": true
+  }
+ ],
+ "UNH": [
+  {
+   "id": 1,
+   "dato": "2026-12-29",
+   "tekst": "UNH bød 30 USD/aksje på Surgery Partners; HealthSpan-avtalen kan bli overbudt. Følg om budet fører frem.",
+   "folg_opp": null,
+   "aktiv": true
+  }
+ ],
+ "LLY": [
+  {
+   "id": 1,
+   "dato": "2026-12-29",
+   "tekst": "Glemway-lansering i januar 2027 er neste test for LLY; følg mottakelse og salgstall.",
    "folg_opp": null,
    "aktiv": true
   }

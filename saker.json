@@ -678,5 +678,74 @@
    "analytiker": "KJØP",
    "sikkerhet": 3
   }
+ },
+ "BRK-B": {
+  "kort": "Teamet kjøpte Berkshire Hathaway B-aksjer for 10 % av porteføljen. Hovedgrunnen er at Analytikeren ser en defensiv aksje med høy stabilitet og kjøp fra ledelsen.",
+  "om": "Berkshire Hathaway er et stort amerikansk investeringsselskap. Det eier forsikringsselskaper, jernbane, strømselskaper og mange ulike industri- og forbrukerselskaper.",
+  "skjedd": [
+   "Aksjen står til ca. 589 USD og er nær sin høyeste kurs det siste året.",
+   "Siste tre måneder er aksjen opp 22,1 %, og siste år opp 15,6 %.",
+   "Selskapet har fått nye ledere, da Warren Buffetts barn overtar ansvaret.",
+   "Ifølge Analytikeren har ledelsen kjøpt aksjer for ca. 14 milliarder USD."
+  ],
+  "diskusjon": [
+   {
+    "bot": "Prisboten",
+    "sier": "Jeg ser en svak oppgangsfart. Aksjen ligger likevel over gjennomsnittet for de siste 200 handelsdagene, og har steget 12 % siste år."
+   },
+   {
+    "bot": "Risikoboten",
+    "sier": "Jeg har en høy score på 4,8. Det betyr at aksjen faller lite på dårlige dager, så den virker stabil."
+   },
+   {
+    "bot": "Nyhetsboten",
+    "sier": "Jeg ser ingen nye kjøpssignaler i nyhetene. Aksjen er nær rekordhøy, og overskriftene er blandede."
+   },
+   {
+    "bot": "Analytikeren",
+    "sier": "Jeg anbefaler kjøp med moderat sikkerhet, 3 av 5. Risikoen er lav, men oppgangen har vært svak den siste tiden."
+   }
+  ],
+  "hvorfor": [
+   "Aksjen har falt lite på dårlige dager, så den kan dempe svingninger i porteføljen.",
+   "Ledelsen har kjøpt aksjer selv for svært store beløp, noe som kan tyde på tro på selskapet.",
+   "Selskapet er bredt og spredt over mange bransjer, så det er mindre avhengig av én type inntekt."
+  ],
+  "risiko": [
+   "Aksjen er nær rekordhøy, så den kan ha begrenset oppside på kort sikt.",
+   "Selskapet får nå en ny ledelse etter Warren Buffett, og det er usikkert hvordan det går.",
+   "Analytikerne er delt: ett kjøp, to hold og ett salg. Gjennomsnittlig kursmål er ca. 565 USD, under dagens kurs."
+  ],
+  "kommende": [
+   "Neste rapport er oppgitt til 1. mars 2027.",
+   "Følg med på hvordan den nye ledelsen styrer selskapet fremover."
+  ],
+  "aksje": "BRK-B",
+  "dato": "2026-12-28",
+  "handling": "KJØP",
+  "andel": "10%",
+  "marked": "USA",
+  "bransje": "Investering",
+  "selskap": "Berkshire Hathaway Inc.",
+  "hjemmeside": "https://www.berkshirehathaway.com",
+  "rapport": "2027-03-01",
+  "utbytte_ex": null,
+  "kurs": {
+   "uke": "+1.9%",
+   "maaned": "+3.2%",
+   "tre_mnd": "+22.1%",
+   "aar": "+15.6%",
+   "fra_topp": "+0.0%",
+   "store_dager": [
+    "2026-12-17: +2.0%"
+   ]
+  },
+  "score": {
+   "pris": 0.2,
+   "risiko": 4.8,
+   "nyheter": 1.0,
+   "analytiker": "KJØP",
+   "sikkerhet": 3
+  }
  }
 }
