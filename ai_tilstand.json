@@ -2,7 +2,7 @@
  "start": "2026-12-14",
  "osebx_start": 2091.300048828125,
  "klp_start": 1921.7761537020415,
- "siste_mote": "2026-12-29",
+ "siste_mote": "2026-12-30",
  "ai": {
   "kontanter": 90995.85766413127,
   "antall": {
@@ -49,18 +49,73 @@
   "renter": 0.0,
   "reservert": 0
  },
- "ordre": null,
+ "ordre": {
+  "besluttet": "2026-12-30",
+  "basert_paa": "2026-12-29",
+  "regel": {
+   "DOFG.OL": 0.05029285571875166,
+   "KO": 0.05029285571875166,
+   "SUBC.OL": 0.05029285571875166,
+   "WAWI.OL": 0.05029285571875166,
+   "HAUTO.OL": 0.047364298531235145,
+   "JNJ": 0.05029285571875166,
+   "DNB.OL": 0.05029285571875166,
+   "MRK": 0.05029285571875166,
+   "STB.OL": 0.05029285571875166,
+   "V": 0.05029285571875166
+  },
+  "grunner_regel": {
+   "DOFG.OL": "regel-score +3.9",
+   "KO": "regel-score +3.8",
+   "SUBC.OL": "regel-score +3.6",
+   "WAWI.OL": "regel-score +3.4",
+   "HAUTO.OL": "regel-score +3.3",
+   "JNJ": "regel-score +2.8",
+   "DNB.OL": "regel-score +2.5",
+   "MRK": "regel-score +2.3",
+   "STB.OL": "regel-score +2.2",
+   "V": "regel-score +1.5"
+  },
+  "ai": {
+   "BRK-B": 0.07051149088748467,
+   "JNJ": 0.05668022286420688,
+   "ABBV": 0.053478568484744346,
+   "HAUTO.OL": 0.04920028300596481,
+   "XOM": 0.04920028300596481,
+   "SUBC.OL": 0.048487235426168215,
+   "WAWI.OL": 0.048487235426168215,
+   "DNB.OL": 0.0445783042847488,
+   "KO": 0.04437108244127362,
+   "TXN": 0.035005294173275726
+  },
+  "grunner_ai": {
+   "BRK-B": "HOLD: Eier den. Risiko +4,8, innsidekj\u00f8p av Abel for ca. 14 mrd USD og over 200d. Pris +0,2 gir ikke grunn til mer. | nyheter: Berkshire gj\u00f8r en ny stor aksjeinvestering der Buffett tidligere solgte, og BNSF kan f\u00e5 \u00f8kt inntjening.",
+   "JNJ": "KJ\u00d8P: Pris +2,4, risiko +3,6, nyheter +2 og talkum-oppgj\u00f8ret reduserer rettslig usikkerhet. Fremover-P/E 23, over 200d. | nyheter: Talkum-oppgj\u00f8ret p\u00e5 5,5 milliarder dollar g\u00e5r videre, noe som reduserer rettslig usikkerhet. Ellers mest generelle artikler.",
+   "ABBV": "HOLD: Eier den. Pris +2,1, nyheter +2, fremover-P/E 18, ex-dato om 16 dager. Behold, ingen grunn til mer. | nyheter: Nye legemiddelavtaler, 24 kj\u00f8p mot 1 salg og aksjen opp 28% i \u00e5r. Legemiddelprisrisiko trekker litt ned.",
+   "HAUTO.OL": "HOLD: Eier den. Pris +5,0, over 200d, P/E 8 fremover og utbytte 8,7%. Behold, +80% siste \u00e5r begrenser mer kj\u00f8p. | nyheter: ingen nyheter siste uke",
+   "XOM": "HOLD: Eier den. Pris +2,3, men Brent -16,7% p\u00e5 3 mnd og Iraq-avtalen er ikke endelig. Behold. | nyheter: Oljepris h\u00f8y, aksjen opp 30% i \u00e5r og usedvanlig bullish opsjonsaktivitet. Iraq-avtalen er fortsatt ikke endelig.",
+   "SUBC.OL": "HOLD: Eier den. Pris +5,0, risiko +0,3, +70% siste \u00e5r. Behold, men ikke kj\u00f8p mer etter stor oppgang. | nyheter: ingen nyheter siste uke",
+   "WAWI.OL": "HOLD: Eier den. Pris +4,8, over 200d, P/E 9 fremover, utbytte 4,8%. Behold, etter +63% er potensialet mindre. | nyheter: ingen nyheter siste uke",
+   "DNB.OL": "KJ\u00d8P: Pris +1,4, risiko +5,0, over 200d, P/E 12 og utbytte 5,6%. Stabil og billig, men salg -3% begrenser. | nyheter: ingen nyheter siste uke",
+   "KO": "HOLD: Eier den. Pris +3,5, risiko +4,5, men innsidesalg 6 og P/E 28 med salg +7%. Behold uten \u00e5 kj\u00f8pe mer. | nyheter: Mange listeartikler om utbytte og aksjeprestasjon. Svakt positivt, med en vektnedgangsutfordring som motvekt.",
+   "TXN": "HOLD: Eier den. Pris +4,3 og salg +28%, men risiko -4,3 og frykt for toppet inntjening. Behold. | nyheter: Salget \u00f8kte 28 %, og JPMorgan trekker frem aksjen for 2027. Investorer frykter likevel at inntjeningen er p\u00e5 toppen."
+  },
+  "brems": {
+   "regel": true,
+   "ai": true
+  }
+ },
  "forrige_kurs_ai": {
-  "SUBC.OL": 412.6000061035156,
-  "HAUTO.OL": 176.6999969482422,
-  "DNB.OL": 321.29998779296875,
-  "ABBV": 2950.4237207038095,
-  "XOM": 1628.4130082699703,
-  "WAWI.OL": 180.0,
-  "KO": 947.0075557706296,
-  "JNJ": 2598.0206901540514,
-  "TXN": 2920.1234901817515,
-  "BRK-B": 5908.847383423243
+  "SUBC.OL": 405.0,
+  "HAUTO.OL": 171.3000030517578,
+  "DNB.OL": 318.8999938964844,
+  "ABBV": 2931.2459625800257,
+  "XOM": 1617.828321542067,
+  "WAWI.OL": 175.0,
+  "KO": 940.8520053937391,
+  "JNJ": 2581.133552199346,
+  "TXN": 2901.142683596816,
+  "BRK-B": 5870.439867541892
  },
  "forrige_kostnader_ai": 2199.133983373342,
  "siste_utfort": "2026-12-29"

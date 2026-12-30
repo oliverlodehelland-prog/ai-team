@@ -70,7 +70,8 @@
    "dato": "2026-12-28",
    "tekst": "Mulig tidlig FDA-godkjenning av personlig mRNA-kreftterapi (Merck/Moderna) er omtalt. Tidspunkt er uklart; følg med på FDA-beslutning.",
    "folg_opp": null,
-   "aktiv": true
+   "aktiv": false,
+   "lukket": "2026-12-30"
   },
   {
    "id": 2,
@@ -87,6 +88,13 @@
    "tekst": "UNH bød 30 USD/aksje på Surgery Partners; HealthSpan-avtalen kan bli overbudt. Følg om budet fører frem.",
    "folg_opp": null,
    "aktiv": true
+  },
+  {
+   "id": 2,
+   "dato": "2026-12-30",
+   "tekst": "Korreksjon: nyhetene oppgir budet til 28 USD, ikke 30. Aksjen ligger rundt 27,53. Følg om budet fører frem.",
+   "folg_opp": null,
+   "aktiv": true
   }
  ],
  "LLY": [
@@ -94,6 +102,15 @@
    "id": 1,
    "dato": "2026-12-29",
    "tekst": "Glemway-lansering i januar 2027 er neste test for LLY; følg mottakelse og salgstall.",
+   "folg_opp": null,
+   "aktiv": true
+  }
+ ],
+ "META": [
+  {
+   "id": 1,
+   "dato": "2026-12-30",
+   "tekst": "Meta: juridisk eksponering 45,8 mrd USD, 2,3x avsetning. Følg rettssaker og eventuelle avsetninger ved neste kvartalsrapport.",
    "folg_opp": null,
    "aktiv": true
   }

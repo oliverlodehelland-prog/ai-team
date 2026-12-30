@@ -1,0 +1,268 @@
+{
+ "dato": "2026-12-30",
+ "basert_paa": "2026-12-29",
+ "kommentar": "Vi eier allerede 10 aksjer, så et nytt kjøp krever et salg, og det koster dobbelt. DNB og JNJ står i ro. LLY og DOFG har advokatrisiko 3 og EQNR har svak risikoscore. Energi og shipping utgjør allerede en stor del. Ingen klar grunn til å bytte, så vi beholder alt.",
+ "risikosjef": [
+  "verdensindeksen er under 200-dagers snitt → maks 50 % i aksjer"
+ ],
+ "marked": [],
+ "advokat": [
+  {
+   "aksje": "LLY",
+   "risiko": 3,
+   "mot": "P/E 44 og gjeld/egenkapital 123 %. Kursmålet gir bare +13 %, og aksjen er allerede opp ca. 25 % i år. Innsidere solgte siste 3 mnd. Glemway-lanseringen i januar 2027 er en usikker test."
+  },
+  {
+   "aksje": "DOFG",
+   "risiko": 3,
+   "mot": "Kursmålet gir bare +4 % trots strong_buy. Utbytte på 9,1 % kan være markedets advarsel om bærekraft. Gjeld/egenkapital 77 % og avkastning på egenkapital 23 % er ikke sterke nok til å rettferdiggjøre e"
+  },
+  {
+   "aksje": "EQNR",
+   "risiko": 3,
+   "mot": "Risikoscoren er -3,1 og fallende olje trekker ned. Nyhetene (FEED-kontrakt, tilbakekjøp) er små. Kursmålet gir bare +7 %, og ingen analytiker har gradering."
+  }
+ ],
+ "handler": [],
+ "saker": {},
+ "nyheter": [
+  {
+   "aksje": "NORBT",
+   "score": 3.0,
+   "kort": "Ny ordre på 180 millioner NOK for GNSS-enheter er positivt for inntjeningen."
+  },
+  {
+   "aksje": "CSCO",
+   "score": 3.0,
+   "kort": "Aksjen står i rekordhøyde, og AI-salget kan nå rundt 9 mrd USD. Det er klart positivt, selv om teknologi-salg preger markedet."
+  },
+  {
+   "aksje": "LLY",
+   "score": 3.0,
+   "kort": "Hevet prognose for 2026, mange kjøpsanbefalinger og aksjen opp rundt 25% i år. Samlet klart positivt."
+  },
+  {
+   "aksje": "BA",
+   "score": 2.0,
+   "kort": "Nye widebody-ordrer, blant annet fra Air India, og 787 ser ut til å bedre situasjonen. Lav P/E skyldes delvis ett sterkt kvartal."
+  },
+  {
+   "aksje": "GOOGL",
+   "score": -2.0,
+   "kort": "Cyberangrep mot Gemini ga markedsfall. Hendelsen er negativ på kort sikt, men uavklart i omfang."
+  },
+  {
+   "aksje": "META",
+   "score": -2.0,
+   "kort": "Juridisk eksponering på 45,8 mrd USD, 2,3 ganger avsetningen. Aksjen har falt mer enn markedet."
+  },
+  {
+   "aksje": "ABBV",
+   "score": 2.0,
+   "kort": "Nye legemiddelavtaler, 24 kjøp mot 1 salg og aksjen opp 28% i år. Legemiddelprisrisiko trekker litt ned."
+  },
+  {
+   "aksje": "XOM",
+   "score": 2.0,
+   "kort": "Oljepris høy, aksjen opp 30% i år og usedvanlig bullish opsjonsaktivitet. Iraq-avtalen er fortsatt ikke endelig."
+  },
+  {
+   "aksje": "JNJ",
+   "score": 2.0,
+   "kort": "Talkum-oppgjøret på 5,5 milliarder dollar går videre, noe som reduserer rettslig usikkerhet. Ellers mest generelle artikler."
+  },
+  {
+   "aksje": "TGS",
+   "score": 2.0,
+   "kort": "Ny OBN-kontrakt i Vest-Afrika er et konkret positivt signal for seismikkvolumene."
+  },
+  {
+   "aksje": "TXN",
+   "score": 2.0,
+   "kort": "Salget økte 28 %, og JPMorgan trekker frem aksjen for 2027. Investorer frykter likevel at inntjeningen er på toppen."
+  },
+  {
+   "aksje": "EQNR",
+   "score": 2.0,
+   "kort": "Aker Solutions vant FEED-kontrakt for Åsgard B-tieback, og Equinor starter fjerde aksjetilbakekjøpstranche for 2026. Begge er små positive signaler."
+  },
+  {
+   "aksje": "NFLX",
+   "score": -1.0,
+   "kort": "Mest kommentarer og meningsartikler; Netflix-aksjen har falt kraftig, men ingen konkret ny hendelse."
+  },
+  {
+   "aksje": "CRM",
+   "score": -1.0,
+   "kort": "Aksjen er ned om lag 40 i år. Utbyttet er økt, men konkurransepress fra AI-agenter og Meta svekker utsiktene."
+  },
+  {
+   "aksje": "NVDA",
+   "score": -1.0,
+   "kort": "Nye granskinger av Blackwell-salg til Kina trekker ned. AWS heving av B200-leiepriser er positivt."
+  },
+  {
+   "aksje": "BAC",
+   "score": 1.0,
+   "kort": "Berkshire-investering nevnes, men sannsynligvis gammel nyhet. Økte cyberutgifter er støy for aksjen."
+  },
+  {
+   "aksje": "NHY",
+   "score": -1.0,
+   "kort": "Analytikere har blandede kursmål og fair value går litt ned. Svak negativ tone."
+  },
+  {
+   "aksje": "JPM",
+   "score": -1.0,
+   "kort": "Mest konferansemeldinger og støy. Debatt om kredittkortrentetak kan true renteinntektene, uavklart."
+  },
+  {
+   "aksje": "YAR",
+   "score": 1.0,
+   "kort": "Billig naturgass reduserer kostnadene for gjødselprodusenter, noe som gir svakt positivt bilde for Yara."
+  },
+  {
+   "aksje": "GE",
+   "score": -1.0,
+   "kort": "Blandet støy. En bank med salgsrating advarer om 18 % fall, men motoroppgangen gir støtte."
+  },
+  {
+   "aksje": "MSFT",
+   "score": -1.0,
+   "kort": "Mest kommentarer. Azure-forspranget mot Google Cloud krymper og usikkerhet rundt AI-investeringer veier litt negativt."
+  },
+  {
+   "aksje": "AMZN",
+   "score": 1.0,
+   "kort": "Sterk skyvekraft i AWS og høyere leiepriser på Nvidia-GPU-er, men søksmål om lavpris-løftet og kritikk om skattefordeler trekker ned."
+  },
+  {
+   "aksje": "MA",
+   "score": 1.0,
+   "kort": "Rekordhøye kurser og økt kvartalsutbytte til 1 USD, men Visa vokser utbyttet raskere."
+  },
+  {
+   "aksje": "BRK-B",
+   "score": 1.0,
+   "kort": "Berkshire gjør en ny stor aksjeinvestering der Buffett tidligere solgte, og BNSF kan få økt inntjening."
+  },
+  {
+   "aksje": "WMT",
+   "score": -1.0,
+   "kort": "Costco nærmer seg å slå Walmart, TJ Maxx kommer inn på Walmarts område, og aksjen er dyr. Litt positivt om agenthandel."
+  },
+  {
+   "aksje": "V",
+   "score": 1.0,
+   "kort": "Visa-aksjen har nådd rekordnivå, og det kommer nye kortavtaler og risikoprodukter. Stille, men positivt."
+  },
+  {
+   "aksje": "PG",
+   "score": -1.0,
+   "kort": "Overskriftene er mest generelle utbytteartikler. Eneste konkrete negative er press på marginene fra stigende råvarekostnader."
+  },
+  {
+   "aksje": "AAPL",
+   "score": 1.0,
+   "kort": "Mest markedsstøy. Positiv analytikerstemme, og Pentagon fjernet CXMT fra kinesisk militærliste, noe som gjør brikkeleveranser lettere."
+  },
+  {
+   "aksje": "COST",
+   "score": 1.0,
+   "kort": "Mest analyseartikler. Positivt for utsiktene mot Walmart, men medlemsfordel som koster penger og politisk kritikk veier litt mot."
+  },
+  {
+   "aksje": "MRK",
+   "score": 1.0,
+   "kort": "Positiv studiedata for Moderna-Merck kreftvaksine, men patentutløp i 2028 for en viktig kreftmedisin er negativt."
+  },
+  {
+   "aksje": "AKRBP",
+   "score": 1.0,
+   "kort": "Oljeprisen støttes av Hormuz-risiko, men overskriftene er generelle og gir lite konkret om selskapet."
+  },
+  {
+   "aksje": "KO",
+   "score": 1.0,
+   "kort": "Mange listeartikler om utbytte og aksjeprestasjon. Svakt positivt, med en vektnedgangsutfordring som motvekt."
+  },
+  {
+   "aksje": "CVX",
+   "score": 1.0,
+   "kort": "Iraq-avtalene kan gi vekst, men er ikke avgjort. Gasspriser nær 3 dollar presser selskapet. Notatet dekker saken."
+  }
+ ],
+ "kjop_liste": [
+  {
+   "aksje": "DNB",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Pris +1,4, risiko +5,0, over 200d, P/E 12 og utbytte 5,6%. Stabil og billig, men salg -3% begrenser.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Pris +1,4, risiko +5,0, over 200d, P/E 12 og utbytte 5,6%. Stabil og billig, men salg -3% begrenser.",
+   "analytikernes_syn": "HOLD",
+   "oppside": 0.04465315904139433,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "LLY",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Pris +1,6, nyheter +3, hevet 2026-prognose, salg +39% og fremover-P/E 27. Glemway-lansering i januar er test.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Pris +1,6, nyheter +3, hevet 2026-prognose, salg +39% og fremover-P/E 27. Glemway-lansering i januar er test.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.1340617895570908,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "JNJ",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Pris +2,4, risiko +3,6, nyheter +2 og talkum-oppgjøret reduserer rettslig usikkerhet. Fremover-P/E 23, over 200d.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Pris +2,4, risiko +3,6, nyheter +2 og talkum-oppgjøret reduserer rettslig usikkerhet. Fremover-P/E 23, over 200d.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.09990896843725938,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "DOFG",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Pris +4,6, risiko +2,1, over 200d, P/E 8, salg +24% og utbytte 9,1%. Ingen negative nyheter.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Pris +4,6, risiko +2,1, over 200d, P/E 8, salg +24% og utbytte 9,1%. Ingen negative nyheter.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.041194851994851955,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "EQNR",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Pris +5,0, nyheter +2 (FEED-kontrakt, tilbakekjøp), P/E 8, utbytte 3,9%. Risiko -3,1 og fallende olje trekker.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Pris +5,0, nyheter +2 (FEED-kontrakt, tilbakekjøp), P/E 8, utbytte 3,9%. Risiko -3,1 og fallende olje trekker.",
+   "analytikernes_syn": "HOLD",
+   "oppside": 0.06831755802219996,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  }
+ ],
+ "mot_analytikerne": []
+}
