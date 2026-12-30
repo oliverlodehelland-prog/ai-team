@@ -98,5 +98,110 @@
     "grunn": "Risiko +4,8, over 200d, +12 % og ledelseskjøp på ca"
    }
   ]
+ },
+ {
+  "dato": "2026-12-30",
+  "handler": [
+   {
+    "aksje": "ABBV",
+    "handling": "SELG",
+    "type": "juster",
+    "antall": 2.28,
+    "kurs": 2951.11,
+    "belop": 6733,
+    "kurtasje": 118,
+    "grunn": "minsket andelen"
+   },
+   {
+    "aksje": "BRK-B",
+    "handling": "SELG",
+    "type": "juster",
+    "antall": 1.5,
+    "kurs": 5910.24,
+    "belop": 8871,
+    "kurtasje": 124,
+    "grunn": "minsket andelen"
+   },
+   {
+    "aksje": "DNB",
+    "handling": "SELG",
+    "type": "juster",
+    "antall": 17.59,
+    "kurs": 322.0,
+    "belop": 5664,
+    "kurtasje": 85,
+    "grunn": "minsket andelen"
+   },
+   {
+    "aksje": "HAUTO",
+    "handling": "SELG",
+    "type": "juster",
+    "antall": 37.95,
+    "kurs": 176.9,
+    "belop": 6713,
+    "kurtasje": 86,
+    "grunn": "minsket andelen"
+   },
+   {
+    "aksje": "JNJ",
+    "handling": "SELG",
+    "type": "juster",
+    "antall": 2.74,
+    "kurs": 2598.18,
+    "belop": 7127,
+    "kurtasje": 119,
+    "grunn": "minsket andelen"
+   },
+   {
+    "aksje": "KO",
+    "handling": "SELG",
+    "type": "juster",
+    "antall": 5.88,
+    "kurs": 946.66,
+    "belop": 5571,
+    "kurtasje": 115,
+    "grunn": "minsket andelen"
+   },
+   {
+    "aksje": "SUBC",
+    "handling": "SELG",
+    "type": "juster",
+    "antall": 15.25,
+    "kurs": 412.6,
+    "belop": 6294,
+    "kurtasje": 85,
+    "grunn": "minsket andelen"
+   },
+   {
+    "aksje": "TXN",
+    "handling": "SELG",
+    "type": "juster",
+    "antall": 1.53,
+    "kurs": 2942.2,
+    "belop": 4514,
+    "kurtasje": 112,
+    "grunn": "minsket andelen"
+   },
+   {
+    "aksje": "WAWI",
+    "handling": "SELG",
+    "type": "juster",
+    "antall": 37.14,
+    "kurs": 180.8,
+    "belop": 6714,
+    "kurtasje": 86,
+    "grunn": "minsket andelen"
+   },
+   {
+    "aksje": "XOM",
+    "handling": "SELG",
+    "type": "juster",
+    "antall": 3.87,
+    "kurs": 1625.99,
+    "belop": 6287,
+    "kurtasje": 117,
+    "grunn": "minsket andelen"
+   }
+  ]
  }
 ]
