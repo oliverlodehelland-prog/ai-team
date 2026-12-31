@@ -1,4 +1,4 @@
-AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 31.12.2026 06:22
+AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 31.12.2026 07:10
 Startet 2026-12-14 med 300 000 kr per team. Siste team-møte: 2026-12-31
 
   Nasdaq 100 (USA-teknologi)       319 798 kr    +6.6%
@@ -24,56 +24,6 @@ AI-kostnad denne måneden: 32.84 kr av maks 100 kr.
 
 HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-24: AI-teamet +1 954 kr (+0.6%). Til sammenligning: OSEBX +1.6%, KLP AksjeGlobal -0.8%, S&P 500 -0.8%. Trakk ned: Kurtasje og valuta -1 693 kr, TXN -127 kr. Dro opp: HAUTO +1 223 kr, WAWI +1 016 kr, SUBC +521 kr.
 ETTERPÅ-SJEKK: etter 1 uke: 5 av 8 handler slo indeksen
-
-TEAM-MØTE 2026-12-31 (basert på sluttkurser 2026-12-30)  –  60 aksjer i filteret
-
-MARKEDSBOTEN:
-Brent-olje (USD): 87.27 (uke -3.7%, måned -7.9%, 3 mnd -14.7%)
-USA 10-års rente (%): 5.06 (uke +0.9%, måned +2.7%, 3 mnd -4.5%)
-Dollar (NOK per USD): 9.98 (uke +0.6%, måned +1.5%, 3 mnd +3.7%)
-Euro (NOK per EUR): 10.58 (uke -0.4%, måned -1.2%, 3 mnd -2.4%)
-Uro i markedet (VIX): 16.82 (uke -3.1%, måned -23.4%, 3 mnd +2.6%)
-
-FORVALTEREN SIER: Vi har allerede 10 aksjer, og alle står i ro. Analytikeren sier ingen SELG. Nye kjøp (CVX, DOFG, EQNR) er energi, som vi har mye av fra før, og djevelens advokat ser risiko 2–3. Vi holder posisjonene for å spare kurtasje og venter.
-
-RISIKOSJEFEN: verdensindeksen er under 200-dagers snitt → maks 50 % i aksjer
-
-NYHETSBOTEN (aksjer med nyheter):
-  NFLX    -2  Netflix kuttet annonseinntektsprognosen for 2026 og aksjen er ned over 30% i år. Nyhetene er mest kommentarer.
-  AMZN    +2  Goldman anslår AI-forretning på 137 milliarder USD i 2028. Instinct-avtalen gir strategisk fordel.
-  BRK-B   +2  Berkshire kjøpte for 600 millioner USD i Bending Spoons, og aksjen er opp 18 prosent siden september.
-  MA      +2  Utbyttet økes fra 87 cent til 1 dollar per kvartal fra februar 2027. Positivt signal om kontantstrøm.
-  PG      -2  Stigende råvarekostnader og økende kostnader gir press på marginene. Flere ser kostnader som større risiko enn etterspørsel.
-  CSCO    +2  Rekordhøye kurser og økt etterspørsel etter cybersikkerhet knyttet til AI-bekymringer. Mye er omtale og analyse.
-  AAPL    -2  Rapporter om 30 % høyere minnepriser fra Samsung og stigende kostnader gir press på marginene. Dyrere iPhone-oppgraderinger kan følge.
-  MRK     +2  Merck øker utbyttet, og bekymringene om Kina har avtatt. Patentutløp i 2028 er kjent og gir langsiktig risiko.
-  JNJ     -2  Talkum-oppgjøret på 5,5 mrd. USD går videre, med utbetalinger fra tidlig 2027. Svakere medisinsk utstyr bekymrer også.
-  XOM     +2  Papua LNG-investeringsbeslutning er positiv; Iraq-avtalen er fortsatt foreløpig og oljeprisavhengig.
-  TGS     +2  To nye OBN-kontrakter i Latin-Amerika og Vest-Afrika gir positive ordrer for seismikkselskapet.
-  CRM     -1  Salesforce er ned rundt 38% i 2026 på AI-agent-press og SaaS-salg. Rekordomsetning og to dividendeøkninger demper bildet noe.
-  BA      +1  Air India kjøper Boeing-fly, og 787 får positiv oppmerksomhet. Svak inntjening og avhengighet av én engangskvartal trekker ned.
-  GOOGL   -1  En angriper kopierte kode fra to Gemini-modeller, og Google har fått negativ oppmerksomhet rundt sikkerhet. Resten er sektorstøy.
-  NHY     -1  Norsk Hydros fair value justeres litt ned, og analytikernes kursmål er blandede. Ingen konkret selskapsnyhet.
-  GS      -1  Goldman Sachs er ned 30% fra juli-toppen og falt mer enn markedet. CEO-advarsel og Fed-kommentarer gir svakt negativt sentiment.
-  META    -1  Snap-forliket om tenåringssikkerhet kan bli presedens for sosiale medier-søksmål, også mot Meta.
-  MSFT    +1  Positive analytikerkommentarer og optimisme om AI-monetisering, men mest meningsytringer og støy.
-  GE      +1  Blandet: Palo Alto nedgraderer GE Vernova, mens en stor hedgefond øker i GE Aerospace som har steget 14 prosent.
-  HD      -1  Svakt Q3 på grunn av frosset boligmarked og fall over markedet, men TD Cowen ser 27 prosent oppside i 2027.
-  UNH     -1  Mark Cuban kritiserer budet på Surgery Partners, og FTC kan bli involvert. Aksjen er ned 44 prosent.
-  WMT     -1  Aksjen falt mer enn markedet, og TJ Maxx går inn på Walmarts område. Flere ser aksjen som dyr.
-  V       +1  Aksjen nær 52-ukershøyden, men flere artikler peker på at rallyet er tatt. Ingen konkrete nyheter.
-  LLY     +1  Overskrifter om god forsyningssituasjon og positiv analytikerstemning, men ingen konkrete nye hendelser.
-  AKRBP   +1  Risiko i Hormuzstredet har løftet oljeprisen, noe som gir medvind for produsenter. Lite konkret selskapsnyhet.
-  TXN     -1  Flere artikler om høy verdsettelse og kursfall, men ingen konkrete nye fakta. Svakt negativt.
-  EQNR    +1  Ny tranche av aksjetilbakekjøp er positivt, men rutinepreget. Kontraktene gjelder Aker Solutions.
-
-TEAMET MOT ANALYTIKERNE (egen research først, så sammenlignet):
-  enig med analytikerne om alt
-
-ANALYTIKEREN (KJØP):
-  CVX     sikkerhet 3  Momentum +3.8, risiko +2.8, P/E 16, lav gjeld og utbytte 3.3%. Iraq-avtalen og oljeprisen er risiko, derfor moderat sikkerhet.
-  DOFG    sikkerhet 3  Momentum +4.8, risiko +2.1, P/E 8, vekst +24% og utbytte 9.2%. Over 200d. Oljefall er hovedrisiko.
-  EQNR    sikkerhet 3  Momentum +5, nyheter +1, P/E 8, vekst +27%, utbytte 4% og tilbakekjøp. Risiko -3.1 og fallende oljepris tilsier moderat sikkerhet.
 
 ANALYTIKERNES KURSMÅL (fra Yahoo Finance) – «kjøp under» = minst 15% oppside til snittet
   SUBC    EIER       kurs     413.6  kursmål     392.8 NOK (-5%)  kjøp under ca. 341.6  [–]
