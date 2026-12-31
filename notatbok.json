@@ -87,7 +87,8 @@
    "dato": "2026-12-29",
    "tekst": "UNH bød 30 USD/aksje på Surgery Partners; HealthSpan-avtalen kan bli overbudt. Følg om budet fører frem.",
    "folg_opp": null,
-   "aktiv": true
+   "aktiv": false,
+   "lukket": "2026-12-31"
   },
   {
    "id": 2,

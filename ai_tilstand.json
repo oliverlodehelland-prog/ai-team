@@ -2,7 +2,7 @@
  "start": "2026-12-14",
  "osebx_start": 2091.300048828125,
  "klp_start": 1921.7761537020415,
- "siste_mote": "2026-12-30",
+ "siste_mote": "2026-12-31",
  "ai": {
   "kontanter": 154438.25436520114,
   "antall": {
@@ -49,18 +49,73 @@
   "renter": 0.0,
   "reservert": 0
  },
- "ordre": null,
+ "ordre": {
+  "besluttet": "2026-12-31",
+  "basert_paa": "2026-12-30",
+  "regel": {
+   "DOFG.OL": 0.05029276385373758,
+   "KO": 0.05029276385373758,
+   "SUBC.OL": 0.05029276385373758,
+   "WAWI.OL": 0.05029276385373758,
+   "HAUTO.OL": 0.04736512531636192,
+   "JNJ": 0.05029276385373758,
+   "DNB.OL": 0.05029276385373758,
+   "STB.OL": 0.05029276385373758,
+   "MRK": 0.05029276385373758,
+   "V": 0.05029276385373758
+  },
+  "grunner_regel": {
+   "DOFG.OL": "regel-score +4.0",
+   "KO": "regel-score +3.8",
+   "SUBC.OL": "regel-score +3.6",
+   "WAWI.OL": "regel-score +3.3",
+   "HAUTO.OL": "regel-score +3.3",
+   "JNJ": "regel-score +2.8",
+   "DNB.OL": "regel-score +2.4",
+   "STB.OL": "regel-score +2.2",
+   "MRK": "regel-score +2.0",
+   "V": "regel-score +1.5"
+  },
+  "ai": {
+   "BRK-B": 0.07028549266543394,
+   "JNJ": 0.05605607280390655,
+   "ABBV": 0.052713342959744204,
+   "HAUTO.OL": 0.048942891452369006,
+   "XOM": 0.048776830807879874,
+   "SUBC.OL": 0.04828816709839218,
+   "WAWI.OL": 0.04807450183074589,
+   "DNB.OL": 0.04429877122401117,
+   "KO": 0.04394413177040899,
+   "TXN": 0.03402693504213293
+  },
+  "grunner_ai": {
+   "BRK-B": "HOLD: Eies. Risiko +4.8, nyheter +2, ledelseskj\u00f8p (Abel ca. 14 mrd USD) og over 200d. Behold posisjonen. | nyheter: Berkshire kj\u00f8pte for 600 millioner USD i Bending Spoons, og aksjen er opp 18 prosent siden september.",
+   "JNJ": "HOLD: Eies. Momentum +2.4 og risiko +3.6. Talkumoppgj\u00f8ret er kjent, og nyheter -2 er ikke nok til \u00e5 selge. | nyheter: Talkum-oppgj\u00f8ret p\u00e5 5,5 mrd. USD g\u00e5r videre, med utbetalinger fra tidlig 2027. Svakere medisinsk utstyr bekymrer ogs\u00e5.",
+   "ABBV": "HOLD: Eies. Momentum +1.8, risiko +1.9, FDA-avgj\u00f8relse ventes. Blandede nyheter, s\u00e5 behold. | nyheter: Blandet st\u00f8y: nye legemiddelavtaler og fremgang i fedmeomr\u00e5det, men ogs\u00e5 prispress og salgsanalyser. Ingen avgj\u00f8relse fra FDA enn\u00e5.",
+   "HAUTO.OL": "HOLD: Eies. Momentum +5, risiko -0.8, utbytte 8.7% og over 200d. Behold, ingen nye nyheter. | nyheter: ingen nyheter siste uke",
+   "XOM": "HOLD: Eies. Momentum +2.8, nyheter +2 og lav gjeld. Iraq-avtalen er forel\u00f8pig og oljeavhengig, s\u00e5 ingen utvidelse. | nyheter: Papua LNG-investeringsbeslutning er positiv; Iraq-avtalen er fortsatt forel\u00f8pig og oljeprisavhengig.",
+   "SUBC.OL": "HOLD: Eies. Momentum +5, risiko +0.3, lav gjeld og over 200d. Behold posisjonen. | nyheter: ingen nyheter siste uke",
+   "WAWI.OL": "HOLD: Eies. Momentum +4.6 og utbytte 4.8%, men +61% siste \u00e5r uten nye fundamentale nyheter. | nyheter: Momentum-artikkel om kursoppgang p\u00e5 100%, uten nye fundamentale nyheter.",
+   "DNB.OL": "HOLD: Eies. Momentum +1.3, topp risiko (+5.0), P/E 12 og utbytte 5.6%. Solid defensiv posisjon. | nyheter: ingen nyheter siste uke",
+   "KO": "HOLD: Eies. Momentum +3.5, risiko +4.5 og over 200d. Innsidesalg 6, men ingen ny negativ nyhet. | nyheter: Mest generelle analyser og utbyttesaker uten ny konkret nyhet; \u00e9n artikkel peker p\u00e5 vekttapstrender.",
+   "TXN": "HOLD: Eies. Momentum +4.5, men risiko -4.5, P/E 37 og nyheter om h\u00f8y verdsettelse. Vurder \u00e5 ta gevinst ved svakhet. | nyheter: Flere artikler om h\u00f8y verdsettelse og kursfall, men ingen konkrete nye fakta. Svakt negativt."
+  },
+  "brems": {
+   "regel": true,
+   "ai": true
+  }
+ },
  "forrige_kurs_ai": {
-  "SUBC.OL": 413.6000061035156,
-  "HAUTO.OL": 176.89999389648438,
-  "DNB.OL": 321.79998779296875,
-  "ABBV": 2923.479827227071,
-  "XOM": 1620.083836868871,
-  "WAWI.OL": 181.39999389648438,
-  "KO": 942.2538358381717,
-  "JNJ": 2582.462261186447,
-  "TXN": 2874.3195918153506,
-  "BRK-B": 5920.850185367279
+  "SUBC.OL": 412.6000061035156,
+  "HAUTO.OL": 176.6999969482422,
+  "DNB.OL": 321.29998779296875,
+  "ABBV": 2920.878144107526,
+  "XOM": 1618.6420808042749,
+  "WAWI.OL": 180.0,
+  "KO": 941.4152988740389,
+  "JNJ": 2580.1640587465954,
+  "TXN": 2871.7616577080043,
+  "BRK-B": 5915.581061962643
  },
  "forrige_kostnader_ai": 3244.0053210623746,
  "siste_utfort": "2026-12-30"

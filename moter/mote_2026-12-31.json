@@ -1,0 +1,210 @@
+{
+ "dato": "2026-12-31",
+ "basert_paa": "2026-12-30",
+ "kommentar": "Vi har allerede 10 aksjer, og alle står i ro. Analytikeren sier ingen SELG. Nye kjøp (CVX, DOFG, EQNR) er energi, som vi har mye av fra før, og djevelens advokat ser risiko 2–3. Vi holder posisjonene for å spare kurtasje og venter.",
+ "risikosjef": [
+  "verdensindeksen er under 200-dagers snitt → maks 50 % i aksjer"
+ ],
+ "marked": [],
+ "advokat": [
+  {
+   "aksje": "CVX",
+   "risiko": 3,
+   "mot": "Innsidere har solgt fem ganger og kjøpt null siste tre måneder. Iraq-avtalen er foreløpig og oljeprisavhengig; lavere gasspriser svekker sektoren."
+  },
+  {
+   "aksje": "DOFG",
+   "risiko": 3,
+   "mot": "Gjeld/egenkapital på 77 % gjør selskapet sårbart for oljefall, som analytikeren selv peker på som hovedrisiko. Ingen nyheter, og kursmålet gir bare +4 % etter sterk momentum."
+  },
+  {
+   "aksje": "EQNR",
+   "risiko": 2,
+   "mot": "Tilbakekjøpet er rutinepreget, og oljeprisen faller. Gjeld/egenkapital på 66 % og kursmål på bare +7 % gir lite rom hvis energisektoren snur."
+  }
+ ],
+ "handler": [],
+ "saker": {},
+ "nyheter": [
+  {
+   "aksje": "NFLX",
+   "score": -2.0,
+   "kort": "Netflix kuttet annonseinntektsprognosen for 2026 og aksjen er ned over 30% i år. Nyhetene er mest kommentarer."
+  },
+  {
+   "aksje": "AMZN",
+   "score": 2.0,
+   "kort": "Goldman anslår AI-forretning på 137 milliarder USD i 2028. Instinct-avtalen gir strategisk fordel."
+  },
+  {
+   "aksje": "BRK-B",
+   "score": 2.0,
+   "kort": "Berkshire kjøpte for 600 millioner USD i Bending Spoons, og aksjen er opp 18 prosent siden september."
+  },
+  {
+   "aksje": "MA",
+   "score": 2.0,
+   "kort": "Utbyttet økes fra 87 cent til 1 dollar per kvartal fra februar 2027. Positivt signal om kontantstrøm."
+  },
+  {
+   "aksje": "PG",
+   "score": -2.0,
+   "kort": "Stigende råvarekostnader og økende kostnader gir press på marginene. Flere ser kostnader som større risiko enn etterspørsel."
+  },
+  {
+   "aksje": "CSCO",
+   "score": 2.0,
+   "kort": "Rekordhøye kurser og økt etterspørsel etter cybersikkerhet knyttet til AI-bekymringer. Mye er omtale og analyse."
+  },
+  {
+   "aksje": "AAPL",
+   "score": -2.0,
+   "kort": "Rapporter om 30 % høyere minnepriser fra Samsung og stigende kostnader gir press på marginene. Dyrere iPhone-oppgraderinger kan følge."
+  },
+  {
+   "aksje": "MRK",
+   "score": 2.0,
+   "kort": "Merck øker utbyttet, og bekymringene om Kina har avtatt. Patentutløp i 2028 er kjent og gir langsiktig risiko."
+  },
+  {
+   "aksje": "JNJ",
+   "score": -2.0,
+   "kort": "Talkum-oppgjøret på 5,5 mrd. USD går videre, med utbetalinger fra tidlig 2027. Svakere medisinsk utstyr bekymrer også."
+  },
+  {
+   "aksje": "XOM",
+   "score": 2.0,
+   "kort": "Papua LNG-investeringsbeslutning er positiv; Iraq-avtalen er fortsatt foreløpig og oljeprisavhengig."
+  },
+  {
+   "aksje": "TGS",
+   "score": 2.0,
+   "kort": "To nye OBN-kontrakter i Latin-Amerika og Vest-Afrika gir positive ordrer for seismikkselskapet."
+  },
+  {
+   "aksje": "CRM",
+   "score": -1.0,
+   "kort": "Salesforce er ned rundt 38% i 2026 på AI-agent-press og SaaS-salg. Rekordomsetning og to dividendeøkninger demper bildet noe."
+  },
+  {
+   "aksje": "BA",
+   "score": 1.0,
+   "kort": "Air India kjøper Boeing-fly, og 787 får positiv oppmerksomhet. Svak inntjening og avhengighet av én engangskvartal trekker ned."
+  },
+  {
+   "aksje": "GOOGL",
+   "score": -1.0,
+   "kort": "En angriper kopierte kode fra to Gemini-modeller, og Google har fått negativ oppmerksomhet rundt sikkerhet. Resten er sektorstøy."
+  },
+  {
+   "aksje": "NHY",
+   "score": -1.0,
+   "kort": "Norsk Hydros fair value justeres litt ned, og analytikernes kursmål er blandede. Ingen konkret selskapsnyhet."
+  },
+  {
+   "aksje": "GS",
+   "score": -1.0,
+   "kort": "Goldman Sachs er ned 30% fra juli-toppen og falt mer enn markedet. CEO-advarsel og Fed-kommentarer gir svakt negativt sentiment."
+  },
+  {
+   "aksje": "META",
+   "score": -1.0,
+   "kort": "Snap-forliket om tenåringssikkerhet kan bli presedens for sosiale medier-søksmål, også mot Meta."
+  },
+  {
+   "aksje": "MSFT",
+   "score": 1.0,
+   "kort": "Positive analytikerkommentarer og optimisme om AI-monetisering, men mest meningsytringer og støy."
+  },
+  {
+   "aksje": "GE",
+   "score": 1.0,
+   "kort": "Blandet: Palo Alto nedgraderer GE Vernova, mens en stor hedgefond øker i GE Aerospace som har steget 14 prosent."
+  },
+  {
+   "aksje": "HD",
+   "score": -1.0,
+   "kort": "Svakt Q3 på grunn av frosset boligmarked og fall over markedet, men TD Cowen ser 27 prosent oppside i 2027."
+  },
+  {
+   "aksje": "UNH",
+   "score": -1.0,
+   "kort": "Mark Cuban kritiserer budet på Surgery Partners, og FTC kan bli involvert. Aksjen er ned 44 prosent."
+  },
+  {
+   "aksje": "WMT",
+   "score": -1.0,
+   "kort": "Aksjen falt mer enn markedet, og TJ Maxx går inn på Walmarts område. Flere ser aksjen som dyr."
+  },
+  {
+   "aksje": "V",
+   "score": 1.0,
+   "kort": "Aksjen nær 52-ukershøyden, men flere artikler peker på at rallyet er tatt. Ingen konkrete nyheter."
+  },
+  {
+   "aksje": "LLY",
+   "score": 1.0,
+   "kort": "Overskrifter om god forsyningssituasjon og positiv analytikerstemning, men ingen konkrete nye hendelser."
+  },
+  {
+   "aksje": "AKRBP",
+   "score": 1.0,
+   "kort": "Risiko i Hormuzstredet har løftet oljeprisen, noe som gir medvind for produsenter. Lite konkret selskapsnyhet."
+  },
+  {
+   "aksje": "TXN",
+   "score": -1.0,
+   "kort": "Flere artikler om høy verdsettelse og kursfall, men ingen konkrete nye fakta. Svakt negativt."
+  },
+  {
+   "aksje": "EQNR",
+   "score": 1.0,
+   "kort": "Ny tranche av aksjetilbakekjøp er positivt, men rutinepreget. Kontraktene gjelder Aker Solutions."
+  }
+ ],
+ "kjop_liste": [
+  {
+   "aksje": "CVX",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Momentum +3.8, risiko +2.8, P/E 16, lav gjeld og utbytte 3.3%. Iraq-avtalen og oljeprisen er risiko, derfor moderat sikkerhet.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Momentum +3.8, risiko +2.8, P/E 16, lav gjeld og utbytte 3.3%. Iraq-avtalen og oljeprisen er risiko, derfor moderat sikkerhet.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.1332582582582582,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "DOFG",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Momentum +4.8, risiko +2.1, P/E 8, vekst +24% og utbytte 9.2%. Over 200d. Oljefall er hovedrisiko.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Momentum +4.8, risiko +2.1, P/E 8, vekst +24% og utbytte 9.2%. Over 200d. Oljefall er hovedrisiko.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.042498321497740355,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "EQNR",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Momentum +5, nyheter +1, P/E 8, vekst +27%, utbytte 4% og tilbakekjøp. Risiko -3.1 og fallende oljepris tilsier moderat sikkerhet.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Momentum +5, nyheter +1, P/E 8, vekst +27%, utbytte 4% og tilbakekjøp. Risiko -3.1 og fallende oljepris tilsier moderat sikkerhet.",
+   "analytikernes_syn": "HOLD",
+   "oppside": 0.06972143761073135,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  }
+ ],
+ "mot_analytikerne": []
+}
