@@ -1,0 +1,211 @@
+{
+ "dato": "2027-01-01",
+ "basert_paa": "2026-12-31",
+ "kommentar": "Vi har allerede 10 aksjer, og alle står i ro uten SELG-signal, så det er ikke rom for nye kjøp. CVX og DOFG er dessuten energi med advokat-risiko 3, og vi har nok energi med XOM og SUBC. Holder posisjonene og sparer kurtasje.",
+ "risikosjef": [
+  "verdensindeksen er under 200-dagers snitt → maks 50 % i aksjer"
+ ],
+ "marked": [],
+ "advokat": [
+  {
+   "aksje": "DOFG",
+   "risiko": 3,
+   "mot": "Gjeld/egenkapital på 77 % og 9,2 % utbytte kan være uholdbart. Kursmålet ligger bare 5 % over, og momentumet har ingen nyheter som forklarer det. Lav P/E kan reflektere reell bransjerisiko."
+  },
+  {
+   "aksje": "CVX",
+   "risiko": 3,
+   "mot": "Fem innsidesalg og ingen innsidekjøp siste 3 mnd. Iraq-avtalen er foreløpig og oljeprisavhengig, og Venezuela er uavklart. Kjøpet øker ikke reell diversifisering mot oljeprisen."
+  }
+ ],
+ "handler": [],
+ "saker": {},
+ "nyheter": [
+  {
+   "aksje": "CRM",
+   "score": -3.0,
+   "kort": "Aksjen er ned ca. 38 % i 2026. Analytikere kutter fair value og stiller spørsmål ved vekstfortellingen mot AI-agenter."
+  },
+  {
+   "aksje": "NFLX",
+   "score": -2.0,
+   "kort": "Aksjen er ned over en tredjedel; Burry er bekymret for vekst, og annonseprognosen for 2026 er kuttet. NFL-seerrekord er et pluss."
+  },
+  {
+   "aksje": "NVDA",
+   "score": -2.0,
+   "kort": "Nvidia avsluttet 2026 ned etter etterforskning av AI-brikker. Burry og BofA varsler om svakere AI-etterspørsel."
+  },
+  {
+   "aksje": "GS",
+   "score": -2.0,
+   "kort": "Aksjen er ned ca. 30 % fra juli-toppen. Goldman er trukket frem som årsak til Dow-fall, og HOOD-kutt gir svakere handelsvolum."
+  },
+  {
+   "aksje": "GE",
+   "score": 2.0,
+   "kort": "GE Aerospace vant militærkontrakt på 170 mill. USD for flymotorkomponenter. Nedgraderingen gjelder GE Vernova, ikke GE."
+  },
+  {
+   "aksje": "AMZN",
+   "score": 2.0,
+   "kort": "Leveranseroboter testes i Austin, og Amazon er eneste hyperskalerer som slår Nasdaq-100 i 2026."
+  },
+  {
+   "aksje": "MA",
+   "score": 2.0,
+   "kort": "Kvartalsutbyttet økes fra 87 til 1 USD fra februar 2027. Aksjen falt mer enn markedet."
+  },
+  {
+   "aksje": "V",
+   "score": 2.0,
+   "kort": "Visa fornyer eksklusivt kortpartnerskap i ni land, lanserer stablecoin-plattform og handler nær 52-ukershøy."
+  },
+  {
+   "aksje": "CSCO",
+   "score": 2.0,
+   "kort": "Rekordhøy aksje, økt etterspørsel etter AI-sikkerhet og positive analytikerkommentarer. Høye forventninger."
+  },
+  {
+   "aksje": "XOM",
+   "score": 2.0,
+   "kort": "Final investment decision for Papua LNG er positivt, men Iraq-avtalen er fortsatt foreløpig."
+  },
+  {
+   "aksje": "TGS",
+   "score": 2.0,
+   "kort": "To nye OBN-kontrakter, i Latin-Amerika og Vest-Afrika, gir positiv ordrereserve."
+  },
+  {
+   "aksje": "EQNR",
+   "score": 2.0,
+   "kort": "Fjerde tilbakekjøpstranche for 2026 og Aker Solutions-kontrakt for Åsgard B-tieback gir moderat positivt signal."
+  },
+  {
+   "aksje": "BA",
+   "score": 1.0,
+   "kort": "Air India takker for Boeing-kjøp og 787 kan snu utviklingen. Ellers mest støy og sammenligninger."
+  },
+  {
+   "aksje": "BAC",
+   "score": -1.0,
+   "kort": "Citi kuttet kursmålet til 57 dollar, fortsatt 22 % opp. BofA advarer om nedsiden for brikkeaksjer, ikke direkte om BAC."
+  },
+  {
+   "aksje": "NHY",
+   "score": -1.0,
+   "kort": "Fair value er justert litt ned, og analytikernes kursmål er blandede. Ingen konkrete nyheter."
+  },
+  {
+   "aksje": "GOOGL",
+   "score": 1.0,
+   "kort": "Musk-kommentar om Gemini og Anthropic-personvernsak gir blandet bilde. Ellers generell AI-omtale."
+  },
+  {
+   "aksje": "META",
+   "score": 1.0,
+   "kort": "Positive AI-nyheter (Muse-agenten), men Zuckerberg-vitnesbyrd og juridisk press trekker ned."
+  },
+  {
+   "aksje": "MSFT",
+   "score": -1.0,
+   "kort": "Blandet: gode kvartalstall, men bekymringer om datasenter-capex-regnskap, AI-regulering og en fond som solgte."
+  },
+  {
+   "aksje": "HD",
+   "score": -1.0,
+   "kort": "Svakere kvartal på grunn av frosset boligmarked; analytikere mener salgsvekst, ikke boligoppsving, må til."
+  },
+  {
+   "aksje": "UNH",
+   "score": -1.0,
+   "kort": "Bud på 28 USD for Surgery Partners kritisert, og aksjen er ned kraftig. Analytikere ser fortsatt risiko for nye bunner."
+  },
+  {
+   "aksje": "BRK-B",
+   "score": 1.0,
+   "kort": "Handler under anslått verdi og slår S&P 500 siden september. Goldman-investeringen har falt kraftig og Buffetts arv er en risiko."
+  },
+  {
+   "aksje": "WMT",
+   "score": -1.0,
+   "kort": "FTC ber Walmart forklare bruk av kundedata i prising, noe som kan true marginene. AI-satsingen er positiv."
+  },
+  {
+   "aksje": "PG",
+   "score": 1.0,
+   "kort": "Stort og stabilt utbyttevalg i Vanguard-fond og ventet kvartalsrapport. Stagflasjonsfrykt gir blandet sentiment."
+  },
+  {
+   "aksje": "COST",
+   "score": 1.0,
+   "kort": "Skatterefusjon på 489 mill. USD er positiv, mens 15 mill. USD i lønnssøksmål er lite. Prisrabatter gir mindre marginer."
+  },
+  {
+   "aksje": "LLY",
+   "score": 1.0,
+   "kort": "Nytt sparetilbud for Zepbound og fedmesatsing gir moderat positiv stemning. Glemway-testen gjenstår."
+  },
+  {
+   "aksje": "AAPL",
+   "score": -1.0,
+   "kort": "Dyrere DRAM-brikker fra Samsung (ca. 30 %) presser marginene. AirPods-problem og AI-spørsmål veier også negativt."
+  },
+  {
+   "aksje": "ABBV",
+   "score": 1.0,
+   "kort": "Nye legemiddelavtaler og økt utbytte er positivt. FDA-beslutningen venter fortsatt."
+  },
+  {
+   "aksje": "JNJ",
+   "score": -1.0,
+   "kort": "Talkoppgjør på 5,5 mrd. USD (ca. 2,28 USD per aksje) fjerner usikkerhet, men gir betydelig kostnad fra 2027."
+  },
+  {
+   "aksje": "AKRBP",
+   "score": 1.0,
+   "kort": "Uro rundt Hormuzstredet løfter oljeprisen, noe som er positivt for produsenter som Aker BP."
+  },
+  {
+   "aksje": "MRK",
+   "score": 1.0,
+   "kort": "Utbytteøkning og stabile utbytteaksjer, men usikkerhet om vaksinetesten holder seg."
+  },
+  {
+   "aksje": "SUBC",
+   "score": 1.0,
+   "kort": "Kontraktsforlengelse offshore Türkiye; positivt, men liten nyhet."
+  }
+ ],
+ "kjop_liste": [
+  {
+   "aksje": "CVX",
+   "anbefaling": "KJØP",
+   "sikkerhet": 2,
+   "begrunnelse": "Momentum +3,6, risiko +2,8, P/E 13 neste år og utbytte 3,3 %. Diversifiserer vår XOM-eksponering, men 5 innsidesalg.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 2,
+   "egen_begrunnelse": "Momentum +3,6, risiko +2,8, P/E 13 neste år og utbytte 3,3 %. Diversifiserer vår XOM-eksponering, men 5 innsidesalg.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.11882151294760734,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  },
+  {
+   "aksje": "DOFG",
+   "anbefaling": "KJØP",
+   "sikkerhet": 3,
+   "begrunnelse": "Momentum +5, risiko +2,1, P/E 8, utbytte 9,2 % og vekst 24 %. Billig verdsettelse støtter trenden.",
+   "egen": "KJØP",
+   "egen_sikkerhet": 3,
+   "egen_begrunnelse": "Momentum +5, risiko +2,1, P/E 8, utbytte 9,2 % og vekst 24 %. Billig verdsettelse støtter trenden.",
+   "analytikernes_syn": "KJØP",
+   "oppside": 0.048279018721755884,
+   "analytikere": "?",
+   "hvorfor": "",
+   "endret": false
+  }
+ ],
+ "mot_analytikerne": []
+}

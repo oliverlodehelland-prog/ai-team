@@ -2,7 +2,7 @@
  "start": "2026-12-14",
  "osebx_start": 2091.300048828125,
  "klp_start": 1921.7761537020415,
- "siste_mote": "2026-12-31",
+ "siste_mote": "2027-01-01",
  "ai": {
   "kontanter": 154438.25436520114,
   "antall": {
@@ -49,18 +49,73 @@
   "renter": 0.0,
   "reservert": 0
  },
- "ordre": null,
+ "ordre": {
+  "besluttet": "2027-01-01",
+  "basert_paa": "2026-12-31",
+  "regel": {
+   "DOFG.OL": 0.050288511825742184,
+   "KO": 0.050288511825742184,
+   "SUBC.OL": 0.050288511825742184,
+   "WAWI.OL": 0.050288511825742184,
+   "HAUTO.OL": 0.04740339356832042,
+   "JNJ": 0.050288511825742184,
+   "MRK": 0.050288511825742184,
+   "DNB.OL": 0.050288511825742184,
+   "STB.OL": 0.050288511825742184,
+   "V": 0.050288511825742184
+  },
+  "grunner_regel": {
+   "DOFG.OL": "regel-score +4.1",
+   "KO": "regel-score +3.6",
+   "SUBC.OL": "regel-score +3.6",
+   "WAWI.OL": "regel-score +3.3",
+   "HAUTO.OL": "regel-score +3.3",
+   "JNJ": "regel-score +2.8",
+   "MRK": "regel-score +2.5",
+   "DNB.OL": "regel-score +2.3",
+   "STB.OL": "regel-score +1.9",
+   "V": "regel-score +1.5"
+  },
+  "ai": {
+   "BRK-B": 0.06979751307057441,
+   "JNJ": 0.0558967662403333,
+   "ABBV": 0.0525167459838997,
+   "XOM": 0.0493761429073826,
+   "HAUTO.OL": 0.049027449777948276,
+   "WAWI.OL": 0.04847724829619758,
+   "SUBC.OL": 0.04843401053290629,
+   "DNB.OL": 0.04439411456936277,
+   "KO": 0.04355600608360139,
+   "TXN": 0.03363081893431268
+  },
+  "grunner_ai": {
+   "BRK-B": "HOLD: Eier den. Risiko +4,8, over 200d, Abel-kj\u00f8p n\u00e6r 500 USD. Behold posisjonen. | nyheter: Handler under ansl\u00e5tt verdi og sl\u00e5r S&P 500 siden september. Goldman-investeringen har falt kraftig og Buffetts arv er en risiko.",
+   "JNJ": "HOLD: Eier den. Momentum +2,4, risiko +3,6. Talkoppgj\u00f8r fjerner usikkerhet, men gir kostnad fra 2027. | nyheter: Talkoppgj\u00f8r p\u00e5 5,5 mrd. USD (ca. 2,28 USD per aksje) fjerner usikkerhet, men gir betydelig kostnad fra 2027.",
+   "ABBV": "HOLD: Eier den. Momentum +2,1, positive avtaler og utbytte. FDA-beslutning venter. Behold. | nyheter: Nye legemiddelavtaler og \u00f8kt utbytte er positivt. FDA-beslutningen venter fortsatt.",
+   "XOM": "HOLD: Eier den. Momentum +3,1, nyheter +2, Papua LNG. Olje svekket over 3 mnd, men behold. | nyheter: Final investment decision for Papua LNG er positivt, men Iraq-avtalen er fortsatt forel\u00f8pig.",
+   "HAUTO.OL": "HOLD: Eier den. Momentum +5, utbytte 8,7 %, risiko -0,8. Behold, ikke \u00f8k etter +81 %. | nyheter: ingen nyheter siste uke",
+   "WAWI.OL": "HOLD: Eier den. Momentum +4,6, men kun st\u00f8y og spekulasjon. Behold, ikke \u00f8k. | nyheter: Kun kursoppgang og spekulasjon uten konkret nyhet; ren st\u00f8y.",
+   "SUBC.OL": "HOLD: Eier den. Momentum +5, kontraktsforlengelse, P/E 15. Behold, etter +82 % er det lite rom for mer. | nyheter: Kontraktsforlengelse offshore T\u00fcrkiye; positivt, men liten nyhet.",
+   "DNB.OL": "HOLD: Eier den. Risiko +5, pris +1,1, P/E 12 og utbytte 5,6 %. Behold. | nyheter: ingen nyheter siste uke",
+   "KO": "HOLD: Eier den. Momentum +3,3, risiko +4,5, stabil. 6 innsidesalg, men behold. | nyheter: Hovedsakelig generell utbytte- og markedsomtale uten konkrete nyheter.",
+   "TXN": "HOLD: Eier den. Momentum +4,5, men risiko -4,5, overvurdering og innsidesalg. Behold med forsiktighet. | nyheter: Blandede signaler: overvurdering, kursfall under markedet, men ogs\u00e5 sterk utvikling mot Magnificent Seven."
+  },
+  "brems": {
+   "regel": true,
+   "ai": true
+  }
+ },
  "forrige_kurs_ai": {
   "SUBC.OL": 413.6000061035156,
   "HAUTO.OL": 176.89999389648438,
   "DNB.OL": 321.79998779296875,
-  "ABBV": 2920.355468391441,
-  "XOM": 1618.3524333534297,
+  "ABBV": 2908.2536659984617,
+  "XOM": 1637.5554106454947,
   "WAWI.OL": 181.39999389648438,
-  "KO": 941.2468375787721,
-  "JNJ": 2579.7023520164657,
-  "TXN": 2871.2477711277315,
-  "BRK-B": 5914.522499977145
+  "KO": 932.5454527249385,
+  "JNJ": 2571.3010780658806,
+  "TXN": 2836.6424582595937,
+  "BRK-B": 5871.015957237221
  },
  "forrige_kostnader_ai": 3244.0053210623746,
  "siste_utfort": "2026-12-31"

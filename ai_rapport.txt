@@ -1,29 +1,82 @@
-AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 01.01.2027 03:16
-Startet 2026-12-14 med 300 000 kr per team. Siste team-møte: 2026-12-31
+AI-TEAMET – PAPER TRADING (lekepenger)   oppdatert 01.01.2027 06:22
+Startet 2026-12-14 med 300 000 kr per team. Siste team-møte: 2027-01-01
 
   Nasdaq 100 (USA-teknologi)       316 366 kr    +5.5%
   OSEBX (indeksfond)               314 228 kr    +4.7%
-  MSCI ACWI (hele verden)          313 422 kr    +4.5%
   S&P 500 (USA)                    313 250 kr    +4.4%
-  KLP AksjeGlobal                  307 732 kr    +2.6%
-  Regel-teamet (uten AI)           306 861 kr    +2.3%
-  AI-teamet                        306 237 kr    +2.1%
+  MSCI ACWI (hele verden)          310 975 kr    +3.7%
+  Regel-teamet (uten AI)           306 387 kr    +2.1%
+  AI-teamet                        305 883 kr    +2.0%
+  KLP AksjeGlobal                  305 687 kr    +1.9%
   STOXX Europe 600                 305 389 kr    +1.8%
 
 SLÅR AI-TEAMET INDEKSENE? (forskjell i kroner)
-  vs OSEBX (indeksfond)                -7 991 kr  ✗ bak
-  vs KLP AksjeGlobal                   -1 495 kr  ✗ bak
-  vs S&P 500 (USA)                     -7 014 kr  ✗ bak
-  vs Nasdaq 100 (USA-teknologi)       -10 130 kr  ✗ bak
-  vs MSCI ACWI (hele verden)           -7 185 kr  ✗ bak
-  vs STOXX Europe 600                    +848 kr  ✓ foran
+  vs OSEBX (indeksfond)                -8 344 kr  ✗ bak
+  vs KLP AksjeGlobal                     +196 kr  ✓ foran
+  vs S&P 500 (USA)                     -7 367 kr  ✗ bak
+  vs Nasdaq 100 (USA-teknologi)       -10 483 kr  ✗ bak
+  vs MSCI ACWI (hele verden)           -5 092 kr  ✗ bak
+  vs STOXX Europe 600                    +494 kr  ✓ foran
 
 AI-teamet eier: SUBC (5%), HAUTO (5%), DNB (4%), ABBV (5%), XOM (5%), WAWI (5%), KO (4%), JNJ (6%), TXN (3%), BRK-B (7%)
 Kontanter: 154 438 kr. Kurtasje så langt: 3 244 kr.
-AI-kostnad denne måneden: 0.00 kr av maks 100 kr.
+AI-kostnad denne måneden: 3.31 kr av maks 100 kr.
 
-HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-28: AI-teamet +2 137 kr (+0.7%). Til sammenligning: OSEBX +1.1%, KLP AksjeGlobal -0.5%, S&P 500 -1.5%. Trakk ned: Kurtasje og valuta -1 693 kr, TXN -129 kr, MRK -75 kr. Dro opp: HAUTO +1 239 kr, WAWI +1 131 kr, SUBC +557 kr.
+HVORFOR GIKK VI OPP/NED SISTE UKE: Siden 2026-12-28: AI-teamet +1 783 kr (+0.6%). Til sammenligning: OSEBX +1.1%, KLP AksjeGlobal -1.2%, S&P 500 -1.5%. Trakk ned: Kurtasje og valuta -1 693 kr, TXN -254 kr, MRK -75 kr. Dro opp: HAUTO +1 239 kr, WAWI +1 131 kr, SUBC +557 kr.
 ETTERPÅ-SJEKK: etter 1 uke: 5 av 8 handler slo indeksen
+
+TEAM-MØTE 2027-01-01 (basert på sluttkurser 2026-12-31)  –  60 aksjer i filteret
+
+MARKEDSBOTEN:
+Brent-olje (USD): 90.33 (uke -0.4%, måned -4.7%, 3 mnd -11.7%)
+USA 10-års rente (%): 5.20 (uke +3.4%, måned +2.9%, 3 mnd -0.7%)
+Dollar (NOK per USD): 10.04 (uke +0.9%, måned +2.2%, 3 mnd +4.4%)
+Euro (NOK per EUR): 10.59 (uke -0.3%, måned -0.7%, 3 mnd -2.2%)
+Uro i markedet (VIX): 17.69 (uke +12.8%, måned -8.2%, 3 mnd +15.5%)
+
+FORVALTEREN SIER: Vi har allerede 10 aksjer, og alle står i ro uten SELG-signal, så det er ikke rom for nye kjøp. CVX og DOFG er dessuten energi med advokat-risiko 3, og vi har nok energi med XOM og SUBC. Holder posisjonene og sparer kurtasje.
+
+RISIKOSJEFEN: verdensindeksen er under 200-dagers snitt → maks 50 % i aksjer
+
+NYHETSBOTEN (aksjer med nyheter):
+  CRM     -3  Aksjen er ned ca. 38 % i 2026. Analytikere kutter fair value og stiller spørsmål ved vekstfortellingen mot AI-agenter.
+  NFLX    -2  Aksjen er ned over en tredjedel; Burry er bekymret for vekst, og annonseprognosen for 2026 er kuttet. NFL-seerrekord er et pluss.
+  NVDA    -2  Nvidia avsluttet 2026 ned etter etterforskning av AI-brikker. Burry og BofA varsler om svakere AI-etterspørsel.
+  GS      -2  Aksjen er ned ca. 30 % fra juli-toppen. Goldman er trukket frem som årsak til Dow-fall, og HOOD-kutt gir svakere handelsvolum.
+  GE      +2  GE Aerospace vant militærkontrakt på 170 mill. USD for flymotorkomponenter. Nedgraderingen gjelder GE Vernova, ikke GE.
+  AMZN    +2  Leveranseroboter testes i Austin, og Amazon er eneste hyperskalerer som slår Nasdaq-100 i 2026.
+  MA      +2  Kvartalsutbyttet økes fra 87 til 1 USD fra februar 2027. Aksjen falt mer enn markedet.
+  V       +2  Visa fornyer eksklusivt kortpartnerskap i ni land, lanserer stablecoin-plattform og handler nær 52-ukershøy.
+  CSCO    +2  Rekordhøy aksje, økt etterspørsel etter AI-sikkerhet og positive analytikerkommentarer. Høye forventninger.
+  XOM     +2  Final investment decision for Papua LNG er positivt, men Iraq-avtalen er fortsatt foreløpig.
+  TGS     +2  To nye OBN-kontrakter, i Latin-Amerika og Vest-Afrika, gir positiv ordrereserve.
+  EQNR    +2  Fjerde tilbakekjøpstranche for 2026 og Aker Solutions-kontrakt for Åsgard B-tieback gir moderat positivt signal.
+  BA      +1  Air India takker for Boeing-kjøp og 787 kan snu utviklingen. Ellers mest støy og sammenligninger.
+  BAC     -1  Citi kuttet kursmålet til 57 dollar, fortsatt 22 % opp. BofA advarer om nedsiden for brikkeaksjer, ikke direkte om BAC.
+  NHY     -1  Fair value er justert litt ned, og analytikernes kursmål er blandede. Ingen konkrete nyheter.
+  GOOGL   +1  Musk-kommentar om Gemini og Anthropic-personvernsak gir blandet bilde. Ellers generell AI-omtale.
+  META    +1  Positive AI-nyheter (Muse-agenten), men Zuckerberg-vitnesbyrd og juridisk press trekker ned.
+  MSFT    -1  Blandet: gode kvartalstall, men bekymringer om datasenter-capex-regnskap, AI-regulering og en fond som solgte.
+  HD      -1  Svakere kvartal på grunn av frosset boligmarked; analytikere mener salgsvekst, ikke boligoppsving, må til.
+  UNH     -1  Bud på 28 USD for Surgery Partners kritisert, og aksjen er ned kraftig. Analytikere ser fortsatt risiko for nye bunner.
+  BRK-B   +1  Handler under anslått verdi og slår S&P 500 siden september. Goldman-investeringen har falt kraftig og Buffetts arv er en risiko.
+  WMT     -1  FTC ber Walmart forklare bruk av kundedata i prising, noe som kan true marginene. AI-satsingen er positiv.
+  PG      +1  Stort og stabilt utbyttevalg i Vanguard-fond og ventet kvartalsrapport. Stagflasjonsfrykt gir blandet sentiment.
+  COST    +1  Skatterefusjon på 489 mill. USD er positiv, mens 15 mill. USD i lønnssøksmål er lite. Prisrabatter gir mindre marginer.
+  LLY     +1  Nytt sparetilbud for Zepbound og fedmesatsing gir moderat positiv stemning. Glemway-testen gjenstår.
+  AAPL    -1  Dyrere DRAM-brikker fra Samsung (ca. 30 %) presser marginene. AirPods-problem og AI-spørsmål veier også negativt.
+  ABBV    +1  Nye legemiddelavtaler og økt utbytte er positivt. FDA-beslutningen venter fortsatt.
+  JNJ     -1  Talkoppgjør på 5,5 mrd. USD (ca. 2,28 USD per aksje) fjerner usikkerhet, men gir betydelig kostnad fra 2027.
+  AKRBP   +1  Uro rundt Hormuzstredet løfter oljeprisen, noe som er positivt for produsenter som Aker BP.
+  MRK     +1  Utbytteøkning og stabile utbytteaksjer, men usikkerhet om vaksinetesten holder seg.
+  SUBC    +1  Kontraktsforlengelse offshore Türkiye; positivt, men liten nyhet.
+
+TEAMET MOT ANALYTIKERNE (egen research først, så sammenlignet):
+  enig med analytikerne om alt
+
+ANALYTIKEREN (KJØP):
+  CVX     sikkerhet 2  Momentum +3,6, risiko +2,8, P/E 13 neste år og utbytte 3,3 %. Diversifiserer vår XOM-eksponering, men 5 innsidesalg.
+  DOFG    sikkerhet 3  Momentum +5, risiko +2,1, P/E 8, utbytte 9,2 % og vekst 24 %. Billig verdsettelse støtter trenden.
 
 ANALYTIKERNES KURSMÅL (fra Yahoo Finance) – «kjøp under» = minst 15% oppside til snittet
   SUBC    EIER       kurs     413.6  kursmål     395.0 NOK (-4%)  kjøp under ca. 343.5  [–]

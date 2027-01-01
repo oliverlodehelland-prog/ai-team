@@ -6,6 +6,13 @@
    "tekst": "JPM nevnt i DOJ-etterforskning om debanking (fem store banker). Følg med på utvikling, mulig juridisk risiko.",
    "folg_opp": null,
    "aktiv": true
+  },
+  {
+   "id": 2,
+   "dato": "2027-01-01",
+   "tekst": "JPM-dato 14. januar 2027, sannsynligvis Q4-rapport. Sjekk resultater og kommentarer om debanking-etterforskningen.",
+   "folg_opp": "2027-01-14",
+   "aktiv": true
   }
  ],
  "XOM": [
